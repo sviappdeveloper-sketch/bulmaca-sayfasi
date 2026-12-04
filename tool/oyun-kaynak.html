@@ -437,8 +437,13 @@ body.haskb #app{padding-bottom:calc(196px + var(--sb))}
 .sd{border:4px solid #14213d;border-radius:20px;box-shadow:var(--sh-l)}
 .cell{background:linear-gradient(165deg,#fff,#edf3fb);box-shadow:inset 0 -2px 0 rgba(20,60,130,.12),inset 0 1px 0 #fff}
 :root[data-theme=dark] .cell{background:linear-gradient(165deg,#263c63,#1e3255);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
-.cell.cur{background:linear-gradient(165deg,#ffe680,#ffc21a);box-shadow:0 0 0 2px #ffb703,0 4px 12px rgba(255,180,0,.6);z-index:1}
+.cell.cur,.cell.okw.cur{background:linear-gradient(165deg,#ffe680,#ffc21a);box-shadow:0 0 0 2px #ffb703,0 4px 12px rgba(255,180,0,.6);z-index:1}
 .cell.inw{background:linear-gradient(165deg,#e3f1ff,#cfe5ff)}
+.cell.okw{background:linear-gradient(165deg,rgba(74,222,128,.16),rgba(34,197,94,.24)),#fff;color:#166534;box-shadow:inset 0 -2px 0 rgba(22,101,52,.12)}
+.cell.okw.inw{background:linear-gradient(165deg,rgba(74,222,128,.22),rgba(34,197,94,.3)),#e3f1ff}
+.cell.okw.cur,.cell.okw.inw.cur{background:linear-gradient(165deg,#ffe680,#ffc21a);color:#14213d}
+:root[data-theme=dark] .cell.okw{background:linear-gradient(165deg,rgba(74,222,128,.14),rgba(34,197,94,.22)),#1e3255;color:#86efac}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cell.okw{background:linear-gradient(165deg,rgba(74,222,128,.14),rgba(34,197,94,.22)),#1e3255;color:#86efac}}
 :root[data-theme=dark] .cell.inw{background:linear-gradient(165deg,#2a4b7c,#234070)}
 .ws,.cp,.clist>div,.duel{border:0;background:linear-gradient(165deg,var(--card),var(--card2));box-shadow:var(--hl),var(--sh-m)}
 .cbar{border:0;background:linear-gradient(165deg,#22395f,#14213d);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),var(--sh-m);border-radius:18px}
@@ -838,7 +843,7 @@ function revealCell([r,c]){G.E[r][c]=G.P.L[r][c];G.rev.add(r+','+c)}
 function selWord(i){G.cur=i;const cs=cellsOf(G.P.words[i]);G.pos=(cs.find(([r,c])=>!G.E[r][c])||cs[0]).join(',');drawCross()}
 function drawCross(){
  const{P,E}=G;const w=P.words[G.cur];const inW=new Set(cellsOf(w).map(x=>x.join(',')));let h='';
- const okW=new Set();if(S.set.live)P.words.forEach(x=>{const cs=cellsOf(x);if(cs.every(([a,b])=>E[a][b]===P.L[a][b]))cs.forEach(c=>okW.add(c.join(',')))});
+ const okW=new Set();P.words.forEach(x=>{const cs=cellsOf(x);if(cs.every(([a,b])=>E[a][b]===P.L[a][b]))cs.forEach(c=>okW.add(c.join(',')))});
  for(let r=0;r<P.R;r++)for(let c=0;c<P.C;c++){const k=r+','+c;
   if(P.L[r][c]){const cl=['cell'];if(inW.has(k))cl.push('inw');if(G.pos===k)cl.push('cur');if(G.rev.has(k))cl.push('rv');else if(G.bad&&G.bad.has(k))cl.push('bad');else if(S.set.live&&E[r][c]&&E[r][c]!==P.L[r][c])cl.push('bad');else if(okW.has(k))cl.push('okw');h+=`<div class="${cl.join(' ')}" data-k="${k}">${G.num&&G.num[k]?`<i>${G.num[k]}</i>`:''}${E[r][c]}</div>`}
   else if(P.cengel&&r===0&&c===0)h+='<div class="logo">BUL<br>MACA</div>';

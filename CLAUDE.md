@@ -15,7 +15,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Bu dosyayı güncel tut:** Her oturumun sonunda yaptığın işi tarihiyle "Son işlemler" bölümünün en üstüne ekle, "Bekleyen işler" bölümünü güncelle, sonra commit'leyip push'la.
 
 ## Uygulama durumu
-- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.4.3** (kod 12).
+- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.4.4** (kod 13).
 - Oyunun tamamı `public/index.html` içinde; derlemede `android/app/src/main/assets/www/` içine kopyalanır, internetsiz çalışır.
 - `public/index.html` üretilir: kaynak oyun kodu (`tool/oyun-kaynak.html`) + kelime bankası (`tool/kelime-bankasi.txt`, ~876 kelime; 1.4.0'da ipuçları gazete tarzı zorlaştırıldı, 79 uzun zor kelime eklendi) + 120 hazır, **boşluksuz** çengel (10×8). Çengeller çevrimdışı bir üreticiyle yapıldı; her harf en az bir kelimede, her soru kutusunda 1–2 soru var, hepsi doğrulandı.
 - GitHub Actions: `apk.yml` → `apk` dalına `BulmacaSayfasi.apk` ve imzasız AAB koyar. Derleme bozulursa kayıt `derleme-hatasi` dalına düşer.
@@ -34,6 +34,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Profil: ad, renk, Google ile giriş, Google Play Games (liderlik tabloları ve başarılar).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-04: 1.4.4 (kod 13) — Çengelde doğru çözülen kelimelerin kutuları her zaman (anında kontrol kapalı olsa da) saydam yeşil olur (.cell.okw), seçili kutu sarı kalır. Yedek: /home/claude/bulmaca/src-1.4.3-yedek.html.
 - 2026-12-04: 1.4.3 (kod 12) — Kullanıcı: ana sayfadaki renkli toplar anlaşılmıyordu → oyuncu kartına simgeli ve adı yazılı Jeton/Kupa/Seri göstergeleri; ayarlar simgesi güneşe benziyordu → dişli çark; uygulama simgesi açılış tasarımına uyduruldu (koyu mavi + 3B tahta + logo), mağaza simgesi ve öne çıkan görsel de güncellendi. Yedek: /home/claude/bulmaca/src-1.4.2-yedek.html. Play: mağaza simgesi (ikon-v16-512.png) ve öne çıkan görsel (one-cikan-v16-1024x500.png) değişti; kapalı test taslağında paket 12 (1.4.3), sürüm notları güncel.
 - 2026-12-04: 1.4.2 (kod 11) — Açılıştaki "Gazetenin bulmaca sayfası, cebinde." cümlesi kaldırıldı (kullanıcı anlaşılmaz buldu). 1.4.1 değişiklikleri de bu sürümde. Kapalı test taslağında paket 11 (1.4.2), sürüm notları güncel. (Kod 10 hiç yüklenmedi.)
 - 2026-12-04: 1.4.1 (kod 10) — Kullanıcı: alt menü simgeleri değişsin, "Merkez" yerine "Menü" ve ortada olsun; Merkez'den Günlük'e geçince alt çubuk kaybolup geliyordu (1.4.0'da da sürdü). Çözüm: sayfa iskeleti değişti (body kaymıyor, #app kendi içinde kayıyor; scrollTo -> app.scrollTop). Alt çubuk sırası Günlük/Serbest/Menü/Yarışma/Profil, Menü ortada yükseltilmiş yuvarlak düğme (seçiliyken sarı). Yeni simgeler. Yedek: /home/claude/bulmaca/src-1.4.0-yedek.html.
