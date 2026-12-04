@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
     s.setAllowFileAccess(false);
     s.setTextZoom(100);
     web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
-    web.setBackgroundColor(0xFF1E7BE6);
+    web.setBackgroundColor(0xFF163380);
     web.addJavascriptInterface(new Bridge(), "BMAndroid");
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
