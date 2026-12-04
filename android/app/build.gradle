@@ -1,0 +1,34 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.sviapp.bulmacasayfasi'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'com.sviapp.bulmacasayfasi'
+    minSdk 24
+    targetSdk 36
+    versionCode 1
+    versionName '1.0.0'
+  }
+  signingConfigs {
+    // Sabit test anahtarı: deneme APK'ları birbirinin üzerine kurulabilsin ve Google girişi çalışsın.
+    // Play Store'a giden AAB bununla değil, yalnızca sahibinde duran yükleme anahtarıyla imzalanır.
+    test {
+      storeFile rootProject.file('test-imza.keystore')
+      storePassword 'bulmaca-test'
+      keyAlias 'test'
+      keyPassword 'bulmaca-test'
+    }
+  }
+  buildTypes {
+    debug { signingConfig signingConfigs.test }
+    release { minifyEnabled false }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  implementation 'androidx.webkit:webkit:1.12.1'
+  implementation 'androidx.credentials:credentials:1.5.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+  implementation 'com.google.android.gms:play-services-games-v2:20.1.2'
+}
