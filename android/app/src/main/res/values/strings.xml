@@ -1,6 +1,6 @@
 <resources>
   <!-- Google ile giriş: Google Cloud / Firebase'deki "Web client ID". Boşken giriş düğmesi "yakında" der. -->
-  <string name="google_web_client_id" translatable="false"></string>
+  <string name="google_web_client_id" translatable="false">88256804196-e444ff8vepb55mgo4v8jn9ec5s1vmr8f.apps.googleusercontent.com</string>
   <!-- Google Play Games proje kimliği (yalnızca rakamlar). Boşken Play Games kapalı kalır, uygulama çökmez. -->
   <string name="game_services_project_id" translatable="false"></string>
   <!-- Liderlik tablosu ve başarı kimlikleri (Play Console'dan). Boş olan atlanır. -->
