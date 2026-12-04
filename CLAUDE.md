@@ -15,7 +15,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Bu dosyayı güncel tut:** Her oturumun sonunda yaptığın işi tarihiyle "Son işlemler" bölümünün en üstüne ekle, "Bekleyen işler" bölümünü güncelle, sonra commit'leyip push'la.
 
 ## Uygulama durumu
-- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.2.0** (kod 3).
+- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.2.2** (kod 5).
 - Oyunun tamamı `public/index.html` içinde; derlemede `android/app/src/main/assets/www/` içine kopyalanır, internetsiz çalışır.
 - `public/index.html` üretilir: kaynak oyun kodu + kelime bankası (~800 kelime/ipucu) + 120 hazır, **boşluksuz** çengel (10×8). Çengeller çevrimdışı bir üreticiyle yapıldı; her harf en az bir kelimede, her soru kutusunda 1–2 soru var, hepsi doğrulandı.
 - GitHub Actions: `apk.yml` → `apk` dalına `BulmacaSayfasi.apk` ve imzasız AAB koyar. Derleme bozulursa kayıt `derleme-hatasi` dalına düşer.
@@ -25,7 +25,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Tasarım (1.2.0):** modern, üç boyutlu görünüm; mor (#6c4cf5) ana renk, altın sarısı vurgu, her oyunun kendi renkli 3B simgesi, yüzen alt sekme çubuğu, Nunito yazı tipi. Her oyunda "Nasıl oynanır?" düğmesi; ilk açılışta kurallar kendiliğinden gösterilir.
 - Petek (bal peteği) görünümlü açılış animasyonu ve başlık, ana menü, alt sekmeler (Merkez, Günlük, Serbest, Yarışma, Profil), sayfa geçiş animasyonları.
 - Android geri tuşu `window.__bmBack()` ile: önce açık pencere kapanır, sonra bir önceki sayfa; ana menüde uygulamadan çıkar.
-- **Günlük Yarışma:** her gün herkese aynı 4 bulmaca (çengel, kare + mozaik/sudoku/şifre/avı/petek/karıştırmaca/beş harften dönüşümlü 2). Her biri bir kez puan verir (süre ve jetona göre). Günlük / haftalık / aylık sıralama tablosu. Gerçek oyuncu yokken tablodaki rakipler "bilgisayar" etiketli.
+- **Günlük Yarışma:** her gün herkese aynı 10 bulmaca (serbestteki tüm Türkçe oyunlar: çengel, kare, petek, mozaik, avı, sudoku, şifre, karıştırmaca, beş harf, sayı; İngilizce yok). 5/10'da +2 jeton, 10/10'da +5 jeton ve seri. Her biri bir kez puan verir (süre ve jetona göre). Günlük / haftalık / aylık sıralama tablosu. Gerçek oyuncu yokken tablodaki rakipler "bilgisayar" etiketli.
 - **Serbest Bulmaca:** çengel, kare, petek bulmaca, mozaik, kelime avı, 5 harf sudoku, şifreli atasözü, harf karıştırmaca, beş harf (Wordle tarzı), sayı bulmaca; sınırsız, puan baskısız.
 - **İngilizce Alıştırma:** English Crossword (Türkçe ipucu), Word Search (bulunca Türkçesi), Scrambled Words, Five Letters, Word Match. İngilizce klavye bu oyunlarda otomatik açılır. ~250 İngilizce kelime + Türkçe anlam (`EN_RAW`).
 - Yarışmalar: Kelime Oyunu (12 soru/4 dk), iki kişilik Kelime Oyunu, düello (bilgisayar rakip), haftalık XP ligi.
@@ -34,11 +34,13 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Profil: ad, renk, Google ile giriş, Google Play Games (liderlik tabloları ve başarılar).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-04: 1.2.2 (kod 5) — Günlük yarışma 10 bulmacaya çıktı (İngilizce hariç tüm serbest oyunlar). Uygulama simgesi yeniden çizildi: mor zemin, ortada altın petek içinde "B", çevresinde 6 beyaz petek (kaynak: magaza/gen_icon.py tarzı SVG). Mipmap, public/icons, play-store/uygulama-ikonu-512.png ve sviapp.com simgesi güncellendi. Kullanıcı apk.yml'yi kendisi düzenledi (Play AAB imzası için PLAY_KEYSTORE_B64/PASS/KEY_ALIAS/KEY_PASS gizli ayarları); apk dalında BulmacaSayfasi-play.aab çıkıyor. Play Console: mağaza metinleri, görseller, veri güvenliği, uygulama içeriği beyanları dolduruldu; kapalı test sürümü (kod 4) taslak olarak kaydedildi.
 - 2026-12-04: 1.2.0 — Kullanıcı iç tasarımı beğenmedi: tüm tasarım ve renkler baştan değişti (modern, 3B, mor/altın). Play Console'da uygulama oluşturuldu (kullanıcı beyanları kendisi onayladı). Play Games Hizmetleri projesi açıldı (proje kimliği 88256804196, bulut projesi bulmaca-sayfasi), Android kimlik bilgisi eklendi; 6 skor tablosu (Günlük/Haftalık/Aylık Puan, Kupa, Toplam XP, Kelime Oyunu) ve 10 başarı taslak olarak oluşturuldu, kimlikleri strings.xml'de.
 - 2026-12-04: 1.1.0 — Petek bulmaca, harf karıştırmaca, beş harf ve 5 İngilizce alıştırma eklendi; açılış ve başlık petek görünümüne geçti. Firebase projesi **bulmaca-sayfasi** açıldı (Analytics ve Gemini kapalı), Google girişi açıldı, Android uygulaması `com.sviapp.bulmacasayfasi` + test SHA-1 eklendi; Web client ID strings.xml'e yazıldı (Google ile giriş artık çalışmalı).
 - 2026-12-04: Depo kuruldu, ilk sürüm 1.0.0 yüklendi. Uygulama adı kullanıcı isteğiyle "Bulmaca Merkezi"nden **Bulmaca Sayfası** oldu. Günlük yarışma + serbest bölüm, tam dolu çengel, giriş/menü/geçişler, kayıt, ayarlar, profil eklendi.
 
 ## Bekleyen işler / kontrol edilecekler
+- **Play Console:** mağaza simgesini yeni simgeyle değiştir; kapalı teste 1.2.2 AAB'sini yükle; iletişim bilgileri (iletisim@sviapp.com, https://sviapp.com/bulmaca-sayfasi/); içerik derecelendirme anketi (IARC şartları kullanıcı onayıyla); kapalı test kullanıcı listesi (sviapp.developer@gmail.com, sitaresivi@icloud.com); incelemeye gönderme kullanıcı onayıyla.
 - **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. Play'e çıkınca Play uygulama imzası SHA-1'ini de Firebase > Proje ayarları > Android uygulamasına ekle.
 - **Google Play Games:** Kurulum yapıldı, kimlikler strings.xml'de. Play Games test kullanıcısı: sviapp.developer@gmail.com ekli; sitaresivi@icloud.com Google hesabı olmadığı için Play Games testine eklenemedi (Play kapalı testine ayrıca eklenmeli). Kalanlar: Özellikler (ad/açıklama/simge) doldur, projeyi yayınla. Yayınlanana kadar yalnızca test kullanıcıları bağlanabilir. Play'e yükleme anahtarıyla imzalanınca Play imza SHA-1'i için ikinci Android kimlik bilgisi gerekir.
 - Gerçek oyuncuyla aylık sıralama ve cihazlar arası ilerleme için sunucu (Firebase) gerekebilir.

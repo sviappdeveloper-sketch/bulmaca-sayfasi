@@ -427,8 +427,8 @@ function win(id,extraTxt=''){
  if(ctx.mode==='duel'){const b=BOTS[ctx.bot];const k=15+b.lv*8;S.kupa+=k;S.duelW++;badge('duello');nat('submitScore','kupa',String(S.kupa));msg+=`<p><b>${esc(b.n)}'i yendin! +${k} kupa</b> · Kupan: ${S.kupa}</p>`;btns=[['Yeni düello',()=>startDuel(ctx.game,ctx.bot),1],['Menü',()=>goBack()]]}
  save();setTimeout(()=>modal(ctx.mode==='duel'?'Kazandın!':'Tebrikler!',msg,btns,()=>goBack()),300)}
 
-function dailySet(d){const r=seeded('gun|'+(d||today()));const pool=['mozaik','sudoku','sifre','avi','petek','kar','bes'];const o=['cengel','kare'];while(o.length<4){const g=pool[Math.floor(r()*pool.length)];if(!o.includes(g))o.push(g)}return o}
-const DSCORE={cengel:100,kare:80,mozaik:70,sudoku:50,sifre:60,avi:40,petek:60,kar:50,bes:50},DTIME={cengel:600,kare:450,mozaik:300,sudoku:150,sifre:240,avi:150,petek:240,kar:200,bes:150};
+function dailySet(d){return['cengel','kare','petek','mozaik','avi','sudoku','sifre','kar','bes','sayi']}
+const DSCORE={cengel:100,kare:80,mozaik:70,sudoku:50,sifre:60,avi:40,petek:60,kar:50,bes:50,sayi:50},DTIME={cengel:600,kare:450,mozaik:300,sudoku:150,sifre:240,avi:150,petek:240,kar:200,bes:150,sayi:180};
 const dPoints=(id,t,h)=>Math.max(50,Math.round(DSCORE[id]*20*(300/(t+300)))-h*50);
 const dayTotal=d=>Object.values(S.dlog[d]||{}).reduce((a,x)=>a+x.p,0);
 function periodDays(kind){const n=new Date();const o=[];if(kind==='g')return[today()];if(kind==='h'){const w=weekInfo();for(let i=0;i<w.day;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(w.day-1-i));o.push(ds(d))}return o}for(let i=1;i<=n.getDate();i++)o.push(ds(new Date(n.getFullYear(),n.getMonth(),i)));return o}
@@ -439,7 +439,8 @@ function botDay(name,d){const sk=.45+seeded('sk'+name)()*.9;const r=seeded('bd'+
 const botTotal=(name,k)=>periodDays(k).reduce((a,d)=>a+botDay(name,d),0);
 function pushBoards(){nat('submitScore','gunluk',String(myTotal('g')));nat('submitScore','haftalik',String(myTotal('h')));nat('submitScore','aylik',String(myTotal('a')))}
 function markDaily(id){if(S.daily.date!==today())S.daily={date:today(),done:[]};if(S.daily.done.includes(id))return'';S.daily.done.push(id);
- const set=dailySet();if(set.every(g=>S.daily.done.includes(g))){S.streak=S.lastDaily===yesterday()?S.streak+1:1;S.lastDaily=today();if(S.streak>S.best)S.best=S.streak;S.jeton+=3;if(S.streak>=3)badge('seri3');if(S.streak>=7)badge('seri7');return`<p><b>Günün tüm bulmacalarını bitirdin!</b> +3 jeton · Seri: ${S.streak} gün</p>`}
+ const set=dailySet();if(set.every(g=>S.daily.done.includes(g))){S.streak=S.lastDaily===yesterday()?S.streak+1:1;S.lastDaily=today();if(S.streak>S.best)S.best=S.streak;S.jeton+=5;if(S.streak>=3)badge('seri3');if(S.streak>=7)badge('seri7');return`<p><b>Günün 10 bulmacasının hepsini bitirdin!</b> +5 jeton · Seri: ${S.streak} gün</p>`}
+ const nd=S.daily.done.filter(g=>set.includes(g)).length;if(nd===5){S.jeton+=2;return`<p>Yarısı tamam: 5/10! +2 jeton</p>`}
  return`<p>Günün bulmacalarından ${S.daily.done.filter(g=>set.includes(g)).length}/${set.length} tamam.</p>`}
 
 /* ---------- yönlendirme, geçişler, geri ---------- */
@@ -543,7 +544,7 @@ function showHome(){
  <section class="sec"><h2>Günlük Yarışma</h2><p>Herkese aynı ${set.length} bulmaca. Çabuk çöz, puanını tabloya yazdır.</p>
  <div class="cards">${set.map(g=>{const r=(S.dlog[today()]||{})[g];return`<button class="card ${r?'done':''}" data-daily="${g}">${tile(GAMES[g].tile)}<b>${GAMES[g].t}</b>${r?`<span class="ok">${r.p} puan · ${fmt(r.t)}</span>`:S.saves['g'+today()+g]?'<span class="tag">Devam</span><small>Yarım kaldı</small>':'<small>Bugünün bulmacası</small>'}</button>`}).join('')}
  <button class="card wide" data-go="gunluk"><b>Bugün ${dayTotal(today())} puan</b><small>Günlük, haftalık ve aylık sıralamayı gör</small></button></div></section>
- <section class="sec big2"><button class="mbig" data-go="bulmacalar">${tile('BUL',1)}<span><b>Serbest Bulmaca</b><small>Süre baskısı yok: çengel, kare, mozaik ve dört tür daha</small></span><span class="go">›</span></button>
+ <section class="sec big2"><button class="mbig" data-go="bulmacalar">${tile('BUL',1)}<span><b>Serbest Bulmaca</b><small>Süre baskısı yok: çengel, kare, mozaik ve yedi tür daha</small></span><span class="go">›</span></button>
  <button class="mbig" data-go="ingilizce">${tile('ABC',1)}<span><b>İngilizce Alıştırma</b><small>Crossword, word search, scrambled words ve daha fazlası</small></span><span class="go">›</span></button>
  <button class="mbig" data-go="yarisma">${tile('VS!')}<span><b>Yarışmalar</b><small>Kelime Oyunu, düello, haftalık lig</small></span><span class="go">›</span></button>
  <button class="mbig" data-go="profil">${tile('★')}<span><b>Profil</b><small>Hesap, rozetler, istatistikler</small></span><span class="go">›</span></button></section>
