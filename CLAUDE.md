@@ -40,6 +40,6 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 
 ## Bekleyen işler / kontrol edilecekler
 - **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. Play'e çıkınca Play uygulama imzası SHA-1'ini de Firebase > Proje ayarları > Android uygulamasına ekle.
-- **Google Play Games:** Kurulum yapıldı, kimlikler strings.xml'de. Kalanlar: Play Games projesine test kullanıcısı ekle (sviapp.developer@gmail.com ve sitaresivi@icloud.com), Özellikler (ad/açıklama/simge) doldur, projeyi yayınla. Yayınlanana kadar yalnızca test kullanıcıları bağlanabilir. Play'e yükleme anahtarıyla imzalanınca Play imza SHA-1'i için ikinci Android kimlik bilgisi gerekir.
+- **Google Play Games:** Kurulum yapıldı, kimlikler strings.xml'de. Play Games test kullanıcısı: sviapp.developer@gmail.com ekli; sitaresivi@icloud.com Google hesabı olmadığı için Play Games testine eklenemedi (Play kapalı testine ayrıca eklenmeli). Kalanlar: Özellikler (ad/açıklama/simge) doldur, projeyi yayınla. Yayınlanana kadar yalnızca test kullanıcıları bağlanabilir. Play'e yükleme anahtarıyla imzalanınca Play imza SHA-1'i için ikinci Android kimlik bilgisi gerekir.
 - Gerçek oyuncuyla aylık sıralama ve cihazlar arası ilerleme için sunucu (Firebase) gerekebilir.
 - Play Store kaydı: mağaza metinleri, ekran görüntüleri, gizlilik sayfası (`public/gizlilik.html`, sviapp.com'a taşınacak).
