@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""public/index.html'i üretir: tool/oyun-kaynak.html + tool/kelime-bankasi.txt + tool/cengeller.json
+Kullanım: python3 tool/derle.py"""
+import json, os
+D = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(D, 'oyun-kaynak.html'), encoding='utf-8').read()
+bank = open(os.path.join(D, 'kelime-bankasi.txt'), encoding='utf-8').read().strip()
+cg = open(os.path.join(D, 'cengeller.json'), encoding='utf-8').read().strip()
+assert '`' not in bank and '${' not in bank
+out = src.replace('__BANK__', bank, 1).replace('__CG__', cg, 1)
+open(os.path.join(D, '..', 'public', 'index.html'), 'w', encoding='utf-8').write(out)
+print('public/index.html yazıldı', len(out))

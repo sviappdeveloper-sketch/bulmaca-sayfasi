@@ -31,6 +31,16 @@ import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
 import androidx.webkit.WebViewAssetLoader;
 
+import com.google.android.gms.ads.AdError;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.FullScreenContentCallback;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
+import com.google.android.gms.ads.interstitial.InterstitialAd;
+import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
 import com.google.android.gms.games.PlayGames;
 import com.google.android.gms.games.PlayGamesSdk;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
@@ -39,6 +49,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import org.json.JSONObject;
 
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Bulmaca Sayfası — Svi App Developer
@@ -53,6 +64,10 @@ public class MainActivity extends Activity {
   private final Handler main = new Handler(Looper.getMainLooper());
   private final Executor onMain = main::post;
   private boolean gamesReady = false;
+  private ConsentInformation consent;
+  private final AtomicBoolean adsStarted = new AtomicBoolean(false);
+  private InterstitialAd inter;
+  private boolean interLoading = false;
 
   @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
   @Override protected void onCreate(Bundle saved) {
@@ -88,6 +103,7 @@ public class MainActivity extends Activity {
     if (saved != null) web.restoreState(saved);
     else web.loadUrl("https://" + HOST + "/assets/www/index.html");
     setupGames();
+    setupAds();
   }
 
   private String str(String name) {
@@ -202,6 +218,48 @@ public class MainActivity extends Activity {
         .addOnSuccessListener(i -> { try { startActivityForResult(i, 9003); } catch (Exception ignored) {} });
   }
 
+  // ---------------- Reklam (AdMob, geçiş reklamı) ----------------
+  // Oyun her 5 oyunda bir window.BMAndroid.showAd() çağırır. Reklam yoksa ya da yüklenmediyse oyun beklemeden sürer.
+  private void setupAds() {
+    try {
+      consent = UserMessagingPlatform.getConsentInformation(this);
+      consent.requestConsentInfoUpdate(this, new ConsentRequestParameters.Builder().build(),
+          () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(this, err -> { if (consent.canRequestAds()) startAds(); }),
+          err -> startAds());
+      if (consent.canRequestAds()) startAds();
+    } catch (Exception e) { startAds(); }
+  }
+
+  private void startAds() {
+    if (adsStarted.getAndSet(true)) return;
+    try { MobileAds.initialize(this, st -> main.post(this::loadInter)); } catch (Exception ignored) {}
+  }
+
+  private void loadInter() {
+    String unit = str("admob_interstitial");
+    if (unit.isEmpty() || interLoading || inter != null) return;
+    interLoading = true;
+    try {
+      InterstitialAd.load(this, unit, new AdRequest.Builder().build(), new InterstitialAdLoadCallback() {
+        @Override public void onAdLoaded(InterstitialAd ad) { interLoading = false; inter = ad; }
+        @Override public void onAdFailedToLoad(LoadAdError e) { interLoading = false; inter = null; main.postDelayed(MainActivity.this::loadInter, 60000); }
+      });
+    } catch (Exception e) { interLoading = false; }
+  }
+
+  private void adDone() { js("window.__bmAd&&window.__bmAd(false)"); }
+
+  private void showAd() {
+    if (inter == null) { adDone(); loadInter(); return; }
+    InterstitialAd ad = inter; inter = null;
+    ad.setFullScreenContentCallback(new FullScreenContentCallback() {
+      @Override public void onAdDismissedFullScreenContent() { adDone(); loadInter(); }
+      @Override public void onAdFailedToShowFullScreenContent(AdError e) { adDone(); loadInter(); }
+    });
+    js("window.__bmAd&&window.__bmAd(true)");
+    try { ad.show(this); } catch (Exception e) { adDone(); loadInter(); }
+  }
+
   // ---------------- titreşim, paylaşım ----------------
   @SuppressWarnings("deprecation")
   private void vibrate(int ms) {
@@ -232,6 +290,7 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void unlock(final String key) { main.post(() -> unlock(key)); }
     @JavascriptInterface public void vibrate(final int ms) { main.post(() -> MainActivity.this.vibrate(ms)); }
     @JavascriptInterface public void share(final String text) { main.post(() -> shareText(text)); }
+    @JavascriptInterface public void showAd() { main.post(MainActivity.this::showAd); }
     @JavascriptInterface public void ready() {}
     @JavascriptInterface public void setTheme(String t) {}
   }
