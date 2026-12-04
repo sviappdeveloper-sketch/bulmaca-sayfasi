@@ -1235,10 +1235,15 @@ function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small
  $('#reset').onclick=()=>modal('İlerleme silinsin mi?','<p>Seviye, jeton, kupa, rozetler, istatistikler ve yarım kalan bulmacalar silinir. Bu geri alınamaz.</p>',[['Vazgeç',()=>{},1],['Sil',()=>{const keep={set:S.set,acc:S.acc,name:S.name,color:S.color};try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({name:'Oyuncu',color:'#1d4ed8',xp:0,jeton:5,kupa:1000,stats:{},daily:{date:'',done:[]},streak:0,best:0,lastDaily:'',badges:[],week:{id:'',xp:0},duelW:0,duelL:0,saves:{},cgDone:[]},keep);save();toast('İlerleme sıfırlandı');goHome()}]])}
 
 
-/* ---------- reklam: her 5 oyunda bir geçiş reklamı (yalnızca Android uygulaması) ---------- */
-let ADON=false,adT=null;
-window.__bmAd=on=>{ADON=!!on;clearTimeout(adT);if(ADON)adT=setTimeout(()=>{ADON=false},120000)};
-function adGate(){if(!IS_APP||!NA||typeof NA.showAd!=='function')return;const n=S.adN||0;S.adN=n+1;save();if(n>0&&n%5===0){ADON=true;clearTimeout(adT);adT=setTimeout(()=>{ADON=false},120000);nat('showAd')}}
+/* ---------- reklam: her 3 dakikada bir geçiş reklamı (yalnızca Android uygulaması) ----------
+   Süre yalnızca uygulama açıkken sayılır. Süre dolduğunda oyun sürüyorsa reklam beklenir, oyun biter bitmez gelir. */
+const AD_MS=180000;let ADON=false,adT=null,adAcc=0,adShown=false,adLastTick=Date.now();
+window.__bmAd=on=>{clearTimeout(adT);if(on){ADON=true;adShown=true;adT=setTimeout(()=>{ADON=false},120000);return}
+ ADON=false;adAcc=adShown?0:AD_MS-30000;adShown=false};
+function adBusy(){if(ADON||document.hidden||document.getElementById('intro'))return true;if(G&&G.id&&!G.done)return true;if(ON&&(!ON.started||!ON.over))return true;return false}
+function adGate(){}
+if(IS_APP&&NA&&typeof NA.showAd==='function')setInterval(()=>{const now=Date.now(),dt=now-adLastTick;adLastTick=now;if(document.hidden||ADON)return;adAcc+=Math.min(dt,5000);
+ if(adAcc>=AD_MS&&!adBusy()){ADON=true;adShown=false;adT=setTimeout(()=>{ADON=false},120000);nat('showAd')}},2000);
 
 /* ---------- sayısal sudoku (9×9) ---------- */
 const S9L=['Kolay','Orta','Zor','Uzman'],S9N=[38,32,28,24];
@@ -1428,7 +1433,7 @@ function showOG(){G={};if(!ON||!ON.started||!ON.room){location.replace('#online'
  if(g==='amiral')amiralGame(T);else gsayiGame(T)}
 function botTable(kind){const st={moves:[],su:[null,null]};const T={me:0,online:false,names:[S.name,'Bilgisayar'],setup:p=>st.su[p],setMine:v=>{st.su[0]=v;if(T.redraw)T.redraw()},moves:()=>st.moves,
   send:m=>{st.moves.push(m);setTimeout(()=>{if(T.redraw)T.redraw()},0);return Promise.resolve()},
-  end:res=>{const k=res==='w'?20:res==='l'?-10:0;S.kupa=Math.max(0,S.kupa+k);addXP(res==='w'?30:10);save();nat('submitScore','kupa',String(S.kupa));snd(res==='w'?'win':res==='l'?'bad':'ok');
+  end:res=>{if(G)G.done=true;const k=res==='w'?20:res==='l'?-10:0;S.kupa=Math.max(0,S.kupa+k);addXP(res==='w'?30:10);save();nat('submitScore','kupa',String(S.kupa));snd(res==='w'?'win':res==='l'?'bad':'ok');
    setTimeout(()=>modal({w:'Kazandın!',l:'Bilgisayar kazandı',d:'Berabere'}[res],`<p>${k>0?'+'+k+' kupa · +30 XP':k<0?k+' kupa · +10 XP':'+10 XP'}</p><p class="note">Kupan: ${S.kupa}</p>`,[['Tekrar oyna',()=>route(),1],['Menü',()=>goBack()]],()=>goBack()),400)},st};return T}
 
 /* amiral battı */

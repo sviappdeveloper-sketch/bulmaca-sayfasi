@@ -219,7 +219,7 @@ public class MainActivity extends Activity {
   }
 
   // ---------------- Reklam (AdMob, geçiş reklamı) ----------------
-  // Oyun her 5 oyunda bir window.BMAndroid.showAd() çağırır. Reklam yoksa ya da yüklenmediyse oyun beklemeden sürer.
+  // Oyun her 3 dakikada bir (oyun sürüyorsa bitince) window.BMAndroid.showAd() çağırır. Reklam yoksa ya da yüklenmediyse oyun beklemeden sürer.
   private void setupAds() {
     try {
       consent = UserMessagingPlatform.getConsentInformation(this);
