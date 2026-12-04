@@ -441,9 +441,9 @@ if GONDER:
             try:
                 call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
                      "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
-                                       "appStoreVersion": {"data": {"type": "appStoreVersions", "id": SID}}}}}, quiet=True)
+                                       "appStoreVersion": {"data": {"type": "appStoreVersions", "id": SID}}}}})
             except urllib.error.HTTPError:
-                pass   # sürüm zaten bu gönderimde
+                pass   # sürüm zaten bu gönderimde ya da eksik var (yukarıdaki HATA)
         else:
             sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
                        "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]
