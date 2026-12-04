@@ -1,0 +1,43 @@
+# XcodeGen proje tanımı: `xcodegen generate` -> BulmacaSayfasi.xcodeproj
+# (Xcode projesi depoya konmaz; GitHub Actions derlemeden önce üretir.)
+name: BulmacaSayfasi
+options:
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: tr
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+targets:
+  BulmacaSayfasi:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: Sources
+      - path: Resources
+      # oyunun kendisi: Android'deki gibi public/ klasörü uygulamanın içine kopyalanır
+      - path: ../public
+        type: folder
+        buildPhase: resources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Bulmaca Sayfası
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen:
+          UIColorName: LaunchBG
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        DEVELOPMENT_TEAM: GS55JS3WKJ
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: NO

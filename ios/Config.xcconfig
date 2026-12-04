@@ -1,0 +1,8 @@
+// =====================================================================
+// Bulmaca Sayfası iOS ayarları
+// Not: xcconfig'te "//" yorum başlatır.
+// =====================================================================
+
+MARKETING_VERSION = 1.4.4
+CURRENT_PROJECT_VERSION = 1
+PRODUCT_BUNDLE_IDENTIFIER = com.sviapp.bulmacasayfasi

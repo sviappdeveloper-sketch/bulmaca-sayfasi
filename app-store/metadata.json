@@ -1,0 +1,36 @@
+{
+  "_aciklama": "tool/asc_islem.py bu dosyayı okuyup App Store Connect'e yazar. Sürüm ios/Config.xcconfig'teki MARKETING_VERSION.",
+  "locale": "tr",
+  "name": "Bulmaca Sayfası",
+  "subtitle": "Çengel, kare, günlük yarışma",
+  "promotionalText": "Gazetenin bulmaca sayfası şimdi telefonunda: çengel, kare, petek, mozaik ve daha fazlası. Her gün yeni 10 bulmaca, internetsiz oyna.",
+  "whatsNew": "İlk sürüm.",
+  "keywords": "bulmaca,çengel,kare bulmaca,kelime,sudoku,mozaik,kelime avı,petek,atasözü,günlük,gazete,zeka",
+  "description": "Gazete bulmacalarının en sevilenleri tek uygulamada: çengelden kareye, petek bulmacadan mozaiğe. Hepsi internetsiz oynanır.\n\nBULMACALAR\n• Çengel Bulmaca: boş karesi olmayan, tam dolu çengeller\n• Kare Bulmaca: klasik numaralı soldan sağa, yukarıdan aşağıya\n• Petek Bulmaca: altıgen peteklere saat yönünde kelime yaz\n• Mozaik: sayı ipuçlarıyla gizli resmi ortaya çıkar\n• Kelime Avı: harf tablosunda gizli kelimeleri bul\n• 5 Harf Sudoku: harflerle oynanan sudoku\n• Şifreli Atasözü: sayıları harfe çevir, atasözünü çöz\n• Harf Karıştırmaca ve Beş Harf: kelime bulma eğlencesi\n• Sayı Bulmaca: + ve − ipuçlarıyla gizli sayıyı bul\n\nGÜNLÜK YARIŞMA\nHer gün herkese aynı 10 bulmaca. Hızlı ve jetonsuz çöz, puanını günlük, haftalık ve aylık sıralamaya yazdır.\n\nİNGİLİZCE ALIŞTIRMA\nEnglish Crossword, Word Search, Scrambled Words, Five Letters ve Word Match ile oynayarak İngilizce kelime öğren.\n\nYARIŞMALAR\nKelime Oyunu (4 dakikada 12 soru), arkadaşınla aynı telefonda iki kişilik Kelime Oyunu, düello (Kolay, Orta, Zor, Uzman) ve haftalık lig.\n\nÖZELLİKLER\n• Gazete tarzı, düşündüren sorular\n• Kaldığın yerden devam: her bulmaca kendiliğinden kaydedilir\n• Jetonla harf ya da kelime açma\n• Seviye, kupa, seri ve rozetler\n• Açık ve koyu tema\n• Reklamsız, hesap gerektirmez, internetsiz oynanır\n\nSvi App Developer'ın bir uygulaması.",
+  "supportUrl": "https://sviapp.com/bulmaca-sayfasi/destek.html",
+  "marketingUrl": "https://sviapp.com/bulmaca-sayfasi/",
+  "privacyPolicyUrl": "https://sviapp.com/bulmaca-sayfasi/gizlilik.html",
+  "copyright": "2026 Seyfullah Sivi",
+  "primaryCategory": "GAMES",
+  "primarySubcategoryOne": "GAMES_WORD",
+  "primarySubcategoryTwo": "GAMES_PUZZLE",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "review": {
+    "contactFirstName": "Seyfullah",
+    "contactLastName": "Sivi",
+    "contactEmail": "sviapp.developer@gmail.com",
+    "contactPhone": "",
+    "demoAccountRequired": false,
+    "notes": "Bulmaca Sayfası is a Turkish newspaper-style puzzle game (crossword, word search, sudoku with letters, etc.). No login is needed and no account exists: all progress is stored only on the device, the app works fully offline. The app has no ads, no in-app purchases and collects no data. The daily competition leaderboard rivals are computer players (labelled 'bilgisayar'). Tap the screen to pass the intro."
+  },
+  "screenshots": {
+    "APP_IPHONE_67": [
+      "app-store/ekran-goruntuleri/1.png",
+      "app-store/ekran-goruntuleri/2.png",
+      "app-store/ekran-goruntuleri/3.png",
+      "app-store/ekran-goruntuleri/4.png",
+      "app-store/ekran-goruntuleri/5.png",
+      "app-store/ekran-goruntuleri/6.png"
+    ]
+  }
+}
