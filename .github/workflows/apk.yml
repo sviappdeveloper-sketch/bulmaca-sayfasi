@@ -1,67 +1,95 @@
+```yaml
 name: Android APK + AAB
+
 on:
   push:
     branches: [main]
     paths: ['public/**', 'android/**', '.github/workflows/apk.yml']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with:
+          distribution: temurin
+          java-version: '17'
+
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.14.3' }
-      - name: Oyun dosyalarını uygulamanın içine kopyala
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Oyun dosyalarını uygulamaya kopyala
         run: |
           mkdir -p android/app/src/main/assets/www
           cp -r public/. android/app/src/main/assets/www/
-      - name: Deneme APK'sı ve Play Store paketi (imzasız AAB) derle
+
+      - name: APK ve AAB derle
         working-directory: android
         run: |
           set -o pipefail
           gradle --no-daemon assembleDebug bundleRelease 2>&1 | tee /tmp/derleme.log
-      # Play Store yükleme anahtarı GitHub gizli ayarlarında varsa (PLAY_KEYSTORE_B64, PLAY_KEYSTORE_PASS) AAB imzalanır.
-      - name: Play Store paketini imzala (anahtar varsa)
+
+      - name: Play Store AAB paketini imzala
         env:
           KS_B64: ${{ secrets.PLAY_KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.PLAY_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.PLAY_KEY_PASS }}
         run: |
-          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
-            echo "$KS_B64" | base64 -d > /tmp/upload.jks
-            cp android/app/build/outputs/bundle/release/app-release.aab /tmp/BulmacaSayfasi-play.aab
-            jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore /tmp/upload.jks -storepass "$KS_PASS" -keypass "$KS_PASS" /tmp/BulmacaSayfasi-play.aab upload
-            rm -f /tmp/upload.jks
-          else
-            echo "Play anahtarı tanımlı değil; imzalı AAB atlandı."
+          set -e
+
+          if [ -z "$KS_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "İmzalama bilgileri eksik!"
+            exit 1
           fi
+
+          KEY_ALIAS="${KEY_ALIAS:-upload}"
+          KEY_PASS="${KEY_PASS:-$KS_PASS}"
+
+          echo "$KS_B64" | base64 --decode > /tmp/upload.jks
+
+          cp android/app/build/outputs/bundle/release/app-release.aab /tmp/BulmacaSayfasi-play.aab
+
+          jarsigner \
+            -sigalg SHA256withRSA \
+            -digestalg SHA-256 \
+            -keystore /tmp/upload.jks \
+            -storepass "$KS_PASS" \
+            -keypass "$KEY_PASS" \
+            /tmp/BulmacaSayfasi-play.aab \
+            "$KEY_ALIAS"
+
+          jarsigner -verify /tmp/BulmacaSayfasi-play.aab
+
+          rm -f /tmp/upload.jks
+
+      - name: APK ve imzalı AAB dosyalarını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: BulmacaSayfasi-Android
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            /tmp/BulmacaSayfasi-play.aab
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Çıktıları apk dalına koy
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/BulmacaSayfasi.apk
-          cp android/app/build/outputs/bundle/release/app-release.aab /tmp/BulmacaSayfasi-imzasiz.aab
+
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+
           git checkout --orphan apk
           git rm -rf --quiet .
-          cp /tmp/BulmacaSayfasi.apk /tmp/BulmacaSayfasi-imzasiz.aab .
-          if [ -f /tmp/BulmacaSayfasi-play.aab ]; then cp /tmp/BulmacaSayfasi-play.aab .; git add BulmacaSayfasi-play.aab; fi
-          echo "Derleme: ${GITHUB_SHA}" > SURUM.txt
-          git add BulmacaSayfasi.apk BulmacaSayfasi-imzasiz.aab SURUM.txt
-          git commit -m "Derleme ${GITHUB_SHA::7}"
-          git push -f origin apk
-      - name: Hata olursa derleme kaydını derleme-hatasi dalına koy
-        if: failure()
-        run: |
-          cp /tmp/derleme.log /tmp/kayit.log 2>/dev/null || echo "kayıt yok" > /tmp/kayit.log
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan derleme-hatasi
-          git rm -rf --quiet . || true
-          tail -c 200000 /tmp/kayit.log > derleme.log
-          echo "${GITHUB_SHA}" > SURUM.txt
-          git add derleme.log SURUM.txt
-          git commit -m "Derleme hatası ${GITHUB_SHA::7}"
-          git push -f origin derleme-hatasi
+
+          cp /tmp/BulmacaSayfasi.apk .
+          cp
