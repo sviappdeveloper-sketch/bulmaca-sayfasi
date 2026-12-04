@@ -34,6 +34,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Profil: ad, renk, Google ile giriş, Google Play Games (liderlik tabloları ve başarılar).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-05 (00:55): Kullanıcı App Privacy formunu yayımladı ("veri toplanmıyor"). asc-gonder başarılı: **iOS 1.4.4 (build 102) Apple incelemesine gönderildi.**
 - 2026-12-05 (00:45): App Store "Unable to Add for Review": Çin anakarası (güvenlik değerlendirmesi + AIGC beyanı istiyor) API ile satıştan çıkarıldı (asc_islem.py cin_kapat). Kalan tek engel App Privacy formu (kullanıcı telefondan dolduracak).
 - 2026-12-05 (gece): Kullanıcı "Gönder" dedi → asc-gonder çalıştırıldı. asc_islem.py düzeltildi: ilk sürümde whatsNew atlanır, inceleme telefonu aynı hesaptaki diğer uygulamadan okunur, fiyat Ücretsiz ve 175 ülke API ile ayarlanır. Metinler, 6 ekran görüntüsü, yaş derecesi, inceleme bilgisi, derleme 102 bağlı, fiyat ve ülkeler TAMAM. Tek engel: **App Privacy formu** (API ile yapılamıyor; "veri toplanmıyor" → Yayımla). Chrome bağlantısı yoktu. Form doldurulunca asc-gonder dalına yeniden push yeter (READY_FOR_REVIEW boş bir gönderim duruyor, betik onu kullanır).
 - 2026-12-04 (gece, 22:30): Kullanıcı `ASC_KEY_P8` (L3CL694D36) ekledi. testflight dalı derlemesi başarılı: **TestFlight 1.4.4 (build 102)** işlendi. App Store Connect: sitaresivi@icloud.com kullanıcısına Bulmaca Sayfası erişimi verildi; iç test grubu "Test" açıldı (otomatik dağıtım), sitaresivi@icloud.com ve sviapp.developer@gmail.com eklendi, 2 davet gitti.
@@ -55,7 +56,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - 2026-12-04: Depo kuruldu, ilk sürüm 1.0.0 yüklendi. Uygulama adı kullanıcı isteğiyle "Bulmaca Merkezi"nden **Bulmaca Sayfası** oldu. Günlük yarışma + serbest bölüm, tam dolu çengel, giriş/menü/geçişler, kayıt, ayarlar, profil eklendi.
 
 ## Bekleyen işler / kontrol edilecekler
-- **iOS:** anahtar, uygulama kaydı ve TestFlight tamam. Kalan: App Privacy formu ("veri toplanmıyor", Yayımla), sonra asc-gonder dalına push → inceleme (kullanıcı onay verdi). Sürüm yükseltirken ios/Config.xcconfig MARKETING_VERSION da güncellenmeli.
+- **iOS:** anahtar, uygulama kaydı ve TestFlight tamam. 1.4.4 Apple incelemesinde (2026-12-05); sonuç e-postayla gelir. Çin anakarası kapalı. Sürüm yükseltirken ios/Config.xcconfig MARKETING_VERSION da güncellenmeli.
 - **Play Games:** proje 2026-12-04 akşam yayınlandı; birkaç saat içinde herkes bağlanabilmeli. Hâlâ hata olursa kimlik bilgisi SHA-1'i ile APK imzasını karşılaştır.
 - **Play Console:** kapalı test 1.4.4 incelemede (2026-12-04). Üretime çıkmak için 12 test kullanıcısıyla 14 gün kapalı test gerekir. sitaresivi@icloud.com Play testine ancak bir Google hesabına bağlanırsa eklenebilir.
 - **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. Play'e çıkınca Play uygulama imzası SHA-1'ini de Firebase > Proje ayarları > Android uygulamasına ekle.
