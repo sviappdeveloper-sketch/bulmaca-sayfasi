@@ -387,15 +387,31 @@ def fiyat():
     print("   fiyat: Ücretsiz")
 
 
+def cin_kapat(av_id):
+    """Çin anakarası ek belge (güvenlik değerlendirmesi, AIGC beyanı) istediği için kapatılır."""
+    url = API.replace("/v1", "/v2") + f"/appAvailabilities/{av_id}/territoryAvailabilities?include=territory&limit=200"
+    while url:
+        r = call("GET", url)
+        for t in r["data"]:
+            ter = t["relationships"]["territory"]["data"]["id"]
+            if ter == "CHN":
+                if t["attributes"].get("available"):
+                    call("PATCH", f"/territoryAvailabilities/{t['id']}", {"data": {"type": "territoryAvailabilities",
+                         "id": t["id"], "attributes": {"available": False}}})
+                print("   Çin anakarası kapalı"); return
+        url = r.get("links", {}).get("next")
+
+
 def ulkeler():
     try:
-        call("GET", f"/apps/{APP_ID}/appAvailabilityV2", quiet=True)
-        print("   ülke kullanılabilirliği zaten var"); return
+        av = call("GET", f"/apps/{APP_ID}/appAvailabilityV2", quiet=True)["data"]
+        print("   ülke kullanılabilirliği zaten var")
+        cin_kapat(av["id"]); return
     except urllib.error.HTTPError:
         pass
     ter, url = [], "/territories?limit=200"
     while url:
-        r = call("GET", url); ter += [t["id"] for t in r["data"]]; url = r.get("links", {}).get("next")
+        r = call("GET", url); ter += [t["id"] for t in r["data"] if t["id"] != "CHN"]; url = r.get("links", {}).get("next")
     body = {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True},
             "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}},
                               "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": f"${{t{i}}}"} for i in range(len(ter))]}}},
