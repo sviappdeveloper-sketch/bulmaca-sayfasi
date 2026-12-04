@@ -92,4 +92,24 @@ jobs:
           git rm -rf --quiet .
 
           cp /tmp/BulmacaSayfasi.apk .
-          cp
+          cp /tmp/BulmacaSayfasi-play.aab .
+
+          echo "Derleme: ${GITHUB_SHA}" > SURUM.txt
+
+          git add BulmacaSayfasi.apk BulmacaSayfasi-play.aab SURUM.txt
+          git commit -m "Derleme ${GITHUB_SHA::7}"
+          git push -f origin apk
+
+      - name: Hata olursa derleme kaydını sakla
+        if: failure()
+        run: |
+          cp /tmp/derleme.log /tmp/kayit.log 2>/dev/null || echo "kayıt yok" > /tmp/kayit.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan derleme-hatasi
+          git rm -rf --quiet . || true
+          tail -c 200000 /tmp/kayit.log > derleme.log
+          echo "${GITHUB_SHA}" > SURUM.txt
+          git add derleme.log SURUM.txt
+          git commit -m "Derleme hatası ${GITHUB_SHA::7}"
+          git push -f origin derleme-hatasi
