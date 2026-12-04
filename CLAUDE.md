@@ -15,13 +15,14 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Bu dosyayı güncel tut:** Her oturumun sonunda yaptığın işi tarihiyle "Son işlemler" bölümünün en üstüne ekle, "Bekleyen işler" bölümünü güncelle, sonra commit'leyip push'la.
 
 ## Uygulama durumu
-- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.1.0** (kod 2).
+- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.2.0** (kod 3).
 - Oyunun tamamı `public/index.html` içinde; derlemede `android/app/src/main/assets/www/` içine kopyalanır, internetsiz çalışır.
 - `public/index.html` üretilir: kaynak oyun kodu + kelime bankası (~800 kelime/ipucu) + 120 hazır, **boşluksuz** çengel (10×8). Çengeller çevrimdışı bir üreticiyle yapıldı; her harf en az bir kelimede, her soru kutusunda 1–2 soru var, hepsi doğrulandı.
 - GitHub Actions: `apk.yml` → `apk` dalına `BulmacaSayfasi.apk` ve imzasız AAB koyar. Derleme bozulursa kayıt `derleme-hatasi` dalına düşer.
 - Deneme APK'sı `android/test-imza.keystore` ile imzalanır (şifre `bulmaca-test`). SHA-1: `AE:E2:A7:BB:4E:2F:FD:DF:E0:49:B4:6D:D0:3D:1C:47:9C:98:A7:18` (Google girişi için OAuth istemcisine bu eklenmeli).
 
 ## Oyunda neler var
+- **Tasarım (1.2.0):** modern, üç boyutlu görünüm; mor (#6c4cf5) ana renk, altın sarısı vurgu, her oyunun kendi renkli 3B simgesi, yüzen alt sekme çubuğu, Nunito yazı tipi. Her oyunda "Nasıl oynanır?" düğmesi; ilk açılışta kurallar kendiliğinden gösterilir.
 - Petek (bal peteği) görünümlü açılış animasyonu ve başlık, ana menü, alt sekmeler (Merkez, Günlük, Serbest, Yarışma, Profil), sayfa geçiş animasyonları.
 - Android geri tuşu `window.__bmBack()` ile: önce açık pencere kapanır, sonra bir önceki sayfa; ana menüde uygulamadan çıkar.
 - **Günlük Yarışma:** her gün herkese aynı 4 bulmaca (çengel, kare + mozaik/sudoku/şifre/avı/petek/karıştırmaca/beş harften dönüşümlü 2). Her biri bir kez puan verir (süre ve jetona göre). Günlük / haftalık / aylık sıralama tablosu. Gerçek oyuncu yokken tablodaki rakipler "bilgisayar" etiketli.
@@ -33,11 +34,12 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Profil: ad, renk, Google ile giriş, Google Play Games (liderlik tabloları ve başarılar).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-04: 1.2.0 — Kullanıcı iç tasarımı beğenmedi: tüm tasarım ve renkler baştan değişti (modern, 3B, mor/altın). Play Console'da uygulama oluşturuldu (kullanıcı beyanları kendisi onayladı). Play Games Hizmetleri projesi açıldı (proje kimliği 88256804196, bulut projesi bulmaca-sayfasi), Android kimlik bilgisi eklendi; 6 skor tablosu (Günlük/Haftalık/Aylık Puan, Kupa, Toplam XP, Kelime Oyunu) ve 10 başarı taslak olarak oluşturuldu, kimlikleri strings.xml'de.
 - 2026-12-04: 1.1.0 — Petek bulmaca, harf karıştırmaca, beş harf ve 5 İngilizce alıştırma eklendi; açılış ve başlık petek görünümüne geçti. Firebase projesi **bulmaca-sayfasi** açıldı (Analytics ve Gemini kapalı), Google girişi açıldı, Android uygulaması `com.sviapp.bulmacasayfasi` + test SHA-1 eklendi; Web client ID strings.xml'e yazıldı (Google ile giriş artık çalışmalı).
 - 2026-12-04: Depo kuruldu, ilk sürüm 1.0.0 yüklendi. Uygulama adı kullanıcı isteğiyle "Bulmaca Merkezi"nden **Bulmaca Sayfası** oldu. Günlük yarışma + serbest bölüm, tam dolu çengel, giriş/menü/geçişler, kayıt, ayarlar, profil eklendi.
 
 ## Bekleyen işler / kontrol edilecekler
 - **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. Play'e çıkınca Play uygulama imzası SHA-1'ini de Firebase > Proje ayarları > Android uygulamasına ekle.
-- **Google Play Games:** Play Console'da uygulamayı oluştur, Play Games Hizmetleri'ni aç; proje kimliğini `game_services_project_id`'ye, liderlik tablolarını (`lb_gunluk`, `lb_haftalik`, `lb_aylik`, `lb_kupa`, `lb_xp`, `lb_ko`) ve başarıları (`ach_*`) aynı dosyaya yaz. Aylık tablo için ayrı liderlik tablosu kullanılır (Play'de yalnızca günlük/haftalık/tüm zamanlar görünümü var).
+- **Google Play Games:** Kurulum yapıldı, kimlikler strings.xml'de. Kalanlar: Play Games projesine test kullanıcısı ekle (sviapp.developer@gmail.com ve sitaresivi@icloud.com), Özellikler (ad/açıklama/simge) doldur, projeyi yayınla. Yayınlanana kadar yalnızca test kullanıcıları bağlanabilir. Play'e yükleme anahtarıyla imzalanınca Play imza SHA-1'i için ikinci Android kimlik bilgisi gerekir.
 - Gerçek oyuncuyla aylık sıralama ve cihazlar arası ilerleme için sunucu (Firebase) gerekebilir.
 - Play Store kaydı: mağaza metinleri, ekran görüntüleri, gizlilik sayfası (`public/gizlilik.html`, sviapp.com'a taşınacak).

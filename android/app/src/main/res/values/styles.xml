@@ -3,8 +3,8 @@
     <item name="android:windowBackground">@color/bg</item>
     <item name="android:statusBarColor">@color/bg</item>
     <item name="android:navigationBarColor">@color/nav</item>
-    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightStatusBar">false</item>
   </style>
-  <color name="bg">#FFCF1F</color>
-  <color name="nav">#15171C</color>
+  <color name="bg">#6C4CF5</color>
+  <color name="nav">#1D1850</color>
 </resources>
