@@ -182,7 +182,13 @@ def surum_metinleri():
         attrs["whatsNew"] = META["whatsNew"]
     l = next((x for x in locs if x["attributes"]["locale"] == LOC), None)
     if l:
-        call("PATCH", f"/appStoreVersionLocalizations/{l['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": l["id"], "attributes": attrs}})
+        try:
+            call("PATCH", f"/appStoreVersionLocalizations/{l['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": l["id"], "attributes": attrs}}, quiet=True)
+        except urllib.error.HTTPError as e:
+            if "whatsNew" not in getattr(e, "body", "") or "whatsNew" not in attrs:
+                print("HATA", e.code, getattr(e, "body", "")[:1500]); raise
+            attrs.pop("whatsNew")   # ilk sürümde "yenilikler" alanı düzenlenemez
+            call("PATCH", f"/appStoreVersionLocalizations/{l['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": l["id"], "attributes": attrs}})
     else:
         l = call("POST", "/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations",
                  "attributes": {"locale": LOC, **attrs},
@@ -271,9 +277,25 @@ adim("İçerik hakları", lambda: call("PATCH", f"/apps/{APP_ID}", {"data": {"ty
      "attributes": {"contentRightsDeclaration": META["contentRights"]}}}))
 
 
+def baska_uygulamadan_tel():
+    """Aynı hesaptaki diğer uygulamaların inceleme bilgisindeki telefonu bulur (yalnızca okur)."""
+    for a in call("GET", "/apps?limit=50")["data"]:
+        if a["id"] == APP_ID:
+            continue
+        try:
+            for v in call("GET", f"/apps/{a['id']}/appStoreVersions?limit=5", quiet=True)["data"]:
+                d = call("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail", quiet=True).get("data")
+                if d and d["attributes"].get("contactPhone"):
+                    print("   telefon şu uygulamanın inceleme bilgisinden alındı:", a["attributes"]["name"])
+                    return d["attributes"]["contactPhone"]
+        except urllib.error.HTTPError:
+            continue
+    return None
+
+
 def inceleme():
     rv = dict(META["review"])
-    tel = os.environ.get("ASC_TEL") or rv.get("contactPhone")
+    tel = os.environ.get("ASC_TEL") or rv.get("contactPhone") or baska_uygulamadan_tel()
     rv.pop("contactPhone", None)
     if tel:
         rv["contactPhone"] = tel
@@ -347,12 +369,45 @@ def derleme():
 BUILD = adim("Derleme", derleme)
 
 # ---------------------------------------------------------------- elle yapılacaklar
+def fiyat():
+    try:
+        ps = call("GET", f"/apps/{APP_ID}/appPriceSchedule/manualPrices?limit=1", quiet=True)
+        if ps.get("data"):
+            print("   fiyat planı zaten var"); return
+    except urllib.error.HTTPError:
+        pass
+    pts = call("GET", f"/apps/{APP_ID}/appPricePoints?filter[territory]=USA&limit=200")["data"]
+    sifir = next(x for x in pts if float(x["attributes"]["customerPrice"]) == 0)
+    call("POST", "/appPriceSchedules", {"data": {"type": "appPriceSchedules", "relationships": {
+        "app": {"data": {"type": "apps", "id": APP_ID}},
+        "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+        "manualPrices": {"data": [{"type": "appPrices", "id": "${p0}"}]}}},
+        "included": [{"type": "appPrices", "id": "${p0}", "attributes": {"startDate": None},
+                      "relationships": {"appPricePoint": {"data": {"type": "appPricePoints", "id": sifir["id"]}}}}]})
+    print("   fiyat: Ücretsiz")
+
+
+def ulkeler():
+    try:
+        call("GET", f"/apps/{APP_ID}/appAvailabilityV2", quiet=True)
+        print("   ülke kullanılabilirliği zaten var"); return
+    except urllib.error.HTTPError:
+        pass
+    ter, url = [], "/territories?limit=200"
+    while url:
+        r = call("GET", url); ter += [t["id"] for t in r["data"]]; url = r.get("links", {}).get("next")
+    body = {"data": {"type": "appAvailabilities", "attributes": {"availableInNewTerritories": True},
+            "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}},
+                              "territoryAvailabilities": {"data": [{"type": "territoryAvailabilities", "id": f"${{t{i}}}"} for i in range(len(ter))]}}},
+            "included": [{"type": "territoryAvailabilities", "id": f"${{t{i}}}", "attributes": {"available": True},
+                          "relationships": {"territory": {"data": {"type": "territories", "id": t}}}} for i, t in enumerate(ter)]}
+    call("POST", API.replace("/v1", "/v2") + "/appAvailabilities", body)
+    print(f"   {len(ter)} ülkede kullanılabilir")
+
+
+adim("Fiyat (ücretsiz)", fiyat)
+adim("Ülkeler (tümü)", ulkeler)
 print("\n== Kontroller")
-try:
-    ps = call("GET", f"/apps/{APP_ID}/appPriceSchedule", quiet=True)
-    print("   fiyat planı var")
-except urllib.error.HTTPError:
-    eksikler.append("Fiyat: App Store Connect > Fiyatlandırma ve Kullanılabilirlik > Ücretsiz (0 TL), tüm ülkeler")
 eksikler.append("App Privacy (Uygulama Gizliliği) formu API ile doldurulamıyor: yanıtlar app-store/README.md içinde. "
                 "Formu bir kez doldurup 'Yayımla' demen yeterli.")
 
