@@ -38,6 +38,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Profil: ad, renk, Google ile giriş, Google Play Games (liderlik tabloları ve başarılar).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-05 (14:27): Kullanıcı isteğiyle Play "Test Hesapları" listesindeki 42 kişiye sviapp.developer@gmail.com Gmail'inden (Gizli/Bcc) yalnız indirme bağlantısı gönderildi: https://play.google.com/store/apps/details?id=com.sviapp.bulmacasayfasi (konu "Bulmaca Sayfası").
 - 2026-12-05 (14:10): Kullanıcı "son değişiklikleri App Store ve Play Store'a işle" + "eski ampullü logo hiçbir yerde kalmasın" dedi. Chrome bağlıydı:
   - **Firebase Realtime Database açıldı** (us-central1, adres bulmaca-sayfasi-default-rtdb.firebaseio.com). Kurallar yayınlandı: yalnız `rooms/<4 rakam>` okunur/yazılır, gerisi kapalı (`$k.matches(/^[0-9][0-9][0-9][0-9]$/)`; `{4}` sayacı RTDB'de geçersiz). Tarayıcıdan PUT/PATCH/POST/GET/DELETE ve EventSource denendi, çalışıyor. Not: `r/0`, `r/1` anahtarları Firebase'de dizi olarak döner (kod buna uygun).
   - **AdMob:** "Bulmaca Sayfası Android" uygulaması + "Bulmaca Sayfası Geçiş" birimi açıldı, strings.xml'e yazıldı (derleme 56ccda7). sviapp.com/app-ads.txt zaten doğru. AdMob'da "Mağaza ekle" (Play'e çıkınca bağlanacak).
