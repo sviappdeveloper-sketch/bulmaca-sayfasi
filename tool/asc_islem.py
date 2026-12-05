@@ -432,6 +432,8 @@ if GONDER:
     def gonder():
         if not BUILD:
             raise RuntimeError("bağlı derleme yok")
+        if "VIDEO_LINK" in META["review"].get("notes", ""):
+            raise RuntimeError("inceleme notunda ekran kaydı bağlantısı eksik (VIDEO_LINK)")
         # Reddedilmiş (çözülmemiş sorunlu) ya da hazırlanan bir gönderim varsa onu yeniden gönder
         acik = call("GET", f"/reviewSubmissions?filter[app]={APP_ID}&filter[platform]=IOS"
                            f"&filter[state]=UNRESOLVED_ISSUES,READY_FOR_REVIEW&limit=5")["data"]
