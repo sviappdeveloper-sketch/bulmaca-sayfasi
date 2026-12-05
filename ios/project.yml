@@ -40,4 +40,5 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.0"
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Resources/BulmacaSayfasi.entitlements
         ENABLE_USER_SCRIPT_SANDBOXING: NO

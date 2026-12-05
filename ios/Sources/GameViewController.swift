@@ -1,11 +1,12 @@
 import UIKit
 import WebKit
+import AuthenticationServices
 
 // =====================================================================
 // Bulmaca Sayfası iOS kabuğu
 // Oyun (public/ klasörü) uygulamanın içinden "bulmaca://app/" adresiyle açılır, internetsiz çalışır.
 // Web kodu window.BMiOS görünce Android'e özel Google / Play Games bölümünü gizler.
-// Köprü: titreşim ("vibrate") ve paylaşım ("share").
+// Köprü: titreşim ("vibrate"), paylaşım ("share") ve Apple ile giriş ("appleSignIn" -> window.__bmApple).
 // =====================================================================
 final class GameViewController: UIViewController {
   static let background = UIColor(red: 0.086, green: 0.2, blue: 0.502, alpha: 1)
@@ -69,9 +70,39 @@ final class GameViewController: UIViewController {
       let vc = UIActivityViewController(activityItems: [text], applicationActivities: nil)
       vc.popoverPresentationController?.sourceView = view
       present(vc, animated: true)
+    case "appleSignIn":
+      let req = ASAuthorizationAppleIDProvider().createRequest()
+      req.requestedScopes = [.fullName, .email]
+      let c = ASAuthorizationController(authorizationRequests: [req])
+      c.delegate = self
+      c.presentationContextProvider = self
+      c.performRequests()
     default:
       break
     }
+  }
+
+  fileprivate func sendApple(ok: Bool, value: String) {
+    let data = try? JSONSerialization.data(withJSONObject: [value], options: [])
+    let arg = data.flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+    web?.evaluateJavaScript("window.__bmApple&&window.__bmApple(\(ok ? "true" : "false"),\(arg)[0])", completionHandler: nil)
+  }
+}
+
+extension GameViewController: ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
+  func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+    view.window ?? ASPresentationAnchor()
+  }
+  func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+    guard let cred = authorization.credential as? ASAuthorizationAppleIDCredential else { sendApple(ok: false, value: "hata"); return }
+    let name = [cred.fullName?.givenName, cred.fullName?.familyName].compactMap { $0 }.joined(separator: " ")
+    let info: [String: String] = ["user": cred.user, "name": name, "email": cred.email ?? ""]
+    let json = (try? JSONSerialization.data(withJSONObject: info, options: [])).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    sendApple(ok: true, value: json)
+  }
+  func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+    let canceled = (error as? ASAuthorizationError)?.code == .canceled
+    sendApple(ok: false, value: canceled ? "cancel" : "hata")
   }
 }
 

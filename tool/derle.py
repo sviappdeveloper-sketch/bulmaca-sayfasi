@@ -6,7 +6,10 @@ D = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(D, 'oyun-kaynak.html'), encoding='utf-8').read()
 bank = open(os.path.join(D, 'kelime-bankasi.txt'), encoding='utf-8').read().strip()
 cg = open(os.path.join(D, 'cengeller.json'), encoding='utf-8').read().strip()
+cgk = open(os.path.join(D, 'cengeller-kucuk.json'), encoding='utf-8').read().strip()
+kp = os.path.join(D, 'firebase-web-key.txt')
+fbkey = open(kp).read().strip() if os.path.exists(kp) else ''
 assert '`' not in bank and '${' not in bank
-out = src.replace('__BANK__', bank, 1).replace('__CG__', cg, 1)
+out = src.replace('__BANK__', bank, 1).replace('__FBKEY__', fbkey, 1).replace('__CGK__', cgk, 1).replace('__CG__', cg, 1)
 open(os.path.join(D, '..', 'public', 'index.html'), 'w', encoding='utf-8').write(out)
 print('public/index.html yazıldı', len(out))

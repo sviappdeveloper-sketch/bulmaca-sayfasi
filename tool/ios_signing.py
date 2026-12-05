@@ -73,6 +73,22 @@ else:
         "identifier": BUNDLE, "name": APP_NAME, "platform": "IOS"}}})["data"]
     print("Paket kimliği oluşturuldu:", BUNDLE)
 
+# 2) "Sign in with Apple" yeteneği paket kimliğinde açık olsun (profil bunu içermeli)
+caps = call("GET", f"/bundleIds/{bundle['id']}/bundleIdCapabilities")["data"]
+if any(c["attributes"].get("capabilityType") == "APPLE_ID_AUTH" for c in caps):
+    print("Apple ile giriş yeteneği açık")
+else:
+    try:
+        call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+            "attributes": {"capabilityType": "APPLE_ID_AUTH", "settings": [
+                {"key": "APPLE_ID_AUTH_APP_CONSENT", "options": [{"key": "PRIMARY_APP_CONSENT"}]}]},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}}}})
+    except urllib.error.HTTPError:
+        call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+            "attributes": {"capabilityType": "APPLE_ID_AUTH"},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}}}})
+    print("Apple ile giriş yeteneği açıldı")
+
 # 3) App Store Connect uygulama kaydı (API ile açılamaz; yoksa yükleme başarısız olur)
 apps = call("GET", f"/apps?filter[bundleId]={BUNDLE}")["data"]
 if apps:

@@ -437,7 +437,7 @@ body.haskb #app{padding-bottom:calc(196px + var(--sb))}
 .sd{border:4px solid #14213d;border-radius:20px;box-shadow:var(--sh-l)}
 .cell{background:linear-gradient(165deg,#fff,#edf3fb);box-shadow:inset 0 -2px 0 rgba(20,60,130,.12),inset 0 1px 0 #fff}
 :root[data-theme=dark] .cell{background:linear-gradient(165deg,#263c63,#1e3255);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
-.cell.cur,.cell.okw.cur{background:linear-gradient(165deg,#ffe680,#ffc21a);box-shadow:0 0 0 2px #ffb703,0 4px 12px rgba(255,180,0,.6);z-index:1}
+.cell.cur,.cell.okw.cur{color:#14213d;background:linear-gradient(165deg,#ffe680,#ffc21a);box-shadow:0 0 0 2px #ffb703,0 4px 12px rgba(255,180,0,.6);z-index:1}
 .cell.inw{background:linear-gradient(165deg,#e3f1ff,#cfe5ff)}
 .cell.okw{background:linear-gradient(165deg,rgba(74,222,128,.16),rgba(34,197,94,.24)),#fff;color:#166534;box-shadow:inset 0 -2px 0 rgba(22,101,52,.12)}
 .cell.okw.inw{background:linear-gradient(165deg,rgba(74,222,128,.22),rgba(34,197,94,.3)),#e3f1ff}
@@ -518,6 +518,19 @@ body.haskb #app{padding-bottom:calc(196px + var(--sb))}
 .cds .pl span{font-size:22px;min-width:28px;text-align:center}.cds .pl b{font-size:13px}
 .cds .pl.on{background:linear-gradient(165deg,#5ee08f,#1f9d55);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 8px 16px -8px rgba(31,157,85,.9);transform:scale(1.05)}
 .cdu .cbar{min-height:44px}
+.ko .kans{display:block;width:100%;margin:12px 0 4px;padding:14px;font-size:18px;font-weight:900;border-radius:16px}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0}
+.pyr .pr{display:flex;gap:5px;padding:3px;border-radius:14px;cursor:pointer}
+.pyr .pr.on{background:rgba(255,183,3,.22);box-shadow:0 0 0 2px #ffb703}
+.pyr .pr b{width:clamp(30px,10.5vw,46px);height:clamp(30px,10.5vw,46px);display:grid;place-items:center;border-radius:10px;font-size:clamp(17px,5.6vw,26px);font-weight:900;background:linear-gradient(165deg,#fff,#e9f0fa);color:#14213d;box-shadow:0 3px 0 rgba(20,60,130,.22)}
+.pyr .pr b.f{background:linear-gradient(165deg,#ffe27a,#f2b705);color:#5a3200;box-shadow:0 3px 0 #b97d00}
+.pyr .pr b.h{color:#1d4ed8}
+.pyr .pr b.nx{box-shadow:0 0 0 2px var(--pri),0 3px 0 rgba(20,60,130,.22)}
+.pyr .pr.ok b:not(.f){background:linear-gradient(165deg,#bbf7d0,#4ade80);color:#14532d;box-shadow:0 3px 0 #16a34a}
+.pyr .pr.bad{animation:fn .45s}
+.pirq{background:var(--card);border-radius:16px;padding:12px 14px;margin:6px 0;font-weight:800;text-align:center;box-shadow:var(--sh-s)}
+.pirq small{display:block;color:var(--mut);font-weight:700;margin-bottom:3px}
+.pirgo{display:block;width:100%;padding:14px;font-size:18px;font-weight:900;border-radius:16px;margin:4px 0 8px}
 .cw .cell.mine{background:linear-gradient(165deg,#d4f8e1,#93e4b2);color:#0b5c2c}
 .cw .cell.opp{background:linear-gradient(165deg,#e1eaff,#adc4f6);color:#1d3a8a}
 .cw .cell.just{animation:pop .35s ease-out}
@@ -568,7 +581,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const level=()=>Math.floor(Math.sqrt(S.xp/60))+1;
 const lvlPct=()=>{const l=level(),a=60*(l-1)**2,b=60*l**2;return Math.round((S.xp-a)/(b-a)*100)};
 function addXP(x){S.xp+=x;const w=weekInfo().id;if(S.week.id!==w)S.week={id:w,xp:0};S.week.xp+=x;if(level()>=10)badge('lvl10');nat('submitScore','xp',String(S.xp));nat('submitScore','hafta',String(S.week.xp))}
-function applyTheme(){const t=S.set.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(document.documentElement.dataset.theme&&S.set._themed)delete document.documentElement.dataset.theme}
+function applyTheme(){const t=S.set.theme;const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(mq&&mq.matches?'dark':'light');if(mq&&!applyTheme._l){applyTheme._l=1;const f=()=>{if(S.set.theme!=='light'&&S.set.theme!=='dark')applyTheme()};mq.addEventListener?mq.addEventListener('change',f):mq.addListener&&mq.addListener(f)}}
 
 /* ---------- ses ve titreşim ---------- */
 let AC=null;
@@ -581,6 +594,7 @@ function vib(ms){if(!S.set.vib)return;if(IS_APP&&NA.vibrate){nat('vibrate',ms);r
 const BANK=`__BANK__`.split('|').map(x=>{const i=x.indexOf('=');return{w:x.slice(0,i),c:x.slice(i+1)}});
 const CLUE=new Map();BANK.forEach(b=>{if(!CLUE.has(b.w))CLUE.set(b.w,b.c)});
 const CG=__CG__;
+const CGK=__CGK__; // Çengel Kapışması için küçük (7×6) çengeller
 const THEMES={
  Meyveler:['ELMA','ARMUT','KİRAZ','ÜZÜM','İNCİR','KAVUN','KARPUZ','ERİK','LİMON','PORTAKAL','MUZ','AYVA','NAR','ŞEFTALİ','KAYISI','ÇİLEK'],
  Hayvanlar:['ASLAN','KAPLAN','ZEBRA','ZÜRAFA','TİLKİ','KURT','TAVŞAN','MAYMUN','DEVE','FİL','AYI','YUNUS','BAYKUŞ','KARTAL','SERÇE','PENGUEN'],
@@ -617,10 +631,11 @@ const GAMES={
  enes:{t:'Word Match',d:'Soldaki İngilizce kelimeyi seç, sağdaki Türkçe anlamına dokun.',tile:'EN=',en:1},
  sudoku9:{t:'Sayısal Sudoku',d:'9×9 tabloyu 1–9 rakamlarıyla doldur: her satırda, her sütunda ve her kalın çizgili 3×3 kutuda her rakam bir kez geçer. Kalem modunda küçük notlar alabilirsin. Kolay, Orta, Zor ve Uzman seviyeleri var.',tile:'S9'},
  islem:{t:'Bir İşlem',d:'Altı sayıyla hedef sayıya ulaş. Bir sayıya dokun, işlemi seç (+ − × ÷), sonra ikinci sayıya dokun: ikisi sonuçla yer değiştirir. Her sayıyı bir kez kullanırsın. Hedefi tam bulunca çözülür.',tile:'+×'},
+ pir:{t:'Harf Piramidi',d:'Bütün kelimeler aynı harfle başlar. Satıra dokun, ipucuna bakıp kelimeyi yaz ve "Kontrol et"e bas. 3 harften 7 harfe kadar beş kelimeyi de bul.',tile:'PİR'},
  adam:{t:'Adam Asmaca',d:'İpucundan gizli kelimeyi harf harf bul. Kelimede olmayan her harf adamı biraz daha asar; 6 yanlışta oyun biter.',tile:'ADM'},
  ko:{t:'Kelime Oyunu',d:'4 dakikada 4–10 harfli kelimeleri bil. Harf alırsan o sorunun puanı düşer.',tile:'?AB'}
 };
-const PUZZ7=['cengel','kare','mozaik','avi','sudoku','sifre','sayi'],PUZZ_TR=['cengel','kare','petek','mozaik','avi','sudoku','sudoku9','islem','adam','sifre','kar','bes','sayi'],PUZZ_EN=['encw','enws','enan','enbes','enes'],PUZZ=PUZZ_TR.concat(PUZZ_EN);
+const PUZZ7=['cengel','kare','mozaik','avi','sudoku','sifre','sayi'],PUZZ_TR=['cengel','kare','petek','mozaik','avi','sudoku','sudoku9','islem','adam','pir','sifre','kar','bes','sayi'],PUZZ_EN=['encw','enws','enan','enbes','enes'],PUZZ=PUZZ_TR.concat(PUZZ_EN);
 const BADGES=[['ilk','İlk Bulmaca','Bir bulmaca çöz'],['ipucusuz','Kalemsiz Usta','Jeton harcamadan çöz'],['seri3','Üç Gün Seri','Günün bulmacalarını 3 gün üst üste bitir'],['seri7','Haftanın Yıldızı','7 gün seri yap'],['duello','Düello Galibi','Bir rakibi yen'],['hepsi','Gazete Kurdu','Yedi bulmaca türünün hepsini çöz'],['ko','Kelime Canavarı','Kelime Oyununda 3000 puan yap'],['lvl10','Onuncu Seviye','10. seviyeye ulaş'],['cengel10','Çengel Ustası','10 çengel bitir'],['english','English Star','Beş İngilizce alıştırmanın hepsini çöz']];
 const BOTS=[{n:'Kolay rakip',d:'Kolay',m:1.7,lv:1},{n:'Orta rakip',d:'Orta',m:1.2,lv:2},{n:'Zor rakip',d:'Zor',m:.85,lv:3},{n:'Uzman rakip',d:'Uzman',m:.6,lv:4}];
 const DUEL={avi:150,sudoku:140,sudoku9:420,islem:150,mozaik:300,sifre:240,cengel:600,kare:450};
@@ -640,6 +655,8 @@ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z" fill="currentColor"/></svg>',
  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M10.3 3h3.4l.5 2.4 1.7.7 2-1.4 2.4 2.4-1.4 2 .7 1.7 2.4.5v3.4l-2.4.5-.7 1.7 1.4 2-2.4 2.4-2-1.4-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2 1.4-2.4-2.4 1.4-2-.7-1.7L3 13.7v-3.4l2.4-.5.7-1.7-1.4-2 2.4-2.4 2 1.4 1.7-.7z"/><circle cx="12" cy="12" r="3"/></svg>',
+ ap:'<svg viewBox="0 0 24 24"><path fill="#000" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>',
+ em:'<svg viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
  g:'<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg>',
  pg:'<svg viewBox="0 0 24 24"><path fill="#01875f" d="M5 3.5v17l9.5-8.5z"/><path fill="#ffd400" d="m14.5 12 3-2.7 3.3 1.9c.9.5.9 1.1 0 1.6l-3.3 1.9z"/><path fill="#e4312b" d="M5 20.5 14.5 12l3 2.7-10.8 6.1c-.7.4-1.3.2-1.7-.3z"/><path fill="#3bccff" d="M5 3.5c.4-.5 1-.7 1.7-.3l10.8 6.1-3 2.7z"/></svg>'};
 
@@ -680,7 +697,7 @@ function duelTick(s){const p=Math.min(1,s/ctx.botT);const b=$('#dbar');if(b)b.st
 
 function win(id,extraTxt=''){
  if(G.done)return;G.done=true;stopTimers();clearSave();
- const t=elapsed();const base={cengel:80,kare:60,mozaik:50,avi:30,sudoku:35,sifre:40,sayi:30,petek:45,kar:35,bes:35,encw:60,enws:30,enan:35,enbes:35,enes:25,sudoku9:70,islem:40,adam:30}[id]||30;
+ const t=elapsed();const base={cengel:80,kare:60,mozaik:50,avi:30,sudoku:35,sifre:40,sayi:30,petek:45,kar:35,bes:35,encw:60,enws:30,enan:35,enbes:35,enes:25,sudoku9:70,islem:40,adam:30,pir:35}[id]||30;
  let xp=Math.max(10,Math.round(base*(1+Math.max(0,1-t/600))-G.hints*5));if(ctx.mode==='daily')xp+=20;
  const st=S.stats[id]||(S.stats[id]={p:0,w:0,best:0});st.w++;if(!st.best||t<st.best)st.best=Math.round(t);
  addXP(xp);S.jeton++;badge('ilk');if(!G.hints)badge('ipucusuz');if(PUZZ7.every(k=>S.stats[k]&&S.stats[k].w))badge('hepsi');if(PUZZ_EN.every(k=>S.stats[k]&&S.stats[k].w))badge('english');if(id==='cengel'&&st.w>=10)badge('cengel10');
@@ -756,7 +773,7 @@ function startGame(id,opt={}){
  G={id,key,noSave:ctx.mode==='duel'||ctx.mode==='online',hints:sv?sv.h||0:0,done:false,t:sv?sv.t:0,resumed:!!sv};
  if(!sv){(S.stats[id]||(S.stats[id]={p:0,w:0,best:0})).p++}
  if(ctx.mode==='daily'&&!sv)rnd=seeded('bm|'+today()+'|'+id);if(ctx.mode==='online')rnd=seeded('on|'+ON.room.seed+'|'+id);
- try{({cengel:startCengel,kare:startKare,mozaik:startMoz,avi:startAvi,sudoku:startSud,sifre:startSifre,sayi:startSayi,petek:startPetek,kar:startKar,bes:startBes,encw:startEncw,enws:startAvi,enan:startKar,enbes:startBes,enes:startEs,sudoku9:startS9,islem:startIslem,adam:startAdam})[id](id,sv)}finally{rnd=Math.random}
+ try{({cengel:startCengel,kare:startKare,mozaik:startMoz,avi:startAvi,sudoku:startSud,sifre:startSifre,sayi:startSayi,petek:startPetek,kar:startKar,bes:startBes,encw:startEncw,enws:startAvi,enan:startKar,enbes:startBes,enes:startEs,sudoku9:startS9,islem:startIslem,adam:startAdam,pir:startPir})[id](id,sv)}finally{rnd=Math.random}
  persist();app.scrollTop=0}
 function openGame(id,mode,fresh){if(mode&&mode.mode==='daily'){const r=(S.dlog[today()]||{})[id];if(r){modal('Bugün çözdün',`<p>${GAMES[id].t}: <b>${r.p} puan</b> · ${fmt(r.t)}</p><p>Günlük yarışmada her bulmaca bir kez puan verir. Aynı türden serbest bir bulmaca açabilirsin.</p>`,[['Serbest oyna',()=>openGame(id,null,true),1],['Kapat',()=>{}]]);return}}ctx=mode||{mode:'free'};PENDING=fresh?{fresh:1}:null;if(location.hash==='#'+id){route()}else location.hash=id}
 function startDuel(g,bi){const b=BOTS[bi];const c={mode:'duel',game:g,bot:bi,botT:DUEL[g]*b.m*(.85+Math.random()*.3)};if(location.hash==='#'+g){ctx=c;startGame(g)}else openGame(g,c)}
@@ -798,6 +815,7 @@ const GI={
  pg:['#34d399','#059669','<path d="M7 4.5v15L19 12z"/>'],
  sudoku9:['#818cf8','#4f46e5','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/><path d="M5.2 5.3h1.6v2.6M11.3 11.2h1.4l-1.4 2.6h1.6" stroke-width="1.3"/>'],
  islem:['#fb923c','#dc2626','<path d="M6 4v6M3 7h6M15 7h6M4 15l5 5M9 15l-5 5"/><circle cx="18" cy="15.5" r=".9" fill="#fff"/><path d="M15 18h6"/><circle cx="18" cy="20.5" r=".9" fill="#fff"/>'],
+ pir:['#fcd34d','#d97706','<path d="M10 3h4v4h-4zM7 10h10v4H7zM4 17h16v4H4z"/>'],
  adam:['#94a3b8','#475569','<path d="M4 21h8M7 21V3h9v3"/><circle cx="16" cy="8.5" r="2.4"/><path d="M16 11v5M13.5 13h5M16 16l-2 3M16 16l2 3"/>'],
  amiral:['#38bdf8','#1d4ed8','<path d="M3 15h18l-3 5H6z"/><path d="M7 15V9h7v6M10 9V5h2"/><path d="M14 11h4"/>'],
  gsayi:['#f472b6','#be123c','<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 12h.01M11 12h.01M15 12h.01"/><path d="M8 3v3M16 3v3"/>'],
@@ -806,7 +824,7 @@ const GI={
 const TILEKEY={'BUL':'free','VS!':'duel','★':'user','ABC':'en','?AB':'ko','1v2':'ko2','#1':'league','PG':'pg'};
 function tile(s,lg){let k=TILEKEY[s]||(GI[s]?s:Object.keys(GAMES).find(g=>GAMES[g].tile===s))||'free';const[c1,c2,path]=GI[k]||GI.free;
  return`<span class="gi ${lg?'lg':''}" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`}
-const SHORT={cengel:'Sorular kutuların içinde',kare:'Klasik numaralı bulmaca',petek:'Altıgen peteklere kelime yaz',mozaik:'Sayılarla resmi ortaya çıkar',avi:'Gizli kelimeleri bul',sudoku:'5 harfle sudoku',sifre:'Sayıları harfe çevir',kar:'Karışık harfleri diz',bes:'6 denemede kelimeyi bul',sayi:'+ ve − ile sayıyı bul',encw:'İngilizce kare bulmaca',enws:'İngilizce kelime avı',enan:'İngilizce harf karıştırma',enbes:'İngilizce beş harf',enes:'Kelimeyi anlamıyla eşle',sudoku9:'1–9 rakamlarla klasik sudoku',islem:'Altı sayıyla hedefe ulaş',adam:'Harf harf kelimeyi kurtar'};
+const SHORT={cengel:'Sorular kutuların içinde',kare:'Klasik numaralı bulmaca',petek:'Altıgen peteklere kelime yaz',mozaik:'Sayılarla resmi ortaya çıkar',avi:'Gizli kelimeleri bul',sudoku:'5 harfle sudoku',sifre:'Sayıları harfe çevir',kar:'Karışık harfleri diz',bes:'6 denemede kelimeyi bul',sayi:'+ ve − ile sayıyı bul',encw:'İngilizce kare bulmaca',enws:'İngilizce kelime avı',enan:'İngilizce harf karıştırma',enbes:'İngilizce beş harf',enes:'Kelimeyi anlamıyla eşle',sudoku9:'1–9 rakamlarla klasik sudoku',islem:'Altı sayıyla hedefe ulaş',adam:'Harf harf kelimeyi kurtar',pir:'Hepsi aynı harfle başlar'};
 function avatar(big){const a=S.acc.g&&S.acc.g.photo;return`<span class="av ${big?'big':''}" style="background-color:${esc(S.color)};${a?`background-image:url('${esc(a)}')`:''}">${a?'':esc(up(S.name.trim()[0]||'O'))}</span>`}
 function resumeList(){return Object.entries(S.saves).filter(([k])=>!k.startsWith('g')||k.startsWith('g'+today())).sort((a,b)=>b[1].ts-a[1].ts).slice(0,3)}
 function showHome(){
@@ -872,7 +890,7 @@ function showComp(){G={};
  $('#back').onclick=()=>goBack();app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{snd('tap');go(b.dataset.go)});const lb=$('#lb');if(lb)lb.onclick=()=>nat('showLeaderboards')}
 
 /* ---------- çengel (tam dolu, hazır bulmacalar) ---------- */
-function parseCG(i){const[g,codes]=CG[i].split('|');const R=10,C=8;const L=[...Array(R)].map((_,r)=>[...g.slice(r*C,r*C+C)].map(ch=>ch==='#'?'':ch));const words=[];
+function parseCG(i,A,R=10,C=8){const[g,codes]=(A||CG)[i].split('|');const L=[...Array(R)].map((_,r)=>[...g.slice(r*C,r*C+C)].map(ch=>ch==='#'?'':ch));const words=[];
  for(let r=0;r<R;r++){let c=0;while(c<C){if(!L[r][c]){c++;continue}const s=c;while(c<C&&L[r][c])c++;if(c-s>=2)words.push({r,c0:s,dir:0,w:L[r].slice(s,c).join('')})}}
  for(let c=0;c<C;c++){let r=0;while(r<R){if(!L[r][c]){r++;continue}const s=r;let w='';while(r<R&&L[r][c]){w+=L[r][c];r++}if(r-s>=2)words.push({r:s,c0:c,dir:1,w})}}
  const QC={};words.forEach((w,k)=>{const a=codes[k];w.a=a;w.c=CLUE.get(w.w)||'';const q=a==='r'||a==='k'?[w.r,w.c0-1]:[w.r-1,w.c0];const key=q.join(',');(QC[key]=QC[key]||[]).push(k)});
@@ -1175,12 +1193,14 @@ function koRound(){
 function koPlay(){
  G={id:'ko',hints:0,done:false,t:0};
  shell('ko',`<div class="ko"><div class="meta"><span id="kq"></span><span id="ks"></span></div><div class="q" id="kc"></div><div class="bx" id="kbx"></div><div class="meta"><span id="kv"></span><span>${K.players.length>1?esc(K.players[K.pi]):''}</span></div>
+ <button class="btn pri kans" id="kans">Cevap ver</button>
  <div class="tools"><button class="btn" id="kh">Harf al</button><button class="btn" id="kp">Pas</button></div></div>`,true);
  $('#tm').textContent=fmt(K.left);let last=Date.now();
  tick=setInterval(()=>{const now=Date.now();if(!document.hidden&&!ADON&&($('#modal').hidden||K.online))K.left-=(now-last)/1000;last=now;const e=$('#tm');if(e)e.textContent=fmt(Math.max(0,K.left));if(K.online)onBar();if(K.left<=0)koEnd()},250);
  $('#kh').onclick=()=>{const q=K.qs[K.qi],hid=[...q.w].map((_,i)=>i).filter(i=>!K.rev.has(i));if(hid.length<=1){toast('Son harf alınamaz');return}K.rev.add(pick(hid));K.val-=100;K.typed=[];snd('tap');koDraw()};
  $('#kp').onclick=()=>{toast('Cevap: '+K.qs[K.qi].w);koNext()};
- kbd(koKey,true);koQ()}
+ $('#kans').onclick=()=>{snd('tap');koKey('ENTER')};
+ kbd(koKey,false);koQ()}
 function koQ(){const q=K.qs[K.qi];K.rev=new Set();K.typed=[];K.val=q.w.length*100;koDraw()}
 function koDraw(){const q=K.qs[K.qi],hid=[...q.w].map((_,i)=>i).filter(i=>!K.rev.has(i));let t=0;
  $('#kq').textContent=`Soru ${K.qi+1}/${K.qs.length}`;$('#ks').textContent=`${K.score} puan`;$('#kc').textContent=q.c;$('#kv').textContent=`${q.w.length} harf · bu soru ${K.val} puan`;
@@ -1218,6 +1238,8 @@ function showLeague(){G={};const wk=weekInfo();if(S.week.id!==wk.id){S.week={id:
 
 /* ---------- profil ---------- */
 function accRow(kind){
+ if(kind==='a'){const a=S.acc.a;return`<div class="acc"><span class="gl">${IC.ap}</span><span class="t"><b>Apple ile giriş</b><small>${a?esc(a.name||'Apple hesabı')+(a.email?' · '+esc(a.email):''):'Apple kimliğinle tek dokunuşla gir'}</small></span>${a?'<button class="btn sm" id="aout">Çıkış</button>':'<button class="btn sm pri" id="ain">Giriş yap</button>'}</div>`}
+ if(kind==='e'){const a=S.acc.e;return`<div class="acc"><span class="gl">${IC.em}</span><span class="t"><b>E-posta ile giriş</b><small>${a?esc(a.email):'E-posta adresin ve şifrenle gir ya da hesap aç'}</small></span>${a?'<button class="btn sm" id="eout">Çıkış</button>':'<button class="btn sm pri" id="ein">Giriş yap</button>'}</div>${a?'<div class="tools"><button class="btn sm" id="edel">Hesabımı sil</button></div>':''}`}
  if(kind==='g'){const a=S.acc.g;return`<div class="acc"><span class="gl">${IC.g}</span><span class="t"><b>Google hesabı</b><small>${a?esc(a.name||'')+(a.email?' · '+esc(a.email):''):'Adını ve fotoğrafını Google hesabından al'}</small></span>${a?'<button class="btn sm" id="gout">Çıkış</button>':'<button class="btn sm pri" id="gin">Giriş yap</button>'}</div>`}
  const p=S.acc.pg;return`<div class="acc"><span class="gl">${IC.pg}</span><span class="t"><b>Google Play Games</b><small>${p?'Bağlı: '+esc(p.name||''):'Liderlik tabloları ve başarılar'}</small></span>${p?'':'<button class="btn sm pri" id="pgin">Bağlan</button>'}</div>${p?'<div class="tools"><button class="btn sm" id="pglb">Liderlik tabloları</button><button class="btn sm" id="pgach">Başarılar</button></div>':''}`}
 function showProfile(){G={};
@@ -1226,7 +1248,7 @@ function showProfile(){G={};
  <div class="colors" role="group" aria-label="Profil rengi">${COLORS.map(c=>`<button data-c="${c}" class="${c===S.color?'on':''}" style="background:${c}" aria-label="Renk"></button>`).join('')}</div>
  <div class="lvl"><span style="width:${lvlPct()}%"></span></div>
  <div class="chips"><span class="pill"><span class="dot"></span>${S.jeton} jeton</span><span class="pill">${S.kupa} kupa</span><span class="pill">En uzun seri: ${S.best||S.streak} gün</span></div></div>
- ${IS_IOS?'':`<div class="panel"><h3>Hesaplar</h3>${accRow('g')}${accRow('pg')}<p class="note">${IS_APP?'Giriş isteğe bağlıdır; girmeden de tüm bulmacalar internetsiz oynanır. İlerlemen bu telefonda saklanır.':'Google ve Play Games girişi Android uygulamasında çalışır. Bu sürümde ilerlemen bu tarayıcıda saklanır.'}</p></div>`}
+ <div class="panel"><h3>Hesaplar</h3>${IS_IOS?accRow('a'):accRow('g')}${FB_KEY&&!FB_KEY.startsWith('__')||S.acc.e?accRow('e'):''}${IS_IOS?'':accRow('pg')}<p class="note">Giriş isteğe bağlıdır; girmeden de tüm bulmacalar internetsiz oynanır. İlerlemen bu telefonda saklanır.</p></div>
  <div class="panel"><h3>İstatistikler</h3><table class="tbl"><thead><tr><th>Oyun</th><th class="n">Oynanan</th><th class="n">Çözülen</th><th class="n">En iyi</th></tr></thead><tbody>${Object.keys(GAMES).map(g=>{const s=S.stats[g]||{p:0,w:0,best:0};return`<tr><td>${GAMES[g].t}</td><td class="n">${s.p}</td><td class="n">${s.w}</td><td class="n">${s.best?(g==='ko'?s.best+' puan':fmt(s.best)):'–'}</td></tr>`}).join('')}</tbody></table></div>
  <div class="panel"><h3>Rozetler · ${S.badges.length}/${BADGES.length}</h3><div class="badges">${BADGES.map(b=>`<div class="${S.badges.includes(b[0])?'on':''}"><b>${b[1]}</b>${b[2]}</div>`).join('')}</div></div>
  <p class="note" style="text-align:center">Bulmaca Sayfası · Svi App Developer</p></section>`;
@@ -1237,7 +1259,35 @@ function showProfile(){G={};
  on('gin',()=>{if(!IS_APP){toast('Google ile giriş Android uygulamasında çalışır');return}toast('Google hesabı açılıyor…');nat('googleSignIn')});
  on('gout',()=>modal('Google hesabından çık?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{nat('googleSignOut');delete S.acc.g;save();showProfile()},1]]));
  on('pgin',()=>{if(!IS_APP){toast('Google Play Games Android uygulamasında çalışır');return}nat('gamesSignIn')});
- on('pglb',()=>nat('showLeaderboards'));on('pgach',()=>nat('showAchievements'))}
+ on('pglb',()=>nat('showLeaderboards'));on('pgach',()=>nat('showAchievements'));
+ on('ain',()=>{if(!IS_IOS){toast('Apple ile giriş iPhone uygulamasında çalışır');return}try{window.webkit.messageHandlers.bm.postMessage({cmd:'appleSignIn'})}catch(e){toast('Apple ile giriş açılamadı')}});
+ on('aout',()=>modal('Apple hesabından çık?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{delete S.acc.a;save();showProfile()},1]]));
+ on('ein',()=>emailForm());
+ on('eout',()=>modal('E-posta hesabından çık?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{delete S.acc.e;save();showProfile()},1]]));
+ on('edel',()=>modal('Hesabın silinsin mi?','<p>E-posta hesabın sunucudan kalıcı olarak silinir. Bu telefondaki bulmaca ilerlemen kalır. Bu işlem geri alınamaz.</p>',[['Vazgeç',()=>{},1],['Hesabı sil',emailDelete]]))}
+/* ---------- e-posta ile giriş (Firebase Authentication, REST) ---------- */
+const FB_KEY='__FBKEY__';const FB_AUTH='https://identitytoolkit.googleapis.com/v1/accounts:';
+const AUTH_ERR={EMAIL_EXISTS:'Bu e-posta ile zaten hesap var. Giriş yap.',EMAIL_NOT_FOUND:'Bu e-posta ile hesap bulunamadı. Hesap aç.',INVALID_PASSWORD:'Şifre yanlış.',INVALID_LOGIN_CREDENTIALS:'E-posta ya da şifre yanlış.',INVALID_EMAIL:'E-posta adresi geçersiz.',WEAK_PASSWORD:'Şifre en az 6 karakter olmalı.',TOO_MANY_ATTEMPTS_TRY_LATER:'Çok fazla deneme oldu. Biraz sonra dene.',USER_DISABLED:'Bu hesap kapatılmış.',OPERATION_NOT_ALLOWED:'E-posta girişi henüz açılmadı. Yakında!',MISSING_PASSWORD:'Şifreni yaz.',CREDENTIAL_TOO_OLD_LOGIN_AGAIN:'Güvenlik için çıkış yapıp yeniden gir, sonra tekrar dene.'};
+async function authCall(fn,body){if(!FB_KEY||FB_KEY.startsWith('__'))throw new Error('OPERATION_NOT_ALLOWED');
+ const r=await fetch(FB_AUTH+fn+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+ if(!r.ok){const m=((j.error&&j.error.message)||'HATA').split(' ')[0].split(':')[0];throw new Error(m)}return j}
+const authMsg=e=>AUTH_ERR[e.message]||(e.message==='Failed to fetch'||e.name==='TypeError'?'İnternete bağlanılamadı.':'Giriş yapılamadı ('+e.message+').');
+function emailForm(){const m=$('#modal');
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true"><h2>E-posta ile giriş</h2><label>E-posta<input class="inp" id="em" type="email" autocomplete="email" inputmode="email" value="${esc((S.acc.lastEmail)||'')}"></label><label>Şifre<input class="inp" id="ep" type="password" autocomplete="current-password" minlength="6"></label><p class="note" id="emsg" style="min-height:1.2em;color:var(--r)"></p>
+ <div class="mbtns"><button class="btn pri" id="elog">Giriş yap</button><button class="btn" id="enew">Hesap aç</button></div><div class="mbtns"><button class="btn" id="eforgot">Şifremi unuttum</button><button class="btn" id="ecl">Kapat</button></div></div>`;
+ m.hidden=false;modalBack=null;
+ const msg=t=>{$('#emsg').textContent=t},val=()=>[$('#em').value.trim(),$('#ep').value];
+ const busy=b=>m.querySelectorAll('button').forEach(x=>x.disabled=b);
+ const done=(j,yeni)=>{S.acc.e={email:j.email,uid:j.localId,rt:j.refreshToken};S.acc.lastEmail=j.email;save();m.hidden=true;snd('coin');toast(yeni?'Hesabın açıldı, giriş yapıldı':'Giriş yapıldı');if(curRoute==='profil')showProfile()};
+ const go=async(fn,yeni)=>{const[e,p]=val();if(!/^\S+@\S+\.\S+$/.test(e)){msg('E-posta adresini yaz.');return}if(p.length<6){msg('Şifre en az 6 karakter olmalı.');return}busy(true);msg('');
+  try{done(await authCall(fn,{email:e,password:p,returnSecureToken:true}),yeni)}catch(x){msg(authMsg(x))}finally{busy(false)}};
+ $('#elog').onclick=()=>go('signInWithPassword',0);$('#enew').onclick=()=>go('signUp',1);$('#ecl').onclick=()=>{m.hidden=true};
+ $('#eforgot').onclick=async()=>{const[e]=val();if(!/^\S+@\S+\.\S+$/.test(e)){msg('Önce e-posta adresini yaz.');return}busy(true);try{await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email:e});msg('');toast('Şifre yenileme bağlantısı e-postana gönderildi')}catch(x){msg(authMsg(x))}finally{busy(false)}}}
+async function emailDelete(){const a=S.acc.e;if(!a)return;try{
+  const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt||'')});const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||'CREDENTIAL_TOO_OLD_LOGIN_AGAIN');
+  await authCall('delete',{idToken:j.id_token});delete S.acc.e;save();toast('Hesabın silindi');showProfile()}catch(x){modal('Silinemedi',`<p>${esc(authMsg(x))}</p>`,[['Tamam',()=>{},1]])}}
+window.__bmApple=(ok,val)=>{if(!ok){if(val==='cancel')return;toast('Apple ile giriş yapılamadı');return}
+ try{const a=JSON.parse(val);const old=S.acc.a&&S.acc.a.user===a.user?S.acc.a:{};S.acc.a={user:a.user||'',name:a.name||old.name||'',email:a.email||old.email||''};if((S.name==='Oyuncu'||!S.name)&&S.acc.a.name)S.name=S.acc.a.name.split(' ')[0].slice(0,16);save();snd('coin');toast('Apple ile giriş yapıldı');if(curRoute==='profil')showProfile()}catch(e){}};
 window.__bmGoogle=(ok,val)=>{if(!ok){if(val==='cancel')return;toast(val==='ayar'?'Google girişi henüz açılmadı. Yakında!':'Google girişi yapılamadı. İnternet bağlantını kontrol et.');return}
  try{const a=JSON.parse(val);S.acc.g={name:a.name||'',email:a.email||'',photo:a.photo||''};if((S.name==='Oyuncu'||!S.name)&&a.name)S.name=a.name.split(' ')[0].slice(0,16);save();snd('coin');toast('Google ile giriş yapıldı');if(curRoute==='profil')showProfile()}catch(e){}};
 window.__bmGames=(ok,val)=>{if(!ok){if(val&&val!=='silent')toast(val==='ayar'?'Play Games yakında bağlanacak.':'Play Games bağlantısı kurulamadı.');return}
@@ -1252,7 +1302,7 @@ function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small
  <div class="panel"><h3>Hakkında</h3><p style="margin:0"><b>Bulmaca Sayfası</b> · Svi App Developer</p><p class="note">sviapp.com · iletisim@sviapp.com</p><p class="note">${CG.length} çengel, sınırsız kare, mozaik, kelime avı, sudoku ve şifreli atasözü.</p></div></section>`;
  $('#back').onclick=()=>goBack();
  app.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.set[k]=!S.set[k];b.setAttribute('aria-checked',S.set[k]);save();snd('tap');if(k==='vib'&&S.set.vib)vib(40)});
- app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.set.theme=b.dataset.th;S.set._themed=1;if(b.dataset.th==='sys')delete document.documentElement.dataset.theme;save();applyTheme();nat('setTheme',S.set.theme);showSettings()});
+ app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.set.theme=b.dataset.th;S.set._themed=1;save();applyTheme();nat('setTheme',S.set.theme);showSettings()});
  $('#reset').onclick=()=>modal('İlerleme silinsin mi?','<p>Seviye, jeton, kupa, rozetler, istatistikler ve yarım kalan bulmacalar silinir. Bu geri alınamaz.</p>',[['Vazgeç',()=>{},1],['Sil',()=>{const keep={set:S.set,acc:S.acc,name:S.name,color:S.color};try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({name:'Oyuncu',color:'#1d4ed8',xp:0,jeton:5,kupa:1000,stats:{},daily:{date:'',done:[]},streak:0,best:0,lastDaily:'',badges:[],week:{id:'',xp:0},duelW:0,duelL:0,saves:{},cgDone:[]},keep);save();toast('İlerleme sıfırlandı');goHome()}]])}
 
 
@@ -1326,6 +1376,32 @@ function islemDo(a,op,b){const x=G.tl[a][0],y=G.tl[b][0];let r;
 function islemDraw(){$('#itl').innerHTML=G.tl.map((t,i)=>t[1]?'':`<button data-t="${i}" class="${i===G.a?'on':''} ${i>=6?'nw':''}">${t[0]}</button>`).join('');
  $('#iop').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.o===G.op));
  $('#ilog').innerHTML=G.hist.map(h=>`<span>${G.tl[h[0]][0]} ${h[1]} ${G.tl[h[2]][0]} = ${h[3]}</span>`).join('')||'<small class="note">Sayıya dokun → işlem → ikinci sayı</small>'}
+
+/* ---------- harf piramidi (hepsi aynı harfle başlar, 3–7 harf) ---------- */
+function pirMake(){const ok=b=>!/simgesi$|nota$/i.test(b.c)&&/^[A-ZÇĞİÖŞÜ]+$/.test(b.w);
+ const by={};BANK.forEach(b=>{if(!ok(b)||b.w.length<3||b.w.length>7)return;const k=b.w[0]+b.w.length;(by[k]=by[k]||[]).push(b)});
+ const letters=[...new Set(BANK.map(b=>b.w[0]))].filter(l=>[3,4,5,6,7].every(n=>by[l+n]&&by[l+n].length));
+ const L=pick(letters);return{L,q:[3,4,5,6,7].map(n=>{const b=pick(by[L+n]);return[b.w,b.c]})}}
+function startPir(id,sv){const D=sv?sv.d:pirMake();G.data=D;G.ok=sv?sv.u.ok.slice():[0,0,0,0,0];G.in=sv?sv.u.in.map(a=>a.slice()):D.q.map(()=>[]);G.hl=sv?sv.u.hl.map(a=>a.slice()):D.q.map(()=>[]);G.row=G.ok.indexOf(0);if(G.row<0)G.row=0;
+ G.snap=()=>({ok:G.ok,in:G.in,hl:G.hl});
+ shell(id,`<div class="pirq" id="pirq"></div><div class="pyr" id="pyr"></div><button class="btn pri pirgo" id="pirgo">Kontrol et</button><div class="tools"><button class="btn" id="pirh">Harf aç · 1 jeton</button></div>`);
+ $('#pyr').onclick=e=>{const r=e.target.closest('.pr');if(!r)return;const i=+r.dataset.r;if(G.ok[i])return;G.row=i;snd('tap');pirDraw()};
+ $('#pirgo').onclick=()=>{snd('tap');pirCheck()};
+ $('#pirh').onclick=()=>{const i=G.row,w=G.data.q[i][0];if(G.ok[i])return;const k=G.in[i].findIndex((c,j)=>c!==w[j+1]);const pos=k<0?G.in[i].length:k;if(pos>=w.length-1){toast('Önce Kontrol et');return}if(!useHint())return;G.in[i]=G.in[i].slice(0,pos);G.in[i][pos]=w[pos+1];G.hl[i].push(pos);persist();pirDraw();if(G.in[i].length===w.length-1)pirCheck()};
+ kbd(pirKey);pirDraw()}
+function pirKey(k){if(G.done)return;const i=G.row,w=G.data.q[i][0];if(G.ok[i])return;
+ if(k==='⌫'){let j=G.in[i].length-1;if(j>=0&&!G.hl[i].includes(j))G.in[i].pop();}
+ else if(k==='ENTER'){pirCheck();return}
+ else if(/^[A-ZÇĞİÖŞÜ]$/.test(k)&&G.in[i].length<w.length-1)G.in[i].push(k);else return;
+ persist();pirDraw()}
+function pirCheck(){if(G.done)return;const i=G.row,w=G.data.q[i][0];if(G.ok[i])return;
+ if(G.in[i].length<w.length-1){toast('Önce boşlukları doldur');return}
+ if(G.data.L+G.in[i].join('')===w){G.ok[i]=1;snd('ok');vib(25);const nx=G.ok.indexOf(0);persist();if(nx<0){pirDraw();win(G.id,`<p>Harf: <b>${G.data.L}</b> · ${G.data.q.map(x=>x[0]).join(', ')}</p>`);return}G.row=nx;pirDraw()}
+ else{snd('bad');vib(120);const r=$('#pyr').children[i];r.classList.remove('bad');void r.offsetWidth;r.classList.add('bad');toast('Olmadı, bir daha dene');let keep=0;while(G.hl[i].includes(keep))keep++;G.in[i]=G.in[i].slice(0,keep);persist();setTimeout(pirDraw,450)}}
+function pirDraw(){const D=G.data;
+ $('#pyr').innerHTML=D.q.map(([w],i)=>{let h=`<b class="f">${D.L}</b>`;for(let j=0;j<w.length-1;j++){const c=G.ok[i]?w[j+1]:(G.in[i][j]||'');h+=`<b class="${G.hl[i].includes(j)?'h':''} ${!G.ok[i]&&i===G.row&&j===G.in[i].length?'nx':''}">${c}</b>`}
+  return`<div class="pr ${G.ok[i]?'ok':''} ${i===G.row&&!G.ok[i]?'on':''}" data-r="${i}">${h}</div>`}).join('');
+ const[w,c]=D.q[G.row];$('#pirq').innerHTML=`<small>${G.row+1}. kelime · ${w.length} harf · "${D.L}" ile başlar</small>${esc(c)}`}
 
 /* ---------- adam asmaca ---------- */
 function startAdam(id,sv){let D=sv?sv.d:null;if(!D){const n=ctx.mode==='online'?5:1;const src=BANK.filter(b=>b.w.length>=6&&b.w.length<=12&&!/simgesi$|nota$/i.test(b.c));D={q:shuf(src.slice()).slice(0,n).map(b=>[b.w,b.c])}}
@@ -1543,7 +1619,7 @@ function gsayiGame(T){const me=T.me,op=1-me;let cur='',busy=false,lastN=-1,endSh
 // doğru harf +1 puan; bir kelimeyi tamamlayan, o kelimenin harf sayısı kadar bonus alır. Yanlış harfte sıra rakibe geçer.
 // "Sırayı ver" ile de sıra devredilir. Sıra bitince el 5 taşa tamamlanır. Tahta dolunca çok puanlı kazanır.
 function cduData(seed){const r=seeded('cdu|'+seed);const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
- const idx=Math.floor(r()*CG.length),P=parseCG(idx),C=P.C;const cells=[];for(let i=0;i<P.R*C;i++)if(P.L[i/C|0][i%C])cells.push(i);
+ const idx=Math.floor(r()*CGK.length),P=parseCG(idx,CGK,7,6),C=P.C;const cells=[];for(let i=0;i<P.R*C;i++)if(P.L[i/C|0][i%C])cells.push(i);
  const o=sh(cells.slice()),nRev=Math.round(cells.length*.4),rev=new Set(o.slice(0,nRev));const ch=i=>P.L[i/C|0][i%C];
  const bag=sh(o.slice(nRev).map(ch));const W=P.words.map(w=>({w,cells:cellsOf(w).map(([a,b])=>a*C+b)}));const at={};W.forEach(x=>x.cells.forEach(i=>(at[i]=at[i]||[]).push(x)));
  return{idx,P,C,cells,cset:new Set(cells),rev,bag,ch,at}}
