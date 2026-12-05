@@ -209,7 +209,12 @@ def ekran_goruntuleri():
             s = call("POST", "/appScreenshotSets", {"data": {"type": "appScreenshotSets",
                      "attributes": {"screenshotDisplayType": tip},
                      "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": VLOC}}}}})["data"]
-        for eski in call("GET", f"/appScreenshotSets/{s['id']}/appScreenshots")["data"]:
+        mevcut = call("GET", f"/appScreenshotSets/{s['id']}/appScreenshots")["data"]
+        istenen = [hashlib.md5(open(os.path.join(ROOT, y), "rb").read()).hexdigest() for y in dosyalar]
+        if [m["attributes"].get("sourceFileChecksum") for m in mevcut] == istenen:
+            print("   ekran görüntüleri zaten aynı, yeniden yüklenmedi:", tip)
+            continue
+        for eski in mevcut:
             call("DELETE", f"/appScreenshots/{eski['id']}")
         for yol in dosyalar:
             veri = open(os.path.join(ROOT, yol), "rb").read()
@@ -452,8 +457,34 @@ if GONDER:
             call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
                  "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
                                    "appStoreVersion": {"data": {"type": "appStoreVersions", "id": SID}}}}})
-        call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
-             "attributes": {"submitted": True}}})
+        # Ekran görüntüleri Apple'da işlenene kadar sürüm "hazır değil" sayılır: bekle
+        if VLOC:
+            for _ in range(30):
+                bekleyen = []
+                for st in call("GET", f"/appStoreVersionLocalizations/{VLOC}/appScreenshotSets")["data"]:
+                    for sc in call("GET", f"/appScreenshotSets/{st['id']}/appScreenshots")["data"]:
+                        durum = ((sc["attributes"].get("assetDeliveryState") or {}).get("state"))
+                        if durum != "COMPLETE":
+                            bekleyen.append(durum)
+                if not bekleyen:
+                    break
+                print("   ekran görüntüleri işleniyor:", bekleyen)
+                time.sleep(30)
+        son_hata = None
+        for _ in range(10):
+            try:
+                call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                     "attributes": {"submitted": True}}})
+                son_hata = None
+                break
+            except urllib.error.HTTPError as e:
+                son_hata = e
+                if "not ready" not in getattr(e, "body", ""):
+                    raise
+                print("   sürüm henüz hazır değil, 60 sn sonra yeniden denenecek")
+                time.sleep(60)
+        if son_hata:
+            raise son_hata
         print("   İNCELEMEYE GÖNDERİLDİ. Sonuç 1–3 gün içinde e-postayla gelir.")
     adim("İncelemeye gönder", gonder)
 else:
