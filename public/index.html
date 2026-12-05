@@ -1266,7 +1266,7 @@ function showProfile(){G={};
  on('eout',()=>modal('E-posta hesabından çık?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{delete S.acc.e;save();showProfile()},1]]));
  on('edel',()=>modal('Hesabın silinsin mi?','<p>E-posta hesabın sunucudan kalıcı olarak silinir. Bu telefondaki bulmaca ilerlemen kalır. Bu işlem geri alınamaz.</p>',[['Vazgeç',()=>{},1],['Hesabı sil',emailDelete]]))}
 /* ---------- e-posta ile giriş (Firebase Authentication, REST) ---------- */
-const FB_KEY='';const FB_AUTH='https://identitytoolkit.googleapis.com/v1/accounts:';
+const FB_KEY='AIzaSyC4fZ39dHG7NlzC33A1PFk0n9pOZbyOank';const FB_AUTH='https://identitytoolkit.googleapis.com/v1/accounts:';
 const AUTH_ERR={EMAIL_EXISTS:'Bu e-posta ile zaten hesap var. Giriş yap.',EMAIL_NOT_FOUND:'Bu e-posta ile hesap bulunamadı. Hesap aç.',INVALID_PASSWORD:'Şifre yanlış.',INVALID_LOGIN_CREDENTIALS:'E-posta ya da şifre yanlış.',INVALID_EMAIL:'E-posta adresi geçersiz.',WEAK_PASSWORD:'Şifre en az 6 karakter olmalı.',TOO_MANY_ATTEMPTS_TRY_LATER:'Çok fazla deneme oldu. Biraz sonra dene.',USER_DISABLED:'Bu hesap kapatılmış.',OPERATION_NOT_ALLOWED:'E-posta girişi henüz açılmadı. Yakında!',MISSING_PASSWORD:'Şifreni yaz.',CREDENTIAL_TOO_OLD_LOGIN_AGAIN:'Güvenlik için çıkış yapıp yeniden gir, sonra tekrar dene.'};
 async function authCall(fn,body){if(!FB_KEY||FB_KEY.startsWith('__'))throw new Error('OPERATION_NOT_ALLOWED');
  const r=await fetch(FB_AUTH+fn+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
