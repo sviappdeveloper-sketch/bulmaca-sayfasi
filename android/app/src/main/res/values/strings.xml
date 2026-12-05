@@ -20,7 +20,7 @@
   <string name="ach_lvl10" translatable="false">CgkI5OqP5MgCEAIQDg</string>
   <string name="ach_english" translatable="false">CgkI5OqP5MgCEAIQEA</string>
   <string name="ach_cengel10" translatable="false">CgkI5OqP5MgCEAIQDw</string>
-  <!-- AdMob (Svi App Developer). Şimdilik Google'ın TEST kimlikleri: gerçek reklam birimi açılınca bu iki satır değiştirilecek. -->
-  <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
-  <string name="admob_interstitial" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+  <!-- AdMob (Svi App Developer). Gerçek kimlikler (AdMob: Bulmaca Sayfası Android, birim: Bulmaca Sayfası Geçiş). -->
+  <string name="admob_app_id" translatable="false">ca-app-pub-5425620592844224~7633876491</string>
+  <string name="admob_interstitial" translatable="false">ca-app-pub-5425620592844224/2798296879</string>
 </resources>
