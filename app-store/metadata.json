@@ -1,36 +1,36 @@
 {
- "_aciklama": "tool/asc_islem.py bu dosyayı okuyup App Store Connect'e yazar. Sürüm ios/Config.xcconfig'teki MARKETING_VERSION.",
- "locale": "tr",
- "name": "Bulmaca Sayfası",
- "subtitle": "Çengel, kare, günlük yarışma",
- "promotionalText": "Yeni: Harf Piramidi! Bütün kelimeler aynı harfle başlıyor; 3 harften 7 harfe beşini de bulabilir misin? Ayrıca Çengel Kapışması, Sayısal Sudoku ve daha fazlası.",
- "whatsNew": "• Yeni oyun: Harf Piramidi (bütün kelimeler aynı harfle başlar)\n• Apple ile giriş ve e-posta ile giriş\n• Çengel Kapışması artık daha küçük ve hızlı bir tahtada\n• Kelime Oyunu: Cevap ver düğmesi kutuların hemen altında\n• Koyu temada çengel harflerinin görünmeme sorunu giderildi",
- "keywords": "bulmaca,çengel,sudoku,kare bulmaca,kelime,bir işlem,amiral battı,adam asmaca,kelime avı,petek",
- "description": "Gazete bulmacalarının en sevilenleri tek uygulamada: çengelden kareye, sudokudan Bir İşlem'e. Arkadaşınla iki telefonda karşılıklı oyna ya da tek başına internetsiz çöz.\n\nYENİ: ÇENGEL KAPIŞMASI\nTahtadaki harflerin bir kısmı açık. Elindeki harf taşlarını doğru kutulara koy, kelimeleri tamamlayıp bonus topla. Bilgisayara ya da arkadaşına karşı oyna.\n\nARKADAŞINLA OYNA\nBir oda kur, 4 haneli kodu arkadaşına söyle; iki telefonda aynı anda oynayın: Çengel Kapışması, Sayısal Sudoku, Bir İşlem, Beş Harf, Kelime Oyunu, Adam Asmaca, Amiral Battı ve Gizli Sayı Düellosu.\n\nBULMACALAR\n• Çengel Bulmaca: boş karesi olmayan, tam dolu çengeller\n• Kare Bulmaca: klasik numaralı soldan sağa, yukarıdan aşağıya\n• Sayısal Sudoku: Kolay, Orta, Zor ve Uzman seviyeleri\n• Bir İşlem: altı sayıyla hedef sayıya ulaş\n• Adam Asmaca: zor kelimeler, gazete tarzı ipuçları\n• Petek Bulmaca, Mozaik, Kelime Avı, 5 Harf Sudoku\n• Harf Piramidi: bütün kelimeler aynı harfle başlar\n• Şifreli Atasözü, Harf Karıştırmaca, Beş Harf ve Sayı Bulmaca\n\nGÜNLÜK YARIŞMA\nHer gün herkese aynı 10 bulmaca. Hızlı ve jetonsuz çöz, puanını günlük, haftalık ve aylık sıralamaya yazdır.\n\nİNGİLİZCE ALIŞTIRMA\nEnglish Crossword, Word Search, Scrambled Words, Five Letters ve Word Match ile oynayarak İngilizce kelime öğren.\n\nYARIŞMALAR\nÇengel Kapışması, Amiral Battı ve Gizli Sayı Düellosu bilgisayara karşı; Kelime Oyunu (4 dakikada 12 soru), iki kişilik Kelime Oyunu, düello ve haftalık lig.\n\nÖZELLİKLER\n• Gazete tarzı, düşündüren sorular\n• Kaldığın yerden devam: her bulmaca kendiliğinden kaydedilir\n• Jetonla harf ya da kelime açma\n• Seviye, kupa, seri ve rozetler\n• Açık ve koyu tema\n• Reklamsız, hesap gerektirmez (isteğe bağlı Apple ya da e-posta ile giriş); arkadaşınla oyun dışında internetsiz oynanır\n\nSvi App Developer'ın bir uygulaması.",
- "supportUrl": "https://sviapp.com/bulmaca-sayfasi/destek.html",
- "marketingUrl": "https://sviapp.com/bulmaca-sayfasi/",
- "privacyPolicyUrl": "https://sviapp.com/bulmaca-sayfasi/gizlilik.html",
- "copyright": "2026 Seyfullah Sivi",
- "primaryCategory": "GAMES",
- "primarySubcategoryOne": "GAMES_WORD",
- "primarySubcategoryTwo": "GAMES_PUZZLE",
- "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
- "review": {
-  "contactFirstName": "Seyfullah",
-  "contactLastName": "Sivi",
-  "contactEmail": "sviapp.developer@gmail.com",
-  "contactPhone": "",
-  "demoAccountRequired": false,
-  "notes": "1) SCREEN RECORDINGS (physical iPhone, latest iOS, both start with launching the app from TestFlight):\n- App overview and typical flow: https://sviapp.com/bulmaca-sayfasi/inceleme-videosu.mp4\n- Account flows in version 1.5.3: Sign in with Apple, e-mail account registration, sign out, sign in, and in-app account deletion (Profile > Hesaplar > Hesabımı sil): https://sviapp.com/bulmaca-sayfasi/inceleme-videosu-hesap.mp4\n\n2) PURPOSE AND AUDIENCE: Bulmaca Sayfası (\"The Puzzle Page\") brings the classic Turkish newspaper puzzle page to the phone: arrow-word crosswords (çengel), crosswords, sudoku, word search, number puzzles and word games. Audience: Turkish-speaking adults and teens who enjoy newspaper puzzles. Value: a large, free, offline collection of puzzles in one place, a daily set of 10 puzzles, and short games to play with a friend on two phones.\n\n3) HOW TO USE (no login required, no demo credentials needed; signing in is optional):\n- Launch, tap the intro screen. Main menu (\"Menü\" tab in the middle).\n- \"Günlük\" tab: today's 10 puzzles, scored, with a local leaderboard (rivals are labelled \"bilgisayar\" = computer players).\n- \"Serbest\" tab: unlimited puzzles of 13 types (e.g. Çengel Bulmaca, Sayısal Sudoku, Bir İşlem, Kelime Avı).\n- \"Yarışma\" tab: games against the computer, e.g. \"Çengel Kapışması\" (drag letter tiles into the correct crossword cells; correct +1, completing a word gives a bonus), \"Amiral Battı\" (battleship), \"Gizli Sayı Düellosu\", \"Kelime Oyunu\" (12 questions in 4 minutes).\n- \"Arkadaşınla Oyna\" (Play with a friend, in Yarışma and Menü): one phone taps \"Oda kur\" and gets a 4-digit code; the other phone enters it under \"Odaya katıl\". Both play the same puzzle. To test alone, use two devices (or two TestFlight installs). Everything else works fully offline on one device.\n- \"Profil\" tab: local nickname and colour; settings (sound, haptics, theme, reset progress).\n\n4) EXTERNAL SERVICES: Only Google Firebase Realtime Database, used solely by \"Arkadaşınla Oyna\" to sync a temporary game room (4-digit room code, the chosen nickname, colour and game moves) between the two phones. Optional Sign in with Apple (Profile tab > Hesaplar) only stores the name/e-mail on the device to show it in the profile; nothing is sent to our servers. Optional e-mail/password sign-in (Profile > Hesaplar > E-posta ile giriş) uses Google Firebase Authentication only to create/sign in the account and reset the password. No payment processor, no AI service, no analytics, no ads and no in-app purchases in the iOS app. All other progress is stored only on the device.\n\n5) REGIONAL DIFFERENCES: None. The app works the same in all regions (content is in Turkish, with an optional English practice section). It is not offered in mainland China.\n\n6) REGULATED / THIRD-PARTY MATERIAL: Not applicable. All puzzles and clues are original content created by the developer (Svi App Developer); no protected third-party material.\n\nUSER CONTENT: There is no chat and no public profile. The only user-entered text another person can see is the short nickname shown to a friend who joined the same private room with the 4-digit code. Signing in is optional. Sign in with Apple creates no account on our side (Profile > Çıkış removes it from the device). An e-mail account can be deleted in the app at any time: Profile > Hesaplar > Hesabımı sil (permanently deletes it from Firebase Authentication)."
- },
- "screenshots": {
-  "APP_IPHONE_67": [
-   "app-store/ekran-goruntuleri/1.png",
-   "app-store/ekran-goruntuleri/2.png",
-   "app-store/ekran-goruntuleri/3.png",
-   "app-store/ekran-goruntuleri/4.png",
-   "app-store/ekran-goruntuleri/5.png",
-   "app-store/ekran-goruntuleri/6.png"
-  ]
- }
+  "_aciklama": "tool/asc_islem.py bu dosyayı okuyup App Store Connect'e yazar. Sürüm ios/Config.xcconfig'teki MARKETING_VERSION.",
+  "locale": "tr",
+  "name": "Bulmaca Sayfası",
+  "subtitle": "Çengel, kare, günlük yarışma",
+  "promotionalText": "Yeni: Kelime Çarkı ve Harf Çemberi! Harfleri bağlayıp kelimeleri bul, her oyunda seviye atla. Çengel, sudoku, günlük yarışma ve daha fazlası.",
+  "whatsNew": "• Puanlar sadeleşti: kazandıkça 10'ar puan (XP) topla, jetonlarla ipucu al\n• Her oyun için ayrı seviye\n• Yeni oyunlar: Kelime Çarkı ve Harf Çemberi\n• Daha küçük ve okunaklı çengel bulmacalar\n• Oyun içinde ayarlar, sadeleşen profil ve yeni İstatistikler sayfası\n• Yavaş telefonlar için Hafif mod",
+  "keywords": "bulmaca,çengel,sudoku,kare bulmaca,kelime,bir işlem,amiral battı,adam asmaca,kelime avı,petek",
+  "description": "Gazete bulmacalarının en sevilenleri tek uygulamada: çengelden kareye, sudokudan Bir İşlem'e. Arkadaşınla iki telefonda karşılıklı oyna ya da tek başına internetsiz çöz.\n\nYENİ: ÇENGEL KAPIŞMASI\nTahtadaki harflerin bir kısmı açık. Elindeki harf taşlarını doğru kutulara koy, kelimeleri tamamlayıp bonus topla. Bilgisayara ya da arkadaşına karşı oyna.\n\nARKADAŞINLA OYNA\nBir oda kur, 4 haneli kodu arkadaşına söyle; iki telefonda aynı anda oynayın: Çengel Kapışması, Sayısal Sudoku, Bir İşlem, Beş Harf, Kelime Oyunu, Adam Asmaca, Amiral Battı ve Gizli Sayı Düellosu.\n\nBULMACALAR\n• Çengel Bulmaca: boş karesi olmayan, tam dolu çengeller\n• Kare Bulmaca: klasik numaralı soldan sağa, yukarıdan aşağıya\n• Sayısal Sudoku: Kolay, Orta, Zor ve Uzman seviyeleri\n• Bir İşlem: altı sayıyla hedef sayıya ulaş\n• Adam Asmaca: zor kelimeler, gazete tarzı ipuçları\n• Petek Bulmaca, Mozaik, Kelime Avı, 5 Harf Sudoku\n• Harf Piramidi: bütün kelimeler aynı harfle başlar\n• Şifreli Atasözü, Harf Karıştırmaca, Beş Harf ve Sayı Bulmaca\n\nGÜNLÜK YARIŞMA\nHer gün herkese aynı 10 bulmaca. Hızlı ve jetonsuz çöz, puanını günlük, haftalık ve aylık sıralamaya yazdır.\n\nİNGİLİZCE ALIŞTIRMA\nEnglish Crossword, Word Search, Scrambled Words, Five Letters ve Word Match ile oynayarak İngilizce kelime öğren.\n\nYARIŞMALAR\nÇengel Kapışması, Amiral Battı ve Gizli Sayı Düellosu bilgisayara karşı; Kelime Oyunu (4 dakikada 12 soru), iki kişilik Kelime Oyunu, düello ve haftalık lig.\n\nÖZELLİKLER\n• Gazete tarzı, düşündüren sorular\n• Kaldığın yerden devam: her bulmaca kendiliğinden kaydedilir\n• Jetonla harf ya da kelime açma\n• Seviye, kupa, seri ve rozetler\n• Açık ve koyu tema\n• Reklamsız, hesap gerektirmez (isteğe bağlı Apple ya da e-posta ile giriş); arkadaşınla oyun dışında internetsiz oynanır\n\nSvi App Developer'ın bir uygulaması.",
+  "supportUrl": "https://sviapp.com/bulmaca-sayfasi/destek.html",
+  "marketingUrl": "https://sviapp.com/bulmaca-sayfasi/",
+  "privacyPolicyUrl": "https://sviapp.com/bulmaca-sayfasi/gizlilik.html",
+  "copyright": "2026 Seyfullah Sivi",
+  "primaryCategory": "GAMES",
+  "primarySubcategoryOne": "GAMES_WORD",
+  "primarySubcategoryTwo": "GAMES_PUZZLE",
+  "contentRights": "DOES_NOT_USE_THIRD_PARTY_CONTENT",
+  "review": {
+    "contactFirstName": "Seyfullah",
+    "contactLastName": "Sivi",
+    "contactEmail": "sviapp.developer@gmail.com",
+    "contactPhone": "",
+    "demoAccountRequired": false,
+    "notes": "1) SCREEN RECORDINGS (physical iPhone, latest iOS, both start with launching the app from TestFlight):\n- App overview and typical flow: https://sviapp.com/bulmaca-sayfasi/inceleme-videosu.mp4\n- Earlier account-flow recording (version 1.5.3; the optional e-mail account feature shown there has been removed from the app since 1.7.0, only optional Sign in with Apple remains): https://sviapp.com/bulmaca-sayfasi/inceleme-videosu-hesap.mp4\n\n2) PURPOSE AND AUDIENCE: Bulmaca Sayfası (\"The Puzzle Page\") brings the classic Turkish newspaper puzzle page to the phone: arrow-word crosswords (çengel), crosswords, sudoku, word search, number puzzles and word games. Audience: Turkish-speaking adults and teens who enjoy newspaper puzzles. Value: a large, free, offline collection of puzzles in one place, a daily set of 10 puzzles, and short games to play with a friend on two phones.\n\n3) HOW TO USE (no login required, no demo credentials needed; signing in is optional):\n- Launch, tap the intro screen. Main menu (\"Menü\" tab in the middle).\n- \"Günlük\" tab: today's 10 puzzles, scored, with a local leaderboard (rivals are labelled \"bilgisayar\" = computer players).\n- \"Serbest\" tab: unlimited puzzles of 13 types (e.g. Çengel Bulmaca, Sayısal Sudoku, Bir İşlem, Kelime Avı).\n- \"Yarışma\" tab: games against the computer, e.g. \"Çengel Kapışması\" (drag letter tiles into the correct crossword cells; correct +1, completing a word gives a bonus), \"Amiral Battı\" (battleship), \"Gizli Sayı Düellosu\", \"Kelime Oyunu\" (12 questions in 4 minutes).\n- \"Arkadaşınla Oyna\" (Play with a friend, in Yarışma and Menü): one phone taps \"Oda kur\" and gets a 4-digit code; the other phone enters it under \"Odaya katıl\". Both play the same puzzle. To test alone, use two devices (or two TestFlight installs). Everything else works fully offline on one device.\n- \"Profil\" tab: local nickname and colour, statistics page, settings (sound, haptics, theme, reset progress).\n\n4) EXTERNAL SERVICES: Only Google Firebase Realtime Database, used solely by \"Arkadaşınla Oyna\" to sync a temporary game room (4-digit room code, the chosen nickname, colour and game moves) between the two phones. Optional Sign in with Apple (Profile tab > Hesap) only stores the name/e-mail on the device to show it in the profile; nothing is sent to our servers. No payment processor, no AI service, no analytics, no ads and no in-app purchases in the iOS app. All other progress is stored only on the device.\n\n5) REGIONAL DIFFERENCES: None. The app works the same in all regions (content is in Turkish, with an optional English practice section). It is not offered in mainland China.\n\n6) REGULATED / THIRD-PARTY MATERIAL: Not applicable. All puzzles and clues are original content created by the developer (Svi App Developer); no protected third-party material.\n\nUSER CONTENT: There is no chat and no public profile. The only user-entered text another person can see is the short nickname shown to a friend who joined the same private room with the 4-digit code. Signing in is optional. Sign in with Apple creates no account on our side (Profile > Çıkış removes it from the device)."
+  },
+  "screenshots": {
+    "APP_IPHONE_67": [
+      "app-store/ekran-goruntuleri/1.png",
+      "app-store/ekran-goruntuleri/2.png",
+      "app-store/ekran-goruntuleri/3.png",
+      "app-store/ekran-goruntuleri/4.png",
+      "app-store/ekran-goruntuleri/5.png",
+      "app-store/ekran-goruntuleri/6.png"
+    ]
+  }
 }
