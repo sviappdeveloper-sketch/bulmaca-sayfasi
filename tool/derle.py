@@ -5,7 +5,7 @@ import json, os
 D = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(D, 'oyun-kaynak.html'), encoding='utf-8').read()
 bank = open(os.path.join(D, 'kelime-bankasi.txt'), encoding='utf-8').read().strip()
-cg = open(os.path.join(D, 'cengeller.json'), encoding='utf-8').read().strip()
+cg = open(os.path.join(D, 'cengeller-orta.json'), encoding='utf-8').read().strip()  # 7×7 (1.6'dan beri); eski 10×8 set cengeller.json olarak duruyor
 cgk = open(os.path.join(D, 'cengeller-kucuk.json'), encoding='utf-8').read().strip()
 kp = os.path.join(D, 'firebase-web-key.txt')
 fbkey = open(kp).read().strip() if os.path.exists(kp) else ''
