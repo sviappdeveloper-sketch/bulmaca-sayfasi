@@ -18,6 +18,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Toast;
 
 import androidx.credentials.ClearCredentialStateRequest;
 import androidx.credentials.Credential;
@@ -168,16 +169,24 @@ public class MainActivity extends Activity {
       PlayGames.getGamesSignInClient(this).isAuthenticated().addOnCompleteListener(t -> {
         if (t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated()) sendPlayer();
       });
-    } catch (Exception e) { gamesReady = false; }
+    } catch (Exception e) { gamesReady = false; showErr("Play Games başlatılamadı → " + e); }
   }
 
   private void gamesSignIn() {
-    if (!gamesReady) { toGames(false, "ayar"); return; }
+    if (!gamesReady) { showErr("Play Games kapalı (başlatılamadı)"); toGames(false, "ayar"); return; }
     PlayGames.getGamesSignInClient(this).signIn().addOnCompleteListener(t -> {
       if (t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated()) sendPlayer();
-      else toGames(false, "hata");
+      else {
+        Exception ex = t.getException();
+        String d = ex != null ? ex.getClass().getSimpleName() + ": " + ex.getMessage() : "giriş tamamlanmadı (isAuthenticated=false)";
+        showErr("Play Games hatası → " + d);
+        toGames(false, "hata");
+      }
     });
   }
+
+  // Teşhis (1.5.4): gerçek hata kodunu ekranda uzun süre göster.
+  private void showErr(final String m) { main.post(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
 
   private void sendPlayer() {
     PlayGames.getPlayersClient(this).getCurrentPlayer().addOnCompleteListener(t -> {
