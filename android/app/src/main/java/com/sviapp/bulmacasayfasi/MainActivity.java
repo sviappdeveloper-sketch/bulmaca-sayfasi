@@ -143,7 +143,7 @@ public class MainActivity extends Activity {
             } else toGoogle(false, "tur");
           }
           @Override public void onError(GetCredentialException e) {
-            toGoogle(false, e instanceof GetCredentialCancellationException ? "cancel" : String.valueOf(e.getMessage()));
+            toGoogle(false, e instanceof GetCredentialCancellationException ? "cancel" : (e.getClass().getSimpleName() + ": " + e.getType() + " " + e.getMessage()));
           }
         });
   }
