@@ -589,6 +589,18 @@ html.lite #intro .ibd,html.lite .hx3{display:none!important}
 html.lite #modal{background:rgba(10,20,40,.7)}
 html.lite .wh,html.lite .gc,html.lite .card,html.lite .panel{box-shadow:0 2px 0 rgba(20,60,130,.15)!important}
 html.lite .hx polygon,html.lite .ph,html.lite .tbl tbody tr{filter:none!important}
+
+/* 1.6.4: kelime çarkı 3B görünüm */
+.wcbg{margin:6px 0 4px;padding:14px 10px 12px;border-radius:26px;background:radial-gradient(120% 80% at 20% 0%,#3b82f6 0%,rgba(59,130,246,0) 55%),radial-gradient(90% 70% at 100% 100%,#7c3aed 0%,rgba(124,58,237,0) 60%),linear-gradient(170deg,#1e3a8a,#172554);box-shadow:0 10px 0 #0f1b4d,0 18px 24px rgba(10,20,60,.35),inset 0 2px 0 rgba(255,255,255,.18)}
+.wcbg .wbn{color:#cfe0ff}
+.wcbg .wr b{box-shadow:inset 0 -2px 0 rgba(20,60,130,.25),0 2px 0 rgba(0,0,0,.25)}
+.wh{width:min(82vw,330px)!important;background:radial-gradient(circle at 50% 35%,#2a4fa8 0%,#1a3278 60%,#12235a 100%)!important;box-shadow:0 8px 0 #0a1640,0 16px 22px rgba(0,0,0,.4),inset 0 4px 10px rgba(255,255,255,.12),inset 0 -8px 14px rgba(0,0,30,.45)!important;border:3px solid #5b8dee}
+.wh::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#16306f,#0e1f52);box-shadow:inset 0 4px 10px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.12)}
+.wh b{width:28%!important;font-size:clamp(28px,10.5vw,44px)!important;background:radial-gradient(circle at 35% 28%,#fff 0%,#f4f8ff 45%,#c9d9f3 100%);color:#12285f!important;box-shadow:0 5px 0 #8ea6d6,0 9px 10px rgba(0,0,40,.45),inset 0 -3px 4px rgba(20,60,130,.15);text-shadow:0 1px 0 #fff}
+.wh b.s{background:radial-gradient(circle at 35% 28%,#ffe98a 0%,#ffc61a 55%,#f59e0b 100%)!important;color:#4a2a00!important;box-shadow:0 5px 0 #b45309,0 9px 12px rgba(0,0,0,.45),inset 0 -3px 4px rgba(120,60,0,.2)!important;transform:translate(-50%,-50%) scale(1.06)}
+.wh polyline{stroke:#ffd23f!important;stroke-width:5.5!important;opacity:.85!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.wcur b{min-width:38px;height:44px;font-size:26px}
+html.lite .wcbg,html.lite .wh{box-shadow:0 4px 0 #0a1640!important}
 </style>
 </head>
 <body>
@@ -1527,7 +1539,7 @@ function cemDraw(){const D=G.data,n=D.q.length;
  $('#cemq').innerHTML=`<small>${G.cur+1}/${n} · ${w.length} harf · "${L}" ile başlar</small>${esc(c)}`}
 
 /* ---------- kelime çarkı (harfleri parmağınla bağla, yalnız yuvarlak) ---------- */
-const wcPos=(i,n)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[+(50+34*Math.cos(a)).toFixed(2),+(50+34*Math.sin(a)).toFixed(2)]};
+const wcPos=(i,n)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[+(50+35*Math.cos(a)).toFixed(2),+(50+35*Math.sin(a)).toFixed(2)]};
 function wcMake(){const ok=b=>/^[A-ZÇĞİÖŞÜ]+$/.test(b.w)&&b.w.length>=3&&b.w.length<=6&&!/simgesi$|nota$/i.test(b.c);
  const all=[],seen=new Set();BANK.forEach(b=>{if(ok(b)&&!seen.has(b.w)){seen.add(b.w);all.push(b)}});
  const cnt=w=>{const m={};for(const ch of w)m[ch]=(m[ch]||0)+1;return m};const six=all.filter(b=>b.w.length===6);
@@ -1540,9 +1552,9 @@ function wcMake(){const ok=b=>/^[A-ZÇĞİÖŞÜ]+$/.test(b.w)&&b.w.length>=3&&b
 function startWc(id,sv){const D=sv?sv.d:wcMake();G.data=D;const n=D.wheel.length;
  G.f=sv?sv.u.f.slice():D.t.map(()=>0);G.b=sv?sv.u.b.slice():[];G.h=sv?Object.assign({},sv.u.h):{};G.path=[];
  G.snap=()=>({f:G.f,b:G.b,h:G.h});
- shell(id,`<div class="wk" id="wk"></div><div class="wcur" id="wcur"></div><div class="wh" id="wh"><svg viewBox="0 0 100 100" aria-hidden="true"><polyline id="wpl" points=""/></svg>${D.wheel.map((l,i)=>{const[x,y]=wcPos(i,n);return`<b data-i="${i}" style="left:${x}%;top:${y}%">${l}</b>`}).join('')}</div><div class="cemt"><button class="btn" id="wsh">Karıştır</button><button class="btn" id="whn">Harf aç · 1 jeton</button></div><p class="note" id="wmsg" style="text-align:center;margin:0;min-height:20px"></p>`);
+ shell(id,`<div class="wcbg"><div class="wk" id="wk"></div><div class="wcur" id="wcur"></div><div class="wh" id="wh"><svg viewBox="0 0 100 100" aria-hidden="true"><polyline id="wpl" points=""/></svg>${D.wheel.map((l,i)=>{const[x,y]=wcPos(i,n);return`<b data-i="${i}" style="left:${x}%;top:${y}%">${l}</b>`}).join('')}</div></div><div class="cemt"><button class="btn" id="wsh">Karıştır</button><button class="btn" id="whn">Harf aç · 1 jeton</button></div><p class="note" id="wmsg" style="text-align:center;margin:0;min-height:20px"></p>`);
  const wh=$('#wh');
- const at=e=>{const r=wh.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;let best=-1,bd=1e9;for(let i=0;i<n;i++){const[px,py]=wcPos(i,n);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i}}return bd<=12?best:-1};
+ const at=e=>{const r=wh.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;let best=-1,bd=1e9;for(let i=0;i<n;i++){const[px,py]=wcPos(i,n);const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;best=i}}return bd<=15?best:-1};
  wh.onpointerdown=e=>{if(G.done)return;e.preventDefault();try{wh.setPointerCapture(e.pointerId)}catch(_){}G.path=[];const i=at(e);if(i>=0){G.path=[i];snd('tap')}wcDraw()};
  wh.onpointermove=e=>{if(!G.path.length||G.done)return;const i=at(e);if(i<0||i===G.path[G.path.length-1])return;if(G.path.length>1&&i===G.path[G.path.length-2])G.path.pop();else if(!G.path.includes(i))G.path.push(i);else return;snd('tap');wcDraw()};
  wh.onpointerup=()=>{if(!G.path.length)return;const w=G.path.map(i=>G.data.wheel[i]).join('');G.path=[];wcDraw();wcSubmit(w)};
