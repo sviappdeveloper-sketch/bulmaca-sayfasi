@@ -41,6 +41,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Tema (1.5.3): "Sistem" seçiliyken applyTheme data-theme'i matchMedia'ya göre açık/koyu yapar (önceden koyu sistemde kutular beyaz, harfler beyaz kalıyordu).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-06 (14:48): Kullanıcı "giremiyorum" dedi; Chrome bağlı değildi, kullanıcı telefondan kendisi yaptı: Firebase > Proje ayarları > Bulmaca Sayfasi Android'e **Play imza SHA-1'i eklendi** (`d9:e7:80:20:...:7f:ac`). İlk denemede "An error occurred" çıktı, yenileyince kaydoldu. Artık iki SHA-1 var (test + Play imza). Kullanıcı yanlışlıkla "Remove this app" penceresini açtı, iptal edildi; uygulama kaydı yerinde.
 - 2026-12-06 (14:45): Kullanıcı "son işlemleri CLAUDE.md'ye ekle" dedi. Kod değişikliği yok. Dosya gözden geçirildi: sürüm her yerde 1.5.3 (Android kod 17, iOS MARKETING_VERSION 1.5.3, derleme 105), strings.xml'deki AdMob kimlikleri gerçek. "Bekleyen işler" toparlandı: çözülmüş/eskimiş maddeler (1.4.4 reddi, 1.5.2 incelemesi, Play Games yayını, gizlilik sayfası) üstü çizili olarak işaretlendi, güncel durum en üste yazıldı.
 - 2026-12-06 (02:40): Kullanıcı hesap akışı kaydını gönderdi (Apple ile giriş, e-posta hesap aç, çıkış, giriş, Hesabımı sil). sviapp.com/bulmaca-sayfasi/inceleme-videosu-hesap.mp4'e kondu, review.notes'a iki video bağlantısı yazıldı (asc-gonder ile). ASC web'de 'Update Review' → öğe 'Ready for Review'; Apple'ın 2.1 mesajına İngilizce yanıt yazıldı (iki video bağlantısı, girişin isteğe bağlı olduğu); **'Resubmit to App Review' → 1.5.3 (105) Waiting for Review** (gönderim 02908f4d). Not: web'den gönderim çalışıyor; API'nin 409 'not ready' hatası büyük olasılıkla sürüm 'Update Review' ile hazırlanmadan geliyordu.
 - 2026-12-06 (02:15): Kullanıcı: "reklamlarımda müstehcen, kumar, sohbet uygulaması, borsa/bet reklamları olmasın". AdMob > Engelleme kontrolleri (HESAP GENELİ, tüm uygulamalar): hassas kategorilerde zaten engelliydi: Cinsel sağlık, Cinselliğe atıflar, Flört, Kolay yoldan zengin olma, Sosyal kumar, Alkol, Kumar ve bahis (18+); yeni engellenen: Sansasyon amaçlı reklam. Genel kategoriler: Finans > Yatırım (borsa, forex, oranlı bahis dahil), Sosyal Ağlar ve Online Topluluklar, E-posta ve Mesajlaşma, Bahisler/Ürün Promosyonları/Eşantiyonlar. Maksimum içerik derecelendirmesi MA'da bırakıldı (T: -%33 gelir, PG: -%73 gelir tahmini; kullanıcıya soruldu).
@@ -84,7 +85,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Play:** 1.5.3 (kod 17) kapalı test (Alpha) + Veri güvenliği güncellemesi incelemede (2026-12-06 00:30).
 - **Play Games:** Play imza SHA-1'i için ikinci kimlik bilgisi yayınlandı; kullanıcı Play'den indirilen sürümde bağlanabildiğini doğrulamalı.
 - **Onay sonrası:** inceleme videolarını sviapp.com'dan sil (aşağıdaki madde); AdMob'da uygulamaya Play mağazasını bağla (Mağaza ekle).
-- **Firebase:** Play imza SHA-1'i (`D9:E7:80:20:...:7F:AC`) Firebase > Proje ayarları > Android uygulamasına henüz eklenmedi (Google Cloud'da OAuth istemcisi var).
+- ~~Firebase Play imza SHA-1~~ 2026-12-06 14:48 eklendi. Kullanıcı Play sürümünde Google ile girişi yeniden denemeli; hâlâ giremezse hangi giriş (Google / Play Games / E-posta) ve hata yazısı sorulmalı.
 - **Üretim:** Play'de üretime çıkmak için 12 test kullanıcısıyla 14 gün kapalı test gerekir.
 
 ### Ayrıntılı notlar (eski maddeler; çözülenler üstü çizili)
@@ -98,7 +99,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **iOS:** reklam SDK'sı yok (iOS'ta reklam gösterilmez); çevrimiçi oyun iOS'ta da çalışır. ~~App Privacy gözden geçirme~~ 2026-12-06 yapıldı.
 - **iOS:** anahtar, uygulama kaydı ve TestFlight tamam. Çin anakarası kapalı. Sürüm yükseltirken ios/Config.xcconfig MARKETING_VERSION da güncellenmeli. (~~1.4.4 incelemede~~ reddedilmişti, yerine 1.5.3.)
 - **Play Console:** Üretime çıkmak için 12 test kullanıcısıyla 14 gün kapalı test gerekir. sitaresivi@icloud.com Play testine ancak bir Google hesabına bağlanırsa eklenebilir. (~~1.4.4 incelemede~~ yerini 1.5.3 aldı.)
-- **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. Play'e çıkınca Play uygulama imzası SHA-1'ini de Firebase > Proje ayarları > Android uygulamasına ekle.
+- **Google ile giriş:** Firebase projesi `bulmaca-sayfasi` hazır. ~~Play imza SHA-1'ini Firebase'e ekle~~ 2026-12-06 eklendi.
 - **Google Play Games:** Kurulum yapıldı, kimlikler strings.xml'de. Test kullanıcısı: sviapp.developer@gmail.com; sitaresivi@icloud.com Google hesabı olmadığı için eklenemedi. ~~Özellikler doldur, projeyi yayınla~~ 2026-12-04 yayınlandı. ~~Play imza SHA-1 için ikinci kimlik bilgisi~~ 2026-12-06 eklendi.
 - Gerçek oyuncuyla aylık sıralama ve cihazlar arası ilerleme için sunucu (Firebase) gerekebilir.
 - ~~Play Store kaydı: mağaza metinleri, ekran görüntüleri, gizlilik sayfası~~ tamam (gizlilik sviapp.com/bulmaca-sayfasi/gizlilik.html).
