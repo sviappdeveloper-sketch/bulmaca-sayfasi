@@ -731,15 +731,18 @@ addEventListener('keydown',e=>{if(!kbHandler||e.target.tagName==='INPUT'||!$('#m
 function stopTimers(){clearInterval(tick);tick=null;kbd(null)}
 const elapsed=()=>G.t||0;
 const FREE_S=60;
-const adm=()=>S.admin&&S.admin.on;
-const updJ=()=>{const e=$('.jt');if(!e)return;const fr=!!(G&&G.free&&S.jeton<=0);e.textContent=fr?'Ücretsiz ipucu':(adm()&&S.admin.inf?'∞':S.jeton)+' jeton';e.classList.toggle('fr',fr)};
+const ADM_MAIL='sviapp.developer@gmail.com';
+const isOwner=()=>{const a=S.acc||{};return[a.e&&a.e.email,a.a&&a.a.email].some(x=>x&&String(x).trim().toLowerCase()===ADM_MAIL)};
+const admInf=()=>adm()&&(S.admin&&S.admin.inf!==undefined?S.admin.inf:isOwner());
+const adm=()=>isOwner()||(S.admin&&S.admin.on);
+const updJ=()=>{const e=$('.jt');if(!e)return;const fr=!!(G&&G.free&&S.jeton<=0);e.textContent=fr?'Ücretsiz ipucu':(admInf()?'∞':S.jeton)+' jeton';e.classList.toggle('fr',fr)};
 const freeWait=()=>G.zT==null?FREE_S:Math.max(0,Math.ceil(FREE_S-((G.t||0)-G.zT)));
 const hasAd=()=>IS_APP&&NA&&typeof NA.showAd==='function';
 function noJeton(n){const ad=hasAd(),w=freeWait();
  modal('Jetonun bitti',`<p>İpucu için ${n} jeton gerekiyor.</p>${ad?'<p>Kısa bir reklam izle, <b>5 jeton</b> kazan. İstediğin kadar tekrar edebilirsin.</p>':''}<p>Beklersen oyunda <b>${w} sn</b> sonra ücretsiz bir ipucu açılır.</p>`,[...(ad?[['Reklam izle · +5 jeton',watchAd,1]]:[]),['Tamam',()=>{},ad?0:1]])}
 function watchAd(){if(!hasAd()){toast('Reklam bu cihazda yok');return}if(ADON)return;REW=true;ADON=true;adShown=false;clearTimeout(adT);adT=setTimeout(()=>{ADON=false;REW=false},120000);nat('showAd')}
 function useHint(n=1){if(G.done)return false;
- if(adm()&&S.admin.inf){G.hints+=n;updJ();snd('coin');return true}
+ if(admInf()){G.hints+=n;updJ();snd('coin');return true}
  if(S.jeton<n){if(G.free){G.free=false;G.zT=G.t||0;G.hints+=n;save();updJ();snd('coin');return true}noJeton(n);return false}
  S.jeton-=n;G.hints+=n;save();updJ();snd('coin');return true}
 const saveKey=id=>ctx.mode==='daily'?'g'+today()+id:ctx.mode==='online'?'o'+id:id;
@@ -756,7 +759,7 @@ function shell(id,inner,noTimer){
  $('#back').onclick=()=>goBack();
  if(!noTimer){let last=Date.now();tick=setInterval(()=>{const now=Date.now();if(!document.hidden&&!G.done&&!ADON&&($('#modal').hidden||ctx.mode==='online'))G.t=(G.t||0)+(now-last)/1000;last=now;const e=$('#tm');if(e)e.textContent=fmt(G.t);freeTick();if(ctx.mode==='duel')duelTick(G.t);if(ctx.mode==='online')onBar()},500)}
 }
-function freeTick(){if(G.done)return;if(adm()&&S.admin.inf){const e=$('.jt');if(e&&e.textContent.charAt(0)!=='∞')updJ();return}if(S.jeton<=0){if(G.zT==null)G.zT=G.t||0;if(!G.free&&(G.t||0)-G.zT>=FREE_S){G.free=true;toast('Ücretsiz ipucu hazır!');snd('coin');updJ()}}else if(G.zT!=null){G.zT=null;G.free=false;updJ()}}
+function freeTick(){if(G.done)return;if(admInf()){const e=$('.jt');if(e&&e.textContent.charAt(0)!=='∞')updJ();return}if(S.jeton<=0){if(G.zT==null)G.zT=G.t||0;if(!G.free&&(G.t||0)-G.zT>=FREE_S){G.free=true;toast('Ücretsiz ipucu hazır!');snd('coin');updJ()}}else if(G.zT!=null){G.zT=null;G.free=false;updJ()}}
 function quickSettings(){const sw=(k,t)=>`<div class="sw"><span>${t}</span><button class="tg" role="switch" aria-checked="${!!S.set[k]}" data-k="${k}" aria-label="${t}"></button></div>`;
  const m=$('#modal');modal('Ayarlar',sw('snd','Ses efektleri')+sw('vib','Titreşim')+sw('live','Anında kontrol')+`<div class="pickrow" style="margin-top:10px">${[['sys','Sistem'],['light','Açık'],['dark','Koyu']].map(([k,l])=>`<button data-th="${k}" class="${S.set.theme===k?'on':''}">${l}</button>`).join('')}</div>`,[['Tamam',()=>{},1]]);
  m.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.set[k]=!S.set[k];b.setAttribute('aria-checked',S.set[k]);save();snd('tap');if(k==='vib'&&S.set.vib)vib(40)});
@@ -1387,8 +1390,8 @@ function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small
 const ADM_H=8882624975818401;
 function admHash(s,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
 function admAsk(){modal('Yönetici girişi','<p>Yönetici kodunu gir.</p><input id="admc" class="inp" type="password" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-size:18px;text-align:center">',[['Vazgeç',()=>{}],['Giriş',()=>{const v=(($('#admc')||{}).value||'').trim().toUpperCase();if(admHash('svi:'+v)===ADM_H){S.admin=Object.assign({inf:false,noad:false},S.admin,{on:true});save();toast('Yönetici modu açıldı');setTimeout(admPanel,200)}else{toast('Kod yanlış');vib(120)}},1]])}
-function admPanel(){const A=S.admin||(S.admin={on:true});const sw=(k,t)=>`<div class="sw"><span>${t}</span><button class="tg" role="switch" aria-checked="${!!A[k]}" data-a="${k}" aria-label="${t}"></button></div>`;
- const m=$('#modal');modal('Yönetici',sw('inf','Sınırsız jeton (ipuçları ücretsiz)')+sw('noad','Reklamları kapat')+`<div class="pickrow" style="margin-top:10px;flex-wrap:wrap"><button data-g="j50">+50 jeton</button><button data-g="j500">+500 jeton</button><button data-g="k100">+100 kupa</button><button data-g="x500">+500 XP</button><button data-g="gun">Günlüğü sıfırla</button></div><p class="note">Jeton: ${S.jeton} · Kupa: ${S.kupa} · Seviye ${level()}</p>`,[['Yönetici modundan çık',()=>{S.admin={on:false};save();updJ();toast('Yönetici modu kapandı')}],['Tamam',()=>{},1]]);
+function admPanel(){if(!S.admin)S.admin={on:false};const A=S.admin;if(A.inf===undefined)A.inf=isOwner();const sw=(k,t)=>`<div class="sw"><span>${t}</span><button class="tg" role="switch" aria-checked="${!!A[k]}" data-a="${k}" aria-label="${t}"></button></div>`;
+ const m=$('#modal');modal('Yönetici',sw('inf','Sınırsız jeton (ipuçları ücretsiz)').replace('aria-checked="false"',`aria-checked="${admInf()}"`)+sw('noad','Reklamları kapat')+`<div class="pickrow" style="margin-top:10px;flex-wrap:wrap"><button data-g="j50">+50 jeton</button><button data-g="j500">+500 jeton</button><button data-g="k100">+100 kupa</button><button data-g="x500">+500 XP</button><button data-g="gun">Günlüğü sıfırla</button></div><p class="note">Jeton: ${S.jeton} · Kupa: ${S.kupa} · Seviye ${level()}</p>`,[['Yönetici modundan çık',()=>{S.admin={on:false};save();updJ();toast(isOwner()?'Bu hesapla giriş yaptığın sürece yönetici kalırsın':'Yönetici modu kapandı')}],['Tamam',()=>{},1]]);
  m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;A[k]=!A[k];b.setAttribute('aria-checked',!!A[k]);save();updJ()});
  m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='j50')S.jeton+=50;else if(g==='j500')S.jeton+=500;else if(g==='k100')S.kupa+=100;else if(g==='x500')addXP(500);else if(g==='gun'){S.daily={date:'',done:[]};toast('Günlük yarışma sıfırlandı')}save();updJ();snd('coin');if(g!=='gun')toast('Eklendi')})}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#adm7');if(!t)return;const n=Date.now();if(n-(admAsk.t||0)>1500)admAsk.c=0;admAsk.t=n;admAsk.c=(admAsk.c||0)+1;if(admAsk.c>=7){admAsk.c=0;adm()?admPanel():admAsk()}});
