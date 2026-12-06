@@ -15,7 +15,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - **Bu dosyayı güncel tut:** Her oturumun sonunda yaptığın işi tarihiyle "Son işlemler" bölümünün en üstüne ekle, "Bekleyen işler" bölümünü güncelle, sonra commit'leyip push'la.
 
 ## Uygulama durumu
-- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.6.4** (kod 23; iOS MARKETING 1.6.4).
+- Gazete bulmacaları uygulaması. Android'de WebView (paket `com.sviapp.bulmacasayfasi`), sürüm **1.6.5** (kod 24; iOS MARKETING 1.6.5).
 - Oyunun tamamı `public/index.html` içinde; derlemede `android/app/src/main/assets/www/` içine kopyalanır, internetsiz çalışır.
 - `public/index.html` **`python3 tool/derle.py` ile** üretilir (elle düzenleme!): kaynak oyun kodu (`tool/oyun-kaynak.html`) + kelime bankası (`tool/kelime-bankasi.txt`, 1.5.0'da ~1200 kelime; 1.4.0'da ipuçları gazete tarzı zorlaştırıldı, 79 uzun zor kelime eklendi) + 120 hazır, **boşluksuz** çengel (10×8, `tool/cengeller.json`) + 60 küçük çengel (7×6, `tool/cengeller-kucuk.json`, yalnız Çengel Kapışması; aynı üreticiyle `node tool/cengel-uretici.js tool/kelime-bankasi.txt 7 6 ...`, ≤5 iki harfli kelime seçildi) + Firebase web anahtarı (`tool/firebase-web-key.txt`, `__FBKEY__`). Çengeller çevrimdışı bir üreticiyle yapıldı; her harf en az bir kelimede, her soru kutusunda 1–2 soru var, hepsi doğrulandı.
 - GitHub Actions: `apk.yml` → `apk` dalına `BulmacaSayfasi.apk` ve imzasız AAB koyar. Derleme bozulursa kayıt `derleme-hatasi` dalına düşer.
@@ -41,6 +41,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Tema (1.5.3): "Sistem" seçiliyken applyTheme data-theme'i matchMedia'ya göre açık/koyu yapar (önceden koyu sistemde kutular beyaz, harfler beyaz kalıyordu).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-06 (18:40): **1.6.5 (kod 24)** — Kullanıcı: çarkı değil içindeki harfleri büyüt, tam ekran (kaydırma olmasın). Çark 264px'e geri küçüldü, harf yazısı 46px'e çıktı, kart sıkılaştı; Kelime Çarkı 844px ekranda kaydırmadan sığar (düğmeler dahil).
 - 2026-12-06 (18:30): **1.6.4 (kod 23)** — Kullanıcı: Kelime Çarkı'nda harfler çembere göre küçük, arka plan sade. Çark büyütüldü (330px, harf balonları %28, yazı 44px), 3B kabartmalı beyaz harf düğmeleri, seçilince altın; koyu mavi-mor degrade kart (`.wcbg`) içinde, 3B çark tahtası (`.wh`).
 - 2026-12-06 (18:15): **1.6.3 (kod 22)** — Kullanıcı: sviapp.developer@gmail.com ile girince yönetici olsun. `isOwner()` (S.acc.e / S.acc.a e-postası ADM_MAIL ise) → `adm()` otomatik açık, sınırsız jeton varsayılan açık (`admInf`); çıkış yapınca kalkar. Kodla giriş yolu yedek olarak duruyor.
 - 2026-12-06 (18:00): **1.6.2 (kod 21)** — Kullanıcı: yönetici hesabı özellikleri + bedava jeton; açılış logosu kasıyordu. **Yönetici modu** (`admPanel`, `ADM_H` yalnız kod özeti tutar; kodu kullanıcıya söylendi, depoda yok): Profil'in en altındaki "Bulmaca Sayfası · Svi App Developer" yazısına 7 kez hızlı dokun → kod. Panelde: sınırsız jeton (ipuçları ücretsiz, ∞ gösterir), reklamları kapat, +50/+500 jeton, +100 kupa, +500 XP, günlüğü sıfırla, çıkış. `S.admin`. Açılış: ağır bulanık gölgeler ve logo drop-shadow filtresi kaldırıldı, will-change eklendi.
