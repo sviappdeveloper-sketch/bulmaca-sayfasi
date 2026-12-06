@@ -6,8 +6,8 @@ android {
     applicationId 'com.sviapp.bulmacasayfasi'
     minSdk 24
     targetSdk 36
-    versionCode 19
-    versionName '1.6.0'
+    versionCode 20
+    versionName '1.6.1'
   }
   signingConfigs {
     // Sabit test anahtarı: deneme APK'ları birbirinin üzerine kurulabilsin ve Google girişi çalışsın.

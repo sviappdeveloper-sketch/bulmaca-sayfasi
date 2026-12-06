@@ -581,6 +581,14 @@ body.haskb #app{padding-bottom:calc(196px + var(--sb))}
 .wh polyline{fill:none;stroke:#1d78e6;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .wh b{position:absolute;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;font-size:clamp(20px,7vw,30px);font-weight:900;color:#14213d;pointer-events:none;transition:background .1s}
 .wh b.s{background:linear-gradient(165deg,#4fb0ff,#1259c4);color:#fff;box-shadow:0 3px 0 #0b3d91}
+
+/* 1.6.1: hafif mod (yavaş telefonlar) */
+html.lite *,html.lite *::before,html.lite *::after{animation:none!important;transition:none!important;text-shadow:none!important;filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite #intro .isub,html.lite #intro .tap,html.lite #intro .lg{opacity:1!important}
+html.lite #intro .ibd,html.lite .hx3{display:none!important}
+html.lite #modal{background:rgba(10,20,40,.7)}
+html.lite .wh,html.lite .gc,html.lite .card,html.lite .panel{box-shadow:0 2px 0 rgba(20,60,130,.15)!important}
+html.lite .hx polygon,html.lite .ph,html.lite .tbl tbody tr{filter:none!important}
 </style>
 </head>
 <body>
@@ -623,6 +631,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const level=()=>Math.floor(Math.sqrt(S.xp/60))+1;
 const lvlPct=()=>{const l=level(),a=60*(l-1)**2,b=60*l**2;return Math.round((S.xp-a)/(b-a)*100)};
 function addXP(x){const l0=level();S.xp+=x;if(level()>l0)setTimeout(()=>{toast('Seviye atladın! Seviye '+level());snd('win')},1200);const w=weekInfo().id;if(S.week.id!==w)S.week={id:w,xp:0};S.week.xp+=x;if(level()>=10)badge('lvl10');nat('submitScore','xp',String(S.xp));nat('submitScore','hafta',String(S.week.xp))}
+function isLow(){try{const m=navigator.deviceMemory,c=navigator.hardwareConcurrency;return(m&&m<=3)||(c&&c<=4)}catch(e){return false}}
+function applyLite(){const on=S.set.lite===undefined?(applyLite.auto||isLow()):!!S.set.lite;document.documentElement.classList.toggle('lite',on)}
+function probeFps(){if(S.set.lite!==undefined||!window.requestAnimationFrame)return;let n=0,t0=0;const f=t=>{if(!t0)t0=t;n++;if(t-t0<1500)return requestAnimationFrame(f);if(n/((t-t0)/1000)<40){applyLite.auto=true;applyLite()}};setTimeout(()=>requestAnimationFrame(f),2500)}
 function applyTheme(){const t=S.set.theme;const mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(mq&&mq.matches?'dark':'light');if(mq&&!applyTheme._l){applyTheme._l=1;const f=()=>{if(S.set.theme!=='light'&&S.set.theme!=='dark')applyTheme()};mq.addEventListener?mq.addEventListener('change',f):mq.addListener&&mq.addListener(f)}}
 
 /* ---------- ses ve titreşim ---------- */
@@ -1359,12 +1370,12 @@ window.__bmGames=(ok,val)=>{if(!ok){if(val&&val!=='silent')toast(val==='ayar'?'P
 /* ---------- ayarlar ---------- */
 function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small>${s}</small></span><button class="tg" role="switch" aria-checked="${!!S.set[k]}" data-k="${k}" aria-label="${t}"></button></div>`;
  app.innerHTML=topbar('Ayarlar','')+`<section class="play">
- <div class="panel"><h3>Oyun</h3>${sw('snd','Ses efektleri','Tuş, doğru cevap ve bitiş sesleri')}${sw('vib','Titreşim','Kelime bulunca kısa titreşim')}${sw('live','Anında kontrol','Çapraz bulmacalarda yanlış harf hemen kırmızı olur, doğru kelime yeşile döner')}</div>
+ <div class="panel"><h3>Oyun</h3>${sw('snd','Ses efektleri','Tuş, doğru cevap ve bitiş sesleri')}${sw('vib','Titreşim','Kelime bulunca kısa titreşim')}${sw('live','Anında kontrol','Çapraz bulmacalarda yanlış harf hemen kırmızı olur, doğru kelime yeşile döner')}${sw('lite','Hafif mod','Yavaş telefonlarda animasyon ve gölgeleri azaltır (zayıf telefonda kendiliğinden açılır)')}</div>
  <div class="panel"><h3>Görünüm</h3><div class="pickrow">${[['sys','Sistem'],['light','Açık'],['dark','Koyu']].map(([k,l])=>`<button data-th="${k}" class="${S.set.theme===k?'on':''}">${l}</button>`).join('')}</div></div>
  <div class="panel"><h3>Veriler</h3><p class="note">Tüm bulmacalar internetsiz oynanır; ilerlemen bu cihazda saklanır.</p><button class="btn" id="reset">İlerlemeyi sıfırla</button></div>
  <div class="panel"><h3>Hakkında</h3><p style="margin:0"><b>Bulmaca Sayfası</b> · Svi App Developer</p><p class="note">sviapp.com · iletisim@sviapp.com</p><p class="note">${CG.length} çengel, sınırsız kare, mozaik, kelime avı, sudoku ve şifreli atasözü.</p></div></section>`;
  $('#back').onclick=()=>goBack();
- app.querySelectorAll('.tg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.set[k]=!S.set[k];b.setAttribute('aria-checked',S.set[k]);save();snd('tap');if(k==='vib'&&S.set.vib)vib(40)});
+ app.querySelectorAll('.tg').forEach(b=>{const k=b.dataset.k;if(k==='lite')b.setAttribute('aria-checked',document.documentElement.classList.contains('lite'));b.onclick=()=>{S.set[k]=k==='lite'?!document.documentElement.classList.contains('lite'):!S.set[k];b.setAttribute('aria-checked',!!S.set[k]);save();snd('tap');if(k==='lite')applyLite();if(k==='vib'&&S.set.vib)vib(40)}});
  app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.set.theme=b.dataset.th;S.set._themed=1;save();applyTheme();nat('setTheme',S.set.theme);showSettings()});
  $('#reset').onclick=()=>modal('İlerleme silinsin mi?','<p>Seviye, jeton, kupa, rozetler, istatistikler ve yarım kalan bulmacalar silinir. Bu geri alınamaz.</p>',[['Vazgeç',()=>{},1],['Sil',()=>{const keep={set:S.set,acc:S.acc,name:S.name,color:S.color};try{localStorage.removeItem(KEY)}catch(e){}S=Object.assign({name:'Oyuncu',color:'#1d4ed8',xp:0,jeton:5,kupa:100,stats:{},daily:{date:'',done:[]},streak:0,best:0,lastDaily:'',badges:[],week:{id:'',xp:0},duelW:0,duelL:0,saves:{},cgDone:[],v2:1},keep);save();toast('İlerleme sıfırlandı');goHome()}]])}
 
@@ -1817,7 +1828,7 @@ function cduGame(T){const me=T.me,op=1-me;const D=cduData(T.online?ON.room.seed:
 /* ---------- çevrimdışı ve başlangıç ---------- */
 if(!IS_APP&&!IS_IOS&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 window.__BM={get CDU(){return CDU},get ON(){return ON},get G(){return G},get K(){return K},get S(){return S},CG,parseCG,genKare,genMoz,genSud,startGame,route,cemKey,cemCheck,updJ,useHint,dPoints,level,wcSubmit};
-applyTheme();intro();route();
+applyTheme();applyLite();probeFps();intro();route();
 nat('ready');
 }
 </script>
