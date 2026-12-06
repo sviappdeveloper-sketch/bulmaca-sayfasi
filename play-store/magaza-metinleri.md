@@ -14,6 +14,8 @@ Gazetenin bulmaca sayfası artık cebinde! Bulmaca Sayfası; çengel bulmacadan 
 • Kelime Avı: Harf tablosunda gizli kelimeleri bul
 • 5 Harf Sudoku: Harflerle oynanan sudoku
 • Şifreli Atasözü: Sayıları harfe çevir, atasözünü çöz
+• Kelime Çarkı: Harfleri parmağınla bağla, kelimeleri bul
+• Harf Çemberi: Dairedeki her harfin kendi sorusu var
 • Harf Karıştırmaca ve Beş Harf: Kelime bulma eğlencesi
 • Sayı Bulmaca: + ve − ipuçlarıyla gizli sayıyı bul
 
@@ -29,8 +31,9 @@ Kelime Oyunu (4 dakikada 12 soru), arkadaşınla aynı telefonda iki kişilik Ke
 ✨ ÖZELLİKLER
 • İnternetsiz oynanır
 • Kaldığın yerden devam
-• İpucu jetonları, seviyeler, rozetler
+• İpucu jetonları (reklam izleyerek de kazan), XP puan, oyun seviyeleri, rozetler
 • Açık ve koyu tema
-• Reklamsız
+• Her oyunun kendi seviyesi, kazandıkça 10'ar puan (XP)
+• Yavaş telefonlar için Hafif mod
 
 Svi App Developer · sviapp.com · iletisim@sviapp.com
