@@ -91,7 +91,8 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - 2026-12-04: Depo kuruldu, ilk sürüm 1.0.0 yüklendi. Uygulama adı kullanıcı isteğiyle "Bulmaca Merkezi"nden **Bulmaca Sayfası** oldu. Günlük yarışma + serbest bölüm, tam dolu çengel, giriş/menü/geçişler, kayıt, ayarlar, profil eklendi.
 
 ## Bekleyen işler / kontrol edilecekler
-### Güncel durum (2026-12-07 02:30)
+### Güncel durum (2026-12-07 08:00)
+- **HATIRLAT (kullanıcı istedi):** Kullanıcı bilgisayar/Chrome bağladığında ilk iş ona hatırlat ve kur: **GitHub'dan Play'e otomatik yükleme** (Google Cloud bulmaca-sayfasi'da servis hesabı + JSON anahtar → GitHub gizli değeri `PLAY_SERVICE_JSON`; Play Console > Kullanıcılar ve izinler'de servis hesabına bu uygulama için sürüm yönetme izni; apk.yml'ye AAB'yi Alpha kanalına yükleyen adım, ör. r0adkll/upload-google-play). Ardından **1.7.2 (kod 27) AAB'yi Alpha'ya yükle** (kullanıcı telefondan yüklemediyse; Play Console'da kontrol et).
 - **Play 1.7.0 Alpha'da yayında.** Kullanıcı Play sürümünde Google girişini birkaç saat sonra yeniden denemeli; hâlâ olmazsa 1.7.1'i (hata metnini gösterir) yükle. **App Store:** 1.7.0 incelemede (eski 1.5.3'ün yerine gönderildi; sonucu kontrol et).
 - **1.6.0:** push sonrası apk dalındaki APK'yı kullanıcıya ver (yalnız APK). Play'e kapalı test olarak yüklenecek; iOS için testflight dalı + asc-gonder gerekir (kullanıcı onayıyla). Play Games girişi 1.5.4 tanılamasıyla denenecek: hata yazısı görülürse ona göre düzelt.
 ### Önceki durum (2026-12-06 14:45)
