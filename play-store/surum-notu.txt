@@ -1,0 +1,5 @@
+• Profilde tek "Giriş yap" düğmesi: Google, e-posta ya da Play Games ile gir
+• Girişten sonra sadece Çıkış yap ve Hesabı sil
+• Sayısal Sudoku'da zorluk seçimi geri geldi
+• Yeni oyunlar: Kelime Çarkı ve Harf Çemberi; oyun seviyeleri ve XP puan
+• Hata düzeltmeleri ve daha akıcı oyun

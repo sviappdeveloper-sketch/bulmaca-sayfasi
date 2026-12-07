@@ -3,11 +3,12 @@ name: Android APK + AAB
 on:
   push:
     branches: [main]
-    paths: ['public/**', 'android/**', 'tool/test_oyun.py', '.github/workflows/apk.yml']
+    paths: ['public/**', 'android/**', 'tool/test_oyun.py', 'tool/play_yukle.py', 'play-store/surum-notu.txt', '.github/workflows/apk.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build:
@@ -115,6 +116,26 @@ jobs:
           git add BulmacaSayfasi.apk BulmacaSayfasi-play.aab SURUM.txt
           git commit -m "Derleme ${GITHUB_SHA::7}"
           git push -f origin apk
+
+      - name: Google'a bağlan (anahtarsız, Workload Identity)
+        id: gauth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/88256804196/locations/global/workloadIdentityPools/github/providers/github
+          service_account: play-yukleme@bulmaca-sayfasi.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+
+      - name: Play kapalı teste (Alpha) yükle ve incelemeye gönder
+        env:
+          PLAY_TOKEN: ${{ steps.gauth.outputs.access_token }}
+        run: |
+          set -o pipefail
+          # apk dalına geçildiği için dosyalar ana koddan okunur
+          git show "${GITHUB_SHA}:tool/play_yukle.py" > /tmp/play_yukle.py
+          git show "${GITHUB_SHA}:play-store/surum-notu.txt" > /tmp/surum-notu.txt
+          KOD=$(git show "${GITHUB_SHA}:android/app/build.gradle" | grep -oP "versionCode \K[0-9]+")
+          python3 /tmp/play_yukle.py /tmp/BulmacaSayfasi-play.aab "$KOD" /tmp/surum-notu.txt 2>&1 | tee /tmp/derleme.log
 
       - name: Hata olursa derleme kaydını sakla
         if: failure()
