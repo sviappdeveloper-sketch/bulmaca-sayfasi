@@ -1,5 +1,6 @@
 import UIKit
 import WebKit
+import FirebaseCrashlytics
 import AuthenticationServices
 
 // =====================================================================
@@ -77,6 +78,9 @@ final class GameViewController: UIViewController {
       c.delegate = self
       c.presentationContextProvider = self
       c.performRequests()
+    case "logErr":
+      let m = (body["msg"] as? String) ?? "?"
+      Crashlytics.crashlytics().record(error: NSError(domain: "JS", code: 1, userInfo: [NSLocalizedDescriptionKey: "JS: " + m]))
     default:
       break
     }

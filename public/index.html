@@ -1428,7 +1428,7 @@ function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small
 
 
 /* ---------- hata kaydı (son 30 hata, cihazda; yönetici panelinden gönderilir) ---------- */
-const ERRK='bm_hatalar';function errLog(m){try{const a=JSON.parse(localStorage.getItem(ERRK)||'[]');a.push(new Date().toISOString().slice(0,16)+' '+String(m).slice(0,400));localStorage.setItem(ERRK,JSON.stringify(a.slice(-30)))}catch(e){}try{nat('logErr',String(m).slice(0,400))}catch(e){}}
+const ERRK='bm_hatalar';function errLog(m){try{const a=JSON.parse(localStorage.getItem(ERRK)||'[]');a.push(new Date().toISOString().slice(0,16)+' '+String(m).slice(0,400));localStorage.setItem(ERRK,JSON.stringify(a.slice(-30)))}catch(e){}try{nat('logErr',String(m).slice(0,400))}catch(e){}try{if(IS_IOS)window.webkit.messageHandlers.bm.postMessage({cmd:'logErr',msg:String(m).slice(0,400)})}catch(e){}}
 window.addEventListener('error',e=>errLog((e.message||'hata')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+((G&&G.id)||curRoute||'')));
 window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&e.reason.message)||e.reason)));
 /* ---------- yönetici modu (profilde alt yazıya 7 kez dokun + kod) ---------- */
