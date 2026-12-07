@@ -610,6 +610,10 @@ html.lite .wcbg,html.lite .wh{box-shadow:0 4px 0 #0a1640!important}
 .cem>b.on{box-shadow:0 0 0 3px #ffb703}
 .cem>b.ok{box-shadow:0 2px 0 #16a34a}
 #app,button{touch-action:manipulation}
+
+/* 1.7.2: tek giriş düğmesi */
+.accch{display:grid;gap:10px;margin:6px 0}.accch .btn{display:flex;align-items:center;gap:12px;justify-content:flex-start;width:100%;text-align:left}.accch .gl{width:28px;height:28px;display:grid;place-items:center}.accch .gl svg{width:22px;height:22px}
+.panel .pgrid+.pgrid{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1338,26 +1342,43 @@ function showLeague(){G={};const wk=weekInfo();if(S.week.id!==wk.id){S.week={id:
  $('#back').onclick=()=>goBack();const lb=$('#lb');if(lb)lb.onclick=()=>nat('showLeaderboards')}
 
 /* ---------- profil ---------- */
-function accRow(kind){
- if(kind==='a'){const a=S.acc.a;return`<div class="acc"><span class="gl">${IC.ap}</span><span class="t"><b>${a?esc(a.name||'Apple hesabı'):'Apple ile giriş'}</b><small>${a?'Giriş yapıldı':'Tek dokunuşla gir'}</small></span>${a?'<button class="btn sm" id="aout">Çıkış</button>':'<button class="btn sm pri" id="ain">Giriş yap</button>'}</div>`}
- const a=S.acc.g;return`<div class="acc"><span class="gl">${IC.g}</span><span class="t"><b>${a?esc(a.name||'Google hesabı'):'Google ile giriş'}</b><small>${a?'Giriş yapıldı':'Adını Google hesabından al'}</small></span>${a?'<button class="btn sm" id="gout">Çıkış</button>':'<button class="btn sm pri" id="gin">Giriş yap</button>'}</div>`}
+function accInfo(){const A=S.acc||{};
+ if(A.g)return{k:'g',name:A.g.name||'Google hesabı',via:'Google'};
+ if(A.a)return{k:'a',name:A.a.name||'Apple hesabı',via:'Apple'};
+ if(A.e)return{k:'e',name:(A.e.email||'').split('@')[0]||'E-posta hesabı',via:'E-posta'};
+ if(A.pg)return{k:'pg',name:A.pg.name||'Play Games',via:'Google Play Games'};
+ return null}
+function accRow(){const a=accInfo();
+ if(!a)return`<div class="acc"><span class="gl">${IC.user2||''}</span><span class="t"><b>Giriş yapılmadı</b><small>İstersen bir hesapla gir</small></span><button class="btn sm pri" id="accin">Giriş yap</button></div>`;
+ return`<div class="acc"><span class="gl">${a.k==='g'?IC.g:a.k==='a'?IC.ap:a.k==='e'?IC.em:IC.pg}</span><span class="t"><b>${esc(a.name)}</b><small>${a.via} ile giriş yapıldı</small></span></div><div class="pgrid"><button class="btn" id="accout">Çıkış yap</button><button class="btn" id="accdel">Hesabı sil</button></div>`}
+function accChoose(){const opts=[];
+ if(IS_IOS)opts.push(['ap',IC.ap,'Apple ile giriş']);
+ if(!IS_IOS)opts.push(['g',IC.g,'Google ile giriş']);
+ if(FB_KEY&&!FB_KEY.startsWith('__'))opts.push(['e',IC.em,'E-posta ile giriş']);
+ if(!IS_IOS)opts.push(['pg',IC.pg,'Google Play Games ile giriş']);
+ const m=$('#modal');modal('Nasıl giriş yapmak istersin?',`<div class="accch">${opts.map(o=>`<button class="btn" data-acc="${o[0]}"><span class="gl">${o[1]}</span>${o[2]}</button>`).join('')}</div><p class="note">Giriş isteğe bağlıdır; girmeden de tüm bulmacalar internetsiz oynanır.</p>`,[['Vazgeç',()=>{}]]);
+ m.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const k=b.dataset.acc;m.hidden=true;
+  if(k==='g'){if(!IS_APP){toast('Google ile giriş Android uygulamasında çalışır');return}toast('Google hesabı açılıyor…');nat('googleSignIn')}
+  else if(k==='ap'){try{window.webkit.messageHandlers.bm.postMessage({cmd:'appleSignIn'})}catch(e){toast('Apple ile giriş açılamadı')}}
+  else if(k==='e')setTimeout(emailForm,50);
+  else if(k==='pg'){if(!IS_APP){toast('Google Play Games Android uygulamasında çalışır');return}delete S.acc.pgOff;save();nat('gamesSignIn')}})}
+function accSignOut(){if(S.acc.g)nat('googleSignOut');delete S.acc.g;delete S.acc.a;delete S.acc.e;delete S.acc.pg;S.acc.pgOff=1;save();updJ();toast('Çıkış yapıldı');if(curRoute==='profil')showProfile()}
+function accDelete(){const hasE=!!S.acc.e;
+ modal('Hesabın silinsin mi?',`<p>${hasE?'E-posta hesabın sunucudan kalıcı olarak silinir ve bu telefondaki hesap bağlantıları kaldırılır.':'Hesap bağlantın ve bu telefonda saklanan hesap bilgilerin (ad, e-posta) silinir. Sunucumuzda senin adına tutulan bir hesap yok.'} Bulmaca ilerlemen bu telefonda kalır. Bu işlem geri alınamaz.</p>`,[['Vazgeç',()=>{},1],['Hesabı sil',async()=>{if(hasE){const ok=await emailDelete(true);if(!ok)return}accSignOut();toast('Hesabın silindi')}]])}
 function showProfile(){G={};
  app.innerHTML=topbar('Profil',`${S.xp} XP puan`,`<button class="back" id="set2" aria-label="Ayarlar" style="font-size:0">${IC.gear}</button>`)+`<section class="play">
  <div class="panel"><div class="acc">${avatar(1)}<span class="t"><label for="pn"><small>Oyuncu adın</small></label><input class="inp" id="pn" value="${esc(S.name)}" maxlength="16" autocomplete="nickname"></span></div>
  <div class="colors" role="group" aria-label="Profil rengi">${COLORS.map(c=>`<button data-c="${c}" class="${c===S.color?'on':''}" style="background:${c}" aria-label="Renk"></button>`).join('')}</div>
  <div class="chips"><span class="pill">${S.xp} XP puan</span><span class="pill"><span class="dot"></span>${S.jeton} jeton</span><span class="pill">Seviye ${level()}</span></div><div class="lvl"><span style="width:${lvlPct()}%"></span></div></div>
- <div class="panel"><h3>Hesap</h3>${IS_IOS?accRow('a'):accRow('g')}<p class="note">Giriş isteğe bağlıdır; girmeden de tüm bulmacalar internetsiz oynanır.</p></div>
+ <div class="panel"><h3>Hesap</h3>${accRow()}</div>
  <div class="panel"><div class="pgrid"><button class="btn pri" id="stbtn">İstatistikler</button>${IS_IOS?'':'<button class="btn" id="pglb">Liderlik</button><button class="btn" id="pgach">Başarılar</button>'}<button class="btn" id="stset">Ayarlar</button></div></div>
  <p class="note" id="adm7" style="text-align:center">Bulmaca Sayfası · Svi App Developer</p></section>`;
  $('#back').onclick=()=>goBack();$('#set2').onclick=()=>go('ayarlar');$('#stset').onclick=()=>go('ayarlar');$('#stbtn').onclick=()=>go('istatistik');
  $('#pn').onchange=e=>{S.name=e.target.value.trim().slice(0,16)||'Oyuncu';save();toast('Adın kaydedildi')};
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.color=b.dataset.c;save();snd('tap');showProfile()});
  const on=(id,f)=>{const e=$('#'+id);if(e)e.onclick=f};
- on('gin',()=>{if(!IS_APP){toast('Google ile giriş Android uygulamasında çalışır');return}toast('Google hesabı açılıyor…');nat('googleSignIn')});
- on('gout',()=>modal('Hesaptan çıkış yapılsın mı?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{nat('googleSignOut');delete S.acc.g;save();showProfile()},1]]));
- on('pglb',()=>{if(!IS_APP){toast('Android uygulamasında çalışır');return}nat('showLeaderboards')});on('pgach',()=>{if(!IS_APP){toast('Android uygulamasında çalışır');return}nat('showAchievements')});
- on('ain',()=>{if(!IS_IOS){toast('Apple ile giriş iPhone uygulamasında çalışır');return}try{window.webkit.messageHandlers.bm.postMessage({cmd:'appleSignIn'})}catch(e){toast('Apple ile giriş açılamadı')}});
- on('aout',()=>modal('Hesaptan çıkış yapılsın mı?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',()=>{delete S.acc.a;save();showProfile()},1]]))}
+ on('accin',accChoose);on('accout',()=>modal('Çıkış yapılsın mı?','<p>Bulmaca ilerlemen silinmez.</p>',[['Vazgeç',()=>{}],['Çıkış yap',accSignOut,1]]));on('accdel',accDelete);
+ on('pglb',()=>{if(!IS_APP){toast('Android uygulamasında çalışır');return}nat('showLeaderboards')});on('pgach',()=>{if(!IS_APP){toast('Android uygulamasında çalışır');return}nat('showAchievements')});}
 function showStats(){G={};
  app.innerHTML=topbar('İstatistikler',`${S.xp} XP puan · ${S.jeton} jeton`)+`<section class="play">
  <div class="panel"><h3>Oyun seviyeleri</h3><table class="tbl"><thead><tr><th>Oyun</th><th class="n">Seviye</th><th class="n">Çözülen</th><th class="n">En iyi</th></tr></thead><tbody>${Object.keys(GAMES).map(g=>{const s=S.stats[g]||{p:0,w:0,best:0};return`<tr><td>${GAMES[g].t}</td><td class="n">${gl(g)}</td><td class="n">${s.w}</td><td class="n">${s.best?(g==='ko'?s.best+' puan':fmt(s.best)):'–'}</td></tr>`}).join('')}</tbody></table><p class="note">Her 3 çözümde oyunun seviyesi artar.</p></div>
@@ -1382,15 +1403,15 @@ function emailForm(){const m=$('#modal');
   try{done(await authCall(fn,{email:e,password:p,returnSecureToken:true}),yeni)}catch(x){msg(authMsg(x))}finally{busy(false)}};
  $('#elog').onclick=()=>go('signInWithPassword',0);$('#enew').onclick=()=>go('signUp',1);$('#ecl').onclick=()=>{m.hidden=true};
  $('#eforgot').onclick=async()=>{const[e]=val();if(!/^\S+@\S+\.\S+$/.test(e)){msg('Önce e-posta adresini yaz.');return}busy(true);try{await authCall('sendOobCode',{requestType:'PASSWORD_RESET',email:e});msg('');toast('Şifre yenileme bağlantısı e-postana gönderildi')}catch(x){msg(authMsg(x))}finally{busy(false)}}}
-async function emailDelete(){const a=S.acc.e;if(!a)return;try{
+async function emailDelete(q){const a=S.acc.e;if(!a)return true;try{
   const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt||'')});const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||'CREDENTIAL_TOO_OLD_LOGIN_AGAIN');
-  await authCall('delete',{idToken:j.id_token});delete S.acc.e;save();toast('Hesabın silindi');showProfile()}catch(x){modal('Silinemedi',`<p>${esc(authMsg(x))}</p>`,[['Tamam',()=>{},1]])}}
+  await authCall('delete',{idToken:j.id_token});delete S.acc.e;save();if(!q){toast('Hesabın silindi');showProfile()}return true}catch(x){modal('Silinemedi',`<p>${esc(authMsg(x))}</p><p class="note">Bir süre önce giriş yaptıysan çıkış yapıp yeniden gir, sonra tekrar dene.</p>`,[['Tamam',()=>{},1]]);return false}}
 window.__bmApple=(ok,val)=>{if(!ok){if(val==='cancel')return;toast('Apple ile giriş yapılamadı');return}
  try{const a=JSON.parse(val);const old=S.acc.a&&S.acc.a.user===a.user?S.acc.a:{};S.acc.a={user:a.user||'',name:a.name||old.name||'',email:a.email||old.email||''};if((S.name==='Oyuncu'||!S.name)&&S.acc.a.name)S.name=S.acc.a.name.split(' ')[0].slice(0,16);save();snd('coin');toast('Apple ile giriş yapıldı');if(curRoute==='profil')showProfile()}catch(e){}};
 window.__bmGoogle=(ok,val)=>{if(!ok){if(val==='cancel')return;if(val==='ayar'){toast('Google girişi henüz açılmadı. Yakında!');return}modal('Google girişi yapılamadı',`<p>Lütfen bu ekranın görüntüsünü geliştiriciye gönder:</p><p class="note" style="word-break:break-all">${esc(String(val))}</p>`,[['Tamam',()=>{},1]]);return}
  try{const a=JSON.parse(val);S.acc.g={name:a.name||'',email:a.email||'',photo:a.photo||''};if((S.name==='Oyuncu'||!S.name)&&a.name)S.name=a.name.split(' ')[0].slice(0,16);save();snd('coin');toast('Google ile giriş yapıldı');if(curRoute==='profil')showProfile()}catch(e){}};
 window.__bmGames=(ok,val)=>{if(!ok){if(val&&val!=='silent')toast(val==='ayar'?'Play Games yakında bağlanacak.':'Play Games bağlantısı kurulamadı.');return}
- try{const a=JSON.parse(val);S.acc.pg={name:a.name||'',id:a.id||''};save();nat('submitScore','xp',String(S.xp));S.badges.forEach(b=>nat('unlock',b));if(curRoute==='profil')showProfile()}catch(e){}};
+ try{if(S.acc.pgOff)return;const a=JSON.parse(val);S.acc.pg={name:a.name||'',id:a.id||''};save();nat('submitScore','xp',String(S.xp));S.badges.forEach(b=>nat('unlock',b));if(curRoute==='profil')showProfile()}catch(e){}};
 
 /* ---------- ayarlar ---------- */
 function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small>${s}</small></span><button class="tg" role="switch" aria-checked="${!!S.set[k]}" data-k="${k}" aria-label="${t}"></button></div>`;
@@ -1441,9 +1462,9 @@ function s9Solve(g,lim,rand){const rows=Array(9).fill(0),cols=Array(9).fill(0),b
 function genS9(lv){const sol=Array(81).fill(0);s9Solve(sol,1,true);const g=sol.slice();let n=81;
  for(const i of shuf([...Array(81).keys()])){if(n<=S9N[lv])break;const v=g[i];g[i]=0;if(s9Solve(g.slice(),2)!==1)g[i]=v;else n--}
  return{lv,giv:g,sol}}
-function startS9(id,sv){let D=sv?sv.d:null;if(!D){const lv=ctx.mode==='online'?(ON&&ON.room.lv!=null?ON.room.lv:1):ctx.mode==='duel'?Math.min(3,ctx.bot||0):1;D=genS9(lv)}
+function startS9(id,sv){let D=sv?sv.d:null;if(!D){const lv=ctx.mode==='online'?(ON&&ON.room.lv!=null?ON.room.lv:1):ctx.mode==='duel'?Math.min(3,ctx.bot||0):(ctx.mode==='free'&&S.s9lv!=null?S.s9lv:1);D=genS9(lv)}
  G.data=D;G.Z=D;G.g=sv?sv.u.g.slice():D.giv.slice();G.nt=sv&&sv.u.n?sv.u.n.slice():Array(81).fill(0);G.at=G.g.indexOf(0);G.pen=false;G.snap=()=>({g:G.g,n:G.nt});
- const lvSel=`<p style="margin:0">Seviye: <b>${S9L[D.lv]}</b></p>`;
+ const lvSel=ctx.mode==='free'?`<div class="seg" id="s9lv">${S9L.map((l,i)=>`<button data-lv="${i}" class="${i===D.lv?'on':''}">${l}</button>`).join('')}</div>`:`<p style="margin:0">Seviye: <b>${S9L[D.lv]}</b></p>`;
  shell(id,`${lvSel}<div class="s9" id="s9"></div><div class="np n9" id="n9"></div><div class="tools"><button class="btn" id="s9p">Kalem: kapalı</button><button class="btn" id="s9d">Sil</button><button class="btn" id="s9h">Kareyi aç · 1 jeton</button></div>`);
  const lvb=$('#s9lv');if(lvb)lvb.onclick=e=>{const b=e.target.closest('[data-lv]');if(!b)return;const lv=+b.dataset.lv;if(lv===G.Z.lv)return;const go=()=>{S.s9lv=lv;save();startGame('sudoku9',{fresh:1,noAd:1})};if(G.g.some((v,i)=>v&&!G.Z.giv[i]))modal('Seviye değişsin mi?','<p>Bu sudokudaki ilerlemen silinir ve yeni bir sudoku açılır.</p>',[['Vazgeç',()=>{}],['Değiştir',go,1]]);else go()};
  $('#s9').onclick=e=>{const d=e.target.closest('[data-i]');if(d){G.at=+d.dataset.i;snd('tap');drawS9()}};
