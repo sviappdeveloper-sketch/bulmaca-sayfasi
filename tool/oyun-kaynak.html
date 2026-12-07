@@ -1427,14 +1427,18 @@ function showSettings(){G={};const sw=(k,t,s)=>`<div class="sw"><span>${t}<small
 
 
 
+/* ---------- hata kaydı (son 30 hata, cihazda; yönetici panelinden gönderilir) ---------- */
+const ERRK='bm_hatalar';function errLog(m){try{const a=JSON.parse(localStorage.getItem(ERRK)||'[]');a.push(new Date().toISOString().slice(0,16)+' '+String(m).slice(0,400));localStorage.setItem(ERRK,JSON.stringify(a.slice(-30)))}catch(e){}}
+window.addEventListener('error',e=>errLog((e.message||'hata')+' @'+(e.lineno||'')+':'+(e.colno||'')+' '+((G&&G.id)||curRoute||'')));
+window.addEventListener('unhandledrejection',e=>errLog('promise: '+((e.reason&&e.reason.message)||e.reason)));
 /* ---------- yönetici modu (profilde alt yazıya 7 kez dokun + kod) ---------- */
 const ADM_H=8882624975818401;
 function admHash(s,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<s.length;i++){ch=s.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
 function admAsk(){modal('Yönetici girişi','<p>Yönetici kodunu gir.</p><input id="admc" class="inp" type="password" autocomplete="off" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-size:18px;text-align:center">',[['Vazgeç',()=>{}],['Giriş',()=>{const v=(($('#admc')||{}).value||'').trim().toUpperCase();if(admHash('svi:'+v)===ADM_H){S.admin=Object.assign({inf:false,noad:false},S.admin,{on:true});save();toast('Yönetici modu açıldı');setTimeout(admPanel,200)}else{toast('Kod yanlış');vib(120)}},1]])}
 function admPanel(){if(!S.admin)S.admin={on:false};const A=S.admin;if(A.inf===undefined)A.inf=isOwner();const sw=(k,t)=>`<div class="sw"><span>${t}</span><button class="tg" role="switch" aria-checked="${!!A[k]}" data-a="${k}" aria-label="${t}"></button></div>`;
- const m=$('#modal');modal('Yönetici',sw('inf','Sınırsız jeton (ipuçları ücretsiz)').replace('aria-checked="false"',`aria-checked="${admInf()}"`)+sw('noad','Reklamları kapat')+`<div class="pickrow" style="margin-top:10px;flex-wrap:wrap"><button data-g="j50">+50 jeton</button><button data-g="j500">+500 jeton</button><button data-g="k100">+100 puan</button><button data-g="x500">+500 XP</button><button data-g="gun">Günlüğü sıfırla</button></div><p class="note">Jeton: ${S.jeton} · Puan: ${S.xp}</p>`,[['Yönetici modundan çık',()=>{S.admin={on:false};save();updJ();toast(isOwner()?'Bu hesapla giriş yaptığın sürece yönetici kalırsın':'Yönetici modu kapandı')}],['Tamam',()=>{},1]]);
+ const m=$('#modal');modal('Yönetici',sw('inf','Sınırsız jeton (ipuçları ücretsiz)').replace('aria-checked="false"',`aria-checked="${admInf()}"`)+sw('noad','Reklamları kapat')+`<div class="pickrow" style="margin-top:10px;flex-wrap:wrap"><button data-g="j50">+50 jeton</button><button data-g="j500">+500 jeton</button><button data-g="k100">+100 puan</button><button data-g="x500">+500 XP</button><button data-g="gun">Günlüğü sıfırla</button><button data-g="hata">Hata kayıtları</button></div><p class="note">Jeton: ${S.jeton} · Puan: ${S.xp}</p>`,[['Yönetici modundan çık',()=>{S.admin={on:false};save();updJ();toast(isOwner()?'Bu hesapla giriş yaptığın sürece yönetici kalırsın':'Yönetici modu kapandı')}],['Tamam',()=>{},1]]);
  m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;A[k]=!A[k];b.setAttribute('aria-checked',!!A[k]);save();updJ()});
- m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='j50')S.jeton+=50;else if(g==='j500')S.jeton+=500;else if(g==='k100')addXP(100);else if(g==='x500')addXP(500);else if(g==='gun'){S.daily={date:'',done:[]};toast('Günlük yarışma sıfırlandı')}save();updJ();snd('coin');if(g!=='gun')toast('Eklendi')})}
+ m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;if(g==='j50')S.jeton+=50;else if(g==='j500')S.jeton+=500;else if(g==='k100')addXP(100);else if(g==='x500')addXP(500);else if(g==='gun'){S.daily={date:'',done:[]};toast('Günlük yarışma sıfırlandı')}else if(g==='hata'){let a=[];try{a=JSON.parse(localStorage.getItem(ERRK)||'[]')}catch(e){}const t=a.length?a.join('\n'):'Kayıtlı hata yok.';modal('Hata kayıtları ('+a.length+')',`<pre style="white-space:pre-wrap;font-size:11px;max-height:50vh;overflow:auto">${esc(t)}</pre>`,[['Temizle',()=>{localStorage.removeItem(ERRK);toast('Temizlendi')}],['E-postayla gönder',()=>{location.href='mailto:iletisim@sviapp.com?subject='+encodeURIComponent('Bulmaca Sayfası hata kaydı')+'&body='+encodeURIComponent(t.slice(0,1800))},1]]);return}save();updJ();snd('coin');if(g!=='gun')toast('Eklendi')})}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#adm7');if(!t)return;const n=Date.now();if(n-(admAsk.t||0)>1500)admAsk.c=0;admAsk.t=n;admAsk.c=(admAsk.c||0)+1;if(admAsk.c>=7){admAsk.c=0;adm()?admPanel():admAsk()}});
 
 /* ---------- reklam: her 5 dakikada bir geçiş reklamı (yalnızca Android uygulaması) ----------
@@ -1884,7 +1888,7 @@ function cduGame(T){const me=T.me,op=1-me;const D=cduData(T.online?ON.room.seed:
 
 /* ---------- çevrimdışı ve başlangıç ---------- */
 if(!IS_APP&&!IS_IOS&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-window.__BM={get CDU(){return CDU},get ON(){return ON},get G(){return G},get K(){return K},get S(){return S},CG,parseCG,genKare,genMoz,genSud,startGame,route,cemKey,cemCheck,updJ,useHint,dPoints,level,wcSubmit};
+window.__BM={get CDU(){return CDU},GAMES,get ON(){return ON},get G(){return G},get K(){return K},get S(){return S},CG,parseCG,genKare,genMoz,genSud,startGame,route,cemKey,cemCheck,updJ,useHint,dPoints,level,wcSubmit};
 applyTheme();applyLite();probeFps();intro();route();
 nat('ready');
 }
