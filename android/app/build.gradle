@@ -1,4 +1,8 @@
-plugins { id 'com.android.application' }
+plugins {
+  id 'com.android.application'
+  id 'com.google.gms.google-services'
+  id 'com.google.firebase.crashlytics'
+}
 android {
   namespace 'com.sviapp.bulmacasayfasi'
   compileSdk 36
@@ -6,8 +10,8 @@ android {
     applicationId 'com.sviapp.bulmacasayfasi'
     minSdk 24
     targetSdk 36
-    versionCode 28
-    versionName '1.7.3'
+    versionCode 29
+    versionName '1.7.4'
   }
   signingConfigs {
     // Sabit test anahtarı: deneme APK'ları birbirinin üzerine kurulabilsin ve Google girişi çalışsın.
@@ -21,7 +25,11 @@ android {
   }
   buildTypes {
     debug { signingConfig signingConfigs.test }
-    release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
+    release {
+      minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+      // Eşleme dosyası yüklemesi derlemede Firebase girişi ister; kapalı (yığın izleri kısmen karışık görünebilir).
+      firebaseCrashlytics { mappingFileUploadEnabled false }
+    }
   }
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
@@ -33,4 +41,6 @@ dependencies {
   implementation 'com.google.android.gms:play-services-games-v2:20.1.2'
   implementation 'com.google.android.gms:play-services-ads:23.6.0'
   implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
+  implementation platform('com.google.firebase:firebase-bom:33.7.0')
+  implementation 'com.google.firebase:firebase-crashlytics'
 }

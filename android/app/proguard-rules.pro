@@ -6,3 +6,7 @@
 -keep class androidx.credentials.** { *; }
 -keep class com.google.android.libraries.identity.googleid.** { *; }
 -dontwarn com.google.android.libraries.identity.googleid.**
+
+# Crashlytics: satır numaraları
+-keepattributes SourceFile,LineNumberTable
+-keep public class * extends java.lang.Exception

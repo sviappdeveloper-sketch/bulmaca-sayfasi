@@ -299,6 +299,9 @@ public class MainActivity extends Activity {
     @JavascriptInterface public void unlock(final String key) { main.post(() -> unlock(key)); }
     @JavascriptInterface public void vibrate(final int ms) { main.post(() -> MainActivity.this.vibrate(ms)); }
     @JavascriptInterface public void share(final String text) { main.post(() -> shareText(text)); }
+    @JavascriptInterface public void logErr(final String msg) {
+      try { com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance().recordException(new Exception("JS: " + msg)); } catch (Throwable ignored) {}
+    }
     @JavascriptInterface public void showAd() { main.post(MainActivity.this::showAd); }
     @JavascriptInterface public void ready() {}
     @JavascriptInterface public void setTheme(String t) {}

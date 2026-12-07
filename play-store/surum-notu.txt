@@ -1,5 +1,4 @@
+• Daha kararlı uygulama: hatalar artık otomatik raporlanıyor ve daha hızlı düzeltilecek
 • Profilde tek "Giriş yap" düğmesi: Google, e-posta ya da Play Games ile gir
-• Girişten sonra sadece Çıkış yap ve Hesabı sil
-• Sayısal Sudoku'da zorluk seçimi geri geldi
-• Yeni oyunlar: Kelime Çarkı ve Harf Çemberi; oyun seviyeleri ve XP puan
-• Hata düzeltmeleri ve daha akıcı oyun
+• Sayısal Sudoku'da zorluk seçimi
+• Kelime Çarkı ve Harf Çemberi; oyun seviyeleri ve XP puan
