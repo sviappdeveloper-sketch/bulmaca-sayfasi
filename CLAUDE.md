@@ -100,6 +100,7 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - 2026-12-04: Depo kuruldu, ilk sürüm 1.0.0 yüklendi. Uygulama adı kullanıcı isteğiyle "Bulmaca Merkezi"nden **Bulmaca Sayfası** oldu. Günlük yarışma + serbest bölüm, tam dolu çengel, giriş/menü/geçişler, kayıt, ayarlar, profil eklendi.
 
 ## Bekleyen işler / kontrol edilecekler
+- 21 Ara 2026: Kullanıcı isteği: destek/iletişim e-postası sviapp.developer@gmail.com yerine iletisim@sviapp.com. Değişiklik `claude/iletisim-eposta` dalında (main'e push derleme/mağaza akışlarını tetiklediği için ayrı dal). **Bir sonraki güncellemede bu dalı main'e al.** Yönetici kimliği olarak kullanılan e-posta listelerine dokunulmadı.
 ### Güncel durum (2026-12-07 08:00)
 - ~~Play otomatik yükleme~~ ve ~~Crashlytics~~ 2026-12-07 kuruldu. ~~Veri güvenliği: Kilitlenme günlükleri~~ eklendi. **Bekleyen:** Crashlytics panosunda ilk raporun geldiğini doğrula (Firebase > Crashlytics; kullanıcı 1.7.4'ü açınca).
 - **Play 1.7.0 Alpha'da yayında.** Kullanıcı Play sürümünde Google girişini birkaç saat sonra yeniden denemeli; hâlâ olmazsa 1.7.1'i (hata metnini gösterir) yükle. **App Store:** 1.7.0 incelemede (eski 1.5.3'ün yerine gönderildi; sonucu kontrol et).
