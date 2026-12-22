@@ -713,9 +713,9 @@ const ALPHA='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 /* ---------- oyun listesi ---------- */
 const GAMES={
  parca:{t:'Parça Yerleştirme',d:'Şeklin bir bölümü eksik. Alttaki renkli parçaları sürükleyip boşluklara oturt. Parçalar döndürülmez. Yanlış koyduysan parçayı yeniden tutup taşıyabilirsin. Her bölümde alan büyür.',tile:'parca',yeni:1},
- zincir:{t:'Sayı Zinciri',d:'Yan yana ya da çapraz duran <b>aynı sayıları</b> parmağınla bağla. Bağlamaya iki aynı sayıyla başlarsın; sonra aynı sayıyla ya da bir üst sayıyla (2, 2, 4, 8 gibi) devam edebilirsin. Parmağını kaldırınca taşlar birleşir. En büyük taşa ulaş!',tile:'zincir',yeni:1},
- ok:{t:'Ok Kaçışı',d:'Bir oka dokun: önü açıksa tahtadan kayıp gider. Önünde başka bir ok varsa çarpar ve bir canın gider. Doğru sırayı bul, bütün okları kaçır.',tile:'ok',yeni:1},
- bahce:{t:'Renkli Bahçe',d:'Uğur böceklerini bahçeye yerleştir. Her renkte, her satırda ve her sütunda <b>tek</b> uğur böceği olur; böcekler köşeden bile birbirine değmez. Bir dokunuş ✕ koyar, ikinci dokunuş uğur böceği koyar. Parmağını kaydırıp art arda ✕ koyabilirsin.',tile:'bahce',yeni:1},
+ zincir:{t:'Sayı Zinciri',d:'Yan yana ya da çapraz duran <b>aynı sayıları</b> parmağınla bağla. Bağlamaya iki aynı sayıyla başlarsın; sonra aynı sayıyla ya da bir üst sayıyla (2, 2, 4, 8 gibi) devam edebilirsin. Parmağını kaldırınca taşlar birleşir. Oyun ilerledikçe birleşmeyen <b>kayalar</b> düşer; hemen yanında bir birleştirme yaparak kayayı kırarsın. En büyük taşa ulaş!',tile:'zincir',yeni:1},
+ ok:{t:'Ok Kaçışı',d:'Bir oka dokun: önü açıksa tahtadan kayıp gider. Önünde başka bir ok varsa çarpar ve bir canın gider. Doğru sırayı bul, bütün okları kaçır. İlk 40 bölümde 3, sonra 2 canın olur.',tile:'ok',yeni:1},
+ bahce:{t:'Renkli Bahçe',d:'Uğur böceklerini bahçeye yerleştir. Her renkte, her satırda ve her sütunda <b>tek</b> uğur böceği olur; böcekler köşeden bile birbirine değmez. Bir dokunuş ✕ koyar, ikinci dokunuş uğur böceği koyar. Parmağını kaydırıp art arda ✕ koyabilirsin. İlk 5 bölümde dolu kutulara ✕ kendiliğinden konur, sonra bu iş sende.',tile:'bahce',yeni:1},
  carkli:{t:'Çarklı Bulmaca',d:'Çarktaki harfleri parmağını kaldırmadan bağla, çıkan kelime yukarıdaki kesişen kutulara yerleşir. Bütün kutuları doldur. Kutularda olmayan geçerli kelimeler bonus sayılır; 5 bonus 1 jeton eder.',tile:'carkli',yeni:1},
  cengel:{t:'Çengel Bulmaca',d:'Sorular kutuların içinde; ok cevabın yönünü gösterir. Kutuya dokun, soruyu üstte oku.',tile:'→AL'},
  kare:{t:'Kare Bulmaca',d:'Numaralı sorular: soldan sağa ve yukarıdan aşağıya.',tile:'1EV'},
@@ -1917,7 +1917,7 @@ function cduGame(T){const me=T.me,op=1-me;const D=cduData(T.online?ON.room.seed:
 __YENI_JS__
 /* ---------- çevrimdışı ve başlangıç ---------- */
 if(!IS_APP&&!IS_IOS&&'serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
-window.__BM={SEV,LVG,lvNext,BANK,CLUE,KCLUE,CGK,PROVERBS,ENB,lvOpen,get CDU(){return CDU},GAMES,get ON(){return ON},get G(){return G},get K(){return K},get S(){return S},CG,parseCG,genKare,genMoz,genSud,startGame,route,cemKey,cemCheck,updJ,useHint,dPoints,level,wcSubmit};
+window.__BM={SEV,ZK,LVG,lvNext,BANK,CLUE,KCLUE,CGK,PROVERBS,ENB,lvOpen,get CDU(){return CDU},GAMES,get ON(){return ON},get G(){return G},get K(){return K},get S(){return S},CG,parseCG,genKare,genMoz,genSud,startGame,route,cemKey,cemCheck,updJ,useHint,dPoints,level,wcSubmit};
 applyTheme();applyLite();probeFps();intro();route();
 nat('ready');
 }
