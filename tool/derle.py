@@ -10,6 +10,10 @@ cgk = open(os.path.join(D, 'cengeller-kucuk.json'), encoding='utf-8').read().str
 kp = os.path.join(D, 'firebase-web-key.txt')
 fbkey = open(kp).read().strip() if os.path.exists(kp) else ''
 assert '`' not in bank and '${' not in bank
-out = src.replace('__BANK__', bank, 1).replace('__FBKEY__', fbkey, 1).replace('__CGK__', cgk, 1).replace('__CG__', cg, 1)
+yjs = open(os.path.join(D, 'yeni-oyunlar.js'), encoding='utf-8').read().strip()
+ycss = open(os.path.join(D, 'yeni-tasarim.css'), encoding='utf-8').read().strip()
+sev = open(os.path.join(D, 'seviyeler.json'), encoding='utf-8').read().strip()
+out = src.replace('__YENI_CSS__', ycss, 1).replace('__YENI_JS__', yjs.replace('__SEV__', sev, 1), 1)
+out = out.replace('__BANK__', bank, 1).replace('__FBKEY__', fbkey, 1).replace('__CGK__', cgk, 1).replace('__CG__', cg, 1)
 open(os.path.join(D, '..', 'public', 'index.html'), 'w', encoding='utf-8').write(out)
 print('public/index.html yazıldı', len(out))

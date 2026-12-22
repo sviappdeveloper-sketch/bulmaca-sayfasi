@@ -78,6 +78,34 @@ def calis():
                 raise RuntimeError("çark çözüldü ama oyun bitmedi")
         kontrol("Kelime Çarkı çözülünce bitiyor", cark)
 
+        # 5b) 1.8 yeni oyunlar: 800 bölümün verisi ve çözülebilirliği
+        def bolumler():
+            r = sayfa.evaluate("""async()=>{const B=__BM,bad=[];B.S.set.lite=true;document.documentElement.classList.add('lite');
+             for(const id of B.LVG){if(B.SEV[id].length!==200)bad.push(id+' sayı');location.hash='#'+id;await new Promise(r=>setTimeout(r,250));
+              for(let l=1;l<=200;l++){B.lvNext(id,l);if(B.G.lv!==l)bad.push(id+l+' açılmadı');
+               if(id==='ok'){const A=B.G.A;const [W,H]=B.SEV.ok[l-1].split('|')[0].split('x').map(Number);const o=new Map();A.forEach((a,i)=>a.p.forEach(([r,c])=>{if(o.has(r*99+c)||r<0||c<0||r>=H||c>=W)bad.push('ok'+l+' çakışma');o.set(r*99+c,i)}));let left=new Set(A.keys()),pr=true;while(left.size&&pr){pr=false;for(const i of[...left]){const a=A[i];let[r,c]=a.p[0],k=true;for(;;){r+=a.d[0];c+=a.d[1];if(r<0||c<0||r>=H||c>=W)break;if(o.has(r*99+c)){k=false;break}}if(k){a.p.forEach(([r,c])=>o.delete(r*99+c));left.delete(i);pr=true}}}if(left.size)bad.push('ok'+l+' çözümsüz')}
+               else{B.G.solve();if(id==='parca'&&!B.G.done)bad.push(id+l);if(id==='carkli'&&B.G.snap().f.some(x=>!x))bad.push(id+l);if(id==='bahce'&&!B.G.st.filter(v=>v===2).length)bad.push(id+l)}
+              }B.G.done=true}
+             document.getElementById('modal').hidden=true;return bad.slice(0,5)}""")
+            if r:
+                raise RuntimeError(", ".join(r))
+        kontrol("Yeni oyunlar: 800 bölümün hepsi açılıyor ve çözülebiliyor", bolumler)
+
+        def ok_oyna():
+            sayfa.evaluate("location.hash='#ok'"); sayfa.wait_for_timeout(300)
+            sayfa.evaluate("__BM.lvNext('ok',9)"); sayfa.wait_for_timeout(300)
+            sayfa.evaluate("__BM.G.solve()"); sayfa.wait_for_timeout(1500)
+            if not sayfa.evaluate("__BM.G.done"):
+                raise RuntimeError("oklar bitti ama bölüm bitmedi")
+        kontrol("Ok Kaçışı baştan sona oynanıyor", ok_oyna)
+
+        # 5c) Çengeller: her kelimenin sorusu var, her yön kodu geçerli
+        def cengeller():
+            r = sayfa.evaluate("""()=>{const B=__BM,bad=[];[[B.CG,7],[B.CGK,6]].forEach(([A,C])=>A.forEach((x,i)=>{const P=B.parseCG(i,A,7,C);if(P.words.length!==x.split('|')[1].length)bad.push(C+':'+i+' sayı');P.words.forEach(w=>{if(!w.c)bad.push(C+':'+i+' sorusuz '+w.w)});for(const k in P.QC){const[r,c]=k.split(',').map(Number);if(r<0||c<0||P.L[r][c]||P.QC[k].length>2)bad.push(C+':'+i+' yön')}}));return[bad.slice(0,5),B.CG.length,B.CGK.length,B.BANK.length]}""")
+            if r[0] or r[3] < 5000:
+                raise RuntimeError(str(r))
+        kontrol("Bütün çengeller geçerli, kelime bankası dolu", cengeller)
+
         # 6) Profil: giriş penceresi
         def giris():
             sayfa.evaluate("location.hash='#profil'")
