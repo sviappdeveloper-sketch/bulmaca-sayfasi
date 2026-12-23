@@ -75,7 +75,7 @@ body,button,input{font-family:Nunito,system-ui,sans-serif}
 .ybox{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}.ybox canvas{display:block;touch-action:none}
 .ybox.dark{border-radius:26px;background:radial-gradient(110% 70% at 15% 0%,rgba(120,110,255,.55),transparent 60%),linear-gradient(170deg,#24327a,#0f1840);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 7px 0 #080e2a}
 .ytools .btn{min-height:50px}
-.zprev{height:46px;display:grid;place-items:center;font-weight:800;color:var(--mut)}.zprev em{font-style:normal;font-weight:900;color:var(--pri)}
+.zprev{height:46px;display:grid;place-items:center;font-weight:800;color:var(--mut)}.ychip.az{color:#e5243f}.zh{display:flex;align-items:center;gap:8px}.zprev .zh b{height:36px;min-width:50px;padding:0 10px;font-size:19px;margin-right:8px}.zprev em{font-style:normal;font-weight:900;color:var(--pri)}
 .zprev b{min-width:62px;height:44px;padding:0 14px;display:grid;place-items:center;border-radius:14px;color:#fff;font-size:23px;font-weight:900;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 60%),var(--c);box-shadow:0 4px 0 rgba(0,0,40,.35);animation:pop .16s ease-out}
 .brule{display:flex;gap:6px}.brule span{flex:1;padding:7px 4px;border-radius:12px;background:var(--q);text-align:center;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.15}.brule b{font-weight:900;color:var(--pri)}
 .lvs{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-height:52vh;overflow-y:auto;padding:4px 4px 12px}
