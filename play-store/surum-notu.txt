@@ -1,4 +1,5 @@
-• Daha kararlı uygulama: hatalar artık otomatik raporlanıyor ve daha hızlı düzeltilecek
-• Profilde tek "Giriş yap" düğmesi: Google, e-posta ya da Play Games ile gir
-• Sayısal Sudoku'da zorluk seçimi
-• Kelime Çarkı ve Harf Çemberi; oyun seviyeleri ve XP puan
+• 5 yeni oyun: Parça Yerleştirme, Sayı Zinciri, Ok Kaçışı, Renkli Bahçe ve Çarklı Bulmaca
+• Yeni oyunlarda toplam 1.000 bölüm; ilk bölümlerden sonra hızla zorlaşır
+• Kelime ve soru sayısı 6.000'i aştı
+• 901 çengel bulmaca
+• Baştan çizilen üç boyutlu görünüm

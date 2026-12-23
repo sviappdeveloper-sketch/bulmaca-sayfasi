@@ -1,0 +1,55 @@
+name: Deneme APK (mağazaya gitmez)
+
+# Yalnız yeni-oyunlar dalında çalışır. Ayrı paket kimliğiyle (.deneme eki) derler, Play'e ya da apk dalına DOKUNMAZ.
+on:
+  push:
+    branches: [yeni-oyunlar]
+
+permissions:
+  contents: write
+
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Otomatik testler
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          python3 tool/derle.py
+          git diff --quiet -- public/index.html
+          python3 tool/test_oyun.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      - name: Deneme ayarları (ayrı uygulama, test reklamları)
+        run: |
+          sed -i "s/applicationId 'com.sviapp.bulmacasayfasi'/applicationId 'com.sviapp.bulmacasayfasi.deneme'/; s/versionName '[^']*'/versionName '1.8.0-deneme'/" android/app/build.gradle
+          sed -i 's/"package_name": *"com.sviapp.bulmacasayfasi"/"package_name": "com.sviapp.bulmacasayfasi.deneme"/' android/app/google-services.json
+          sed -i 's#ca-app-pub-5425620592844224~7633876491#ca-app-pub-3940256099942544~3347511713#; s#ca-app-pub-5425620592844224/2798296879#ca-app-pub-3940256099942544/1033173712#' android/app/src/main/res/values/strings.xml
+          grep -rl "Bulmaca Sayfası" android/app/src/main/AndroidManifest.xml android/app/src/main/res/values | xargs -r sed -i 's/Bulmaca Sayfası/Bulmaca Deneme/'
+          mkdir -p android/app/src/main/assets/www
+          cp -r public/. android/app/src/main/assets/www/
+      - name: APK derle
+        working-directory: android
+        run: gradle --no-daemon assembleDebug
+      - name: deneme-apk dalına koy
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/BulmacaDeneme.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -f --orphan deneme-apk
+          git rm -rf --quiet .
+          cp /tmp/BulmacaDeneme.apk .
+          echo "${GITHUB_SHA}" > SURUM.txt
+          git add BulmacaDeneme.apk SURUM.txt
+          git commit -qm "Deneme ${GITHUB_SHA::7}"
+          git push -f origin deneme-apk

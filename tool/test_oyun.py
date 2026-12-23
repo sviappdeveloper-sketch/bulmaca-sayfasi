@@ -78,6 +78,44 @@ def calis():
                 raise RuntimeError("çark çözüldü ama oyun bitmedi")
         kontrol("Kelime Çarkı çözülünce bitiyor", cark)
 
+        # 5b) 1.8 yeni oyunlar: 1000 bölümün verisi ve çözülebilirliği
+        def bolumler():
+            r = sayfa.evaluate("""async()=>{const B=__BM,bad=[];B.S.set.lite=true;document.documentElement.classList.add('lite');
+             for(const id of B.LVG){if(B.SEV[id].length!==200)bad.push(id+' sayı');location.hash='#'+id;await new Promise(r=>setTimeout(r,250));
+              for(let l=1;l<=200;l++){B.lvNext(id,l);if(B.G.lv!==l)bad.push(id+l+' açılmadı');
+               if(id==='ok'){const A=B.G.A;const [W,H]=B.SEV.ok[l-1].split('|')[0].split('x').map(Number);const o=new Map();A.forEach((a,i)=>a.p.forEach(([r,c])=>{if(o.has(r*99+c)||r<0||c<0||r>=H||c>=W)bad.push('ok'+l+' çakışma');o.set(r*99+c,i)}));let left=new Set(A.keys()),pr=true;while(left.size&&pr){pr=false;for(const i of[...left]){const a=A[i];let[r,c]=a.p[0],k=true;for(;;){r+=a.d[0];c+=a.d[1];if(r<0||c<0||r>=H||c>=W)break;if(o.has(r*99+c)){k=false;break}}if(k){a.p.forEach(([r,c])=>o.delete(r*99+c));left.delete(i);pr=true}}}if(left.size)bad.push('ok'+l+' çözümsüz')}
+               else{B.G.solve();if(id==='parca'&&!B.G.done)bad.push(id+l);if(id==='zincir'&&!B.SEV.zincir[l-1].split(',').every(n=>+n>=0))bad.push(id+l);if(id==='carkli'&&B.G.snap().f.some(x=>!x))bad.push(id+l);if(id==='bahce'&&!B.G.st.filter(v=>v===2).length)bad.push(id+l)}
+              }B.G.done=true}
+             document.getElementById('modal').hidden=true;return bad.slice(0,5)}""")
+            if r:
+                raise RuntimeError(", ".join(r))
+        kontrol("Yeni oyunlar: 1000 bölümün hepsi açılıyor ve çözülebiliyor", bolumler)
+
+        def ok_oyna():
+            sayfa.evaluate("location.hash='#ok'"); sayfa.wait_for_timeout(300)
+            sayfa.evaluate("__BM.lvNext('ok',9)"); sayfa.wait_for_timeout(300)
+            sayfa.evaluate("__BM.G.solve()"); sayfa.wait_for_timeout(1500)
+            if not sayfa.evaluate("__BM.G.done"):
+                raise RuntimeError("oklar bitti ama bölüm bitmedi")
+        kontrol("Ok Kaçışı baştan sona oynanıyor", ok_oyna)
+
+        def zincir_biter():
+            r = sayfa.evaluate("""async()=>{const B=__BM,W=n=>new Promise(r=>setTimeout(r,n)),M=document.getElementById('modal');B.S.set.lite=true;document.documentElement.classList.add('lite');
+             location.hash='#zincir';await W(300);B.lvNext('zincir',3);await W(150);B.G.solve();await W(900);if(!B.G.done)return'hedefe ulaşıldı ama bölüm bitmedi';M.hidden=true;
+             const A=(a,b)=>a!==b&&Math.abs((a/5|0)-(b/5|0))<=1&&Math.abs(a%5-b%5)<=1;B.S.jeton=0;B.lvNext('zincir',60);await W(150);
+             for(let m=0;m<600;m++){const o=B.G.zT0();if(B.G.done)return'';if(!o.has)break;let q=null;for(let i=0;i<35&&!q;i++)for(let j=i+1;j<35;j++)if(o.g[i]>0&&o.g[i]===o.g[j]&&A(i,j)){q=[i,j];break}B.G.zPath(q);await W(45)}
+             await W(700);if(B.G.zT0().has)return'600 hamlede bitmedi';if(M.hidden)return'oyun bitti ama pencere çıkmadı';M.hidden=true;B.S.jeton=20;return''}""")
+            if r:
+                raise RuntimeError(r)
+        kontrol("Sayı Zinciri: hedefte kazanılıyor, taşlar bitince oyun bitiyor", zincir_biter)
+
+        # 5c) Çengeller: her kelimenin sorusu var, her yön kodu geçerli
+        def cengeller():
+            r = sayfa.evaluate("""()=>{const B=__BM,bad=[];[[B.CG,7],[B.CGK,6]].forEach(([A,C])=>A.forEach((x,i)=>{const P=B.parseCG(i,A,7,C);if(P.words.length!==x.split('|')[1].length)bad.push(C+':'+i+' sayı');P.words.forEach(w=>{if(!w.c)bad.push(C+':'+i+' sorusuz '+w.w)});for(const k in P.QC){const[r,c]=k.split(',').map(Number);if(r<0||c<0||P.L[r][c]||P.QC[k].length>2)bad.push(C+':'+i+' yön')}}));return[bad.slice(0,5),B.CG.length,B.CGK.length,B.BANK.length]}""")
+            if r[0] or r[3] < 5000:
+                raise RuntimeError(str(r))
+        kontrol("Bütün çengeller geçerli, kelime bankası dolu", cengeller)
+
         # 6) Profil: giriş penceresi
         def giris():
             sayfa.evaluate("location.hash='#profil'")
