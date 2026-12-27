@@ -10,8 +10,8 @@ android {
     applicationId 'com.sviapp.bulmacasayfasi'
     minSdk 24
     targetSdk 36
-    versionCode 30
-    versionName '1.8.0'
+    versionCode 31
+    versionName '1.9.0'
   }
   signingConfigs {
     // Sabit test anahtarı: deneme APK'ları birbirinin üzerine kurulabilsin ve Google girişi çalışsın.
@@ -38,7 +38,6 @@ dependencies {
   implementation 'androidx.credentials:credentials:1.5.0'
   implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
   implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
-  implementation 'com.google.android.gms:play-services-games-v2:20.1.2'
   implementation 'com.google.android.gms:play-services-ads:23.6.0'
   implementation 'com.google.android.ump:user-messaging-platform:3.1.0'
   implementation platform('com.google.firebase:firebase-bom:33.7.0')

@@ -30,11 +30,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.14.3'
-      - name: Deneme ayarları (ayrı uygulama, test reklamları)
+      - name: Deneme ayarları (ayrı uygulama, reklamsız)
         run: |
-          sed -i "s/applicationId 'com.sviapp.bulmacasayfasi'/applicationId 'com.sviapp.bulmacasayfasi.deneme'/; s/versionName '[^']*'/versionName '1.8.0-deneme'/" android/app/build.gradle
+          sed -i "s/applicationId 'com.sviapp.bulmacasayfasi'/applicationId 'com.sviapp.bulmacasayfasi.deneme'/; s/versionName '[^']*'/versionName '1.9.0-deneme'/" android/app/build.gradle
           sed -i 's/"package_name": *"com.sviapp.bulmacasayfasi"/"package_name": "com.sviapp.bulmacasayfasi.deneme"/' android/app/google-services.json
-          sed -i 's#ca-app-pub-5425620592844224~7633876491#ca-app-pub-3940256099942544~3347511713#; s#ca-app-pub-5425620592844224/2798296879#ca-app-pub-3940256099942544/1033173712#' android/app/src/main/res/values/strings.xml
+          sed -i 's#ca-app-pub-5425620592844224/2798296879##' android/app/src/main/res/values/strings.xml   # denemede reklam hiç yok (kendi reklamına dokunmak AdMob hesabını riske atar)
+          grep -q '<string name="admob_interstitial" translatable="false"></string>' android/app/src/main/res/values/strings.xml
           grep -rl "Bulmaca Sayfası" android/app/src/main/AndroidManifest.xml android/app/src/main/res/values | xargs -r sed -i 's/Bulmaca Sayfası/Bulmaca Deneme/'
           mkdir -p android/app/src/main/assets/www
           cp -r public/. android/app/src/main/assets/www/

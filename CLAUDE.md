@@ -44,6 +44,14 @@ GitHub: `sviappdeveloper-sketch/bulmaca-sayfasi`
 - Tema (1.5.3): "Sistem" seçiliyken applyTheme data-theme'i matchMedia'ya göre açık/koyu yapar (önceden koyu sistemde kutular beyaz, harfler beyaz kalıyordu).
 
 ## Son işlemler (en yeni en üstte)
+- 2026-12-27 (dal `yeni-oyunlar`, main'e BİRLEŞTİRİLMEDİ, mağazaya gitmedi): **1.9.0 denemesi (kod 31)** — Kullanıcı: "Games kaldır, Google girişi çalışsın; çengel serbestte olsun; sayı bulmacada doğru rakam kilitlensin, rakam artsın; her oyunda level atlansın; günlük görev kalksın, menü ona göre kurulsun; reklam test geliyor".
+  - **Play Games tamamen kalktı** (SDK, köprüler, strings, profil düğmeleri). Liderlik → uygulama içi Haftalık lig, Başarılar → Rozetler.
+  - **Günlük yarışma kalktı.** Menü 3 sekme: Oyunlar (ana sayfa = bütün oyunlar, `GRUP`), Yarışma, Profil. Eski adresler (`gunluk`, `bulmacalar`, `ingilizce`) ana sayfaya yönlenir. Seri rozetleri yerine `bolum10`/`bolum50`.
+  - **Bütün oyunlar bölümlü:** `LVG` dışındakiler `G.lv` ile o an üretilir, zorluk `zr(a,b,n,d)` (1. bölümde a, n. bölümden sonra b, bölümsüz modda d). Açık bölüm `S.lvl[LK(id)]`; Sayısal Sudoku'da her zorluk ayrı (`s9_0..3`). Eski oyuncu çözdüğü sayı kadar ileriden başlar (`S.lvX`). Düello ve oda oyunlarında G.lv yok, eski zorluk.
+  - **Sayı Bulmaca:** doğru rakam kilitlenir (`G.known`), 3→6 basamak (1-5, 6-20, 21-45, 46+).
+  - **Deneme APK'sında reklam yok** (deneme.yml birimi boşaltır, `adsOn()`); mağaza sürümünde gerçek AdMob kimlikleri duruyor.
+  - **Google girişi denemede:** `com.sviapp.bulmacasayfasi.deneme` + test SHA-1 (AE:E2:...) için Google Cloud'da (bulmaca-sayfasi) Android OAuth istemcisi GEREKİR; kayıt yoksa giriş çalışmaz. Kod aynı, mağaza paketinin istemcileri zaten kayıtlı.
+  - **Yayına alırken:** main'e birleştir, ios/Config.xcconfig 1.9.0, surum-notu.txt, mağaza metin/görsellerinden Günlük Yarışma ve Play Games'i çıkar.
 - 2026-12-23: **1.8.0 (kod 30)** — Kullanıcı: "tanıtım reklamı çıkıyor", "Sayı Zinciri'nin sonu gelmiyor, süreli olsun ya da taş bitsin", "mağazalara gönder", "14 gün bitti, üretime başvur". `yeni-oyunlar` dalı main'e birleştirildi.
   - **Sayı Zinciri artık 200 bölüm** (`SEV.zincir`: "hedef üssü,torba,kaya binde", üretici `node tool/zincir-uretici.js`; `LVG`'ye eklendi). Hedef sayıya ulaşınca bölüm biter; torba (`bag`, "Kalan taş") boşalınca yeni taş düşmez, hamle kalmayınca "Taşlar bitti". Oyun başına bir kez +15 taş (1 jeton). Eski sonsuz mod ve rekor (`S.zr`) kalktı. `S.sevV=3`.
   - Tanıtım reklamı yalnız Bulmaca Deneme APK'sındaydı (deneme.yml bilerek test kimliği yazar); mağaza sürümünde gerçek AdMob kimlikleri var.

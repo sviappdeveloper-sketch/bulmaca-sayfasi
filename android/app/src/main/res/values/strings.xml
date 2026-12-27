@@ -1,25 +1,6 @@
 <resources>
   <!-- Google ile giriş: Google Cloud / Firebase'deki "Web client ID". Boşken giriş düğmesi "yakında" der. -->
   <string name="google_web_client_id" translatable="false">88256804196-e444ff8vepb55mgo4v8jn9ec5s1vmr8f.apps.googleusercontent.com</string>
-  <!-- Google Play Games proje kimliği (yalnızca rakamlar). Boşken Play Games kapalı kalır, uygulama çökmez. -->
-  <string name="game_services_project_id" translatable="false">88256804196</string>
-  <!-- Liderlik tablosu ve başarı kimlikleri (Play Console'dan). Boş olan atlanır. -->
-  <string name="lb_gunluk" translatable="false">CgkI5OqP5MgCEAIQAQ</string>
-  <string name="lb_haftalik" translatable="false">CgkI5OqP5MgCEAIQAg</string>
-  <string name="lb_aylik" translatable="false">CgkI5OqP5MgCEAIQAw</string>
-  <string name="lb_kupa" translatable="false">CgkI5OqP5MgCEAIQBA</string>
-  <string name="lb_xp" translatable="false">CgkI5OqP5MgCEAIQBQ</string>
-  <string name="lb_ko" translatable="false">CgkI5OqP5MgCEAIQBg</string>
-  <string name="ach_ilk" translatable="false">CgkI5OqP5MgCEAIQBw</string>
-  <string name="ach_ipucusuz" translatable="false">CgkI5OqP5MgCEAIQCA</string>
-  <string name="ach_seri3" translatable="false">CgkI5OqP5MgCEAIQCQ</string>
-  <string name="ach_seri7" translatable="false">CgkI5OqP5MgCEAIQCg</string>
-  <string name="ach_duello" translatable="false">CgkI5OqP5MgCEAIQCw</string>
-  <string name="ach_hepsi" translatable="false">CgkI5OqP5MgCEAIQDA</string>
-  <string name="ach_ko" translatable="false">CgkI5OqP5MgCEAIQDQ</string>
-  <string name="ach_lvl10" translatable="false">CgkI5OqP5MgCEAIQDg</string>
-  <string name="ach_english" translatable="false">CgkI5OqP5MgCEAIQEA</string>
-  <string name="ach_cengel10" translatable="false">CgkI5OqP5MgCEAIQDw</string>
   <!-- AdMob (Svi App Developer). Gerçek kimlikler (AdMob: Bulmaca Sayfası Android, birim: Bulmaca Sayfası Geçiş). -->
   <string name="admob_app_id" translatable="false">ca-app-pub-5425620592844224~7633876491</string>
   <string name="admob_interstitial" translatable="false">ca-app-pub-5425620592844224/2798296879</string>

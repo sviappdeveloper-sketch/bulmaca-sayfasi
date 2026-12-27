@@ -18,7 +18,6 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Toast;
 
 import androidx.credentials.ClearCredentialStateRequest;
 import androidx.credentials.Credential;
@@ -42,8 +41,6 @@ import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
 import com.google.android.ump.UserMessagingPlatform;
-import com.google.android.gms.games.PlayGames;
-import com.google.android.gms.games.PlayGamesSdk;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
@@ -64,7 +61,6 @@ public class MainActivity extends Activity {
   private CredentialManager creds;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final Executor onMain = main::post;
-  private boolean gamesReady = false;
   private ConsentInformation consent;
   private final AtomicBoolean adsStarted = new AtomicBoolean(false);
   private InterstitialAd inter;
@@ -103,7 +99,6 @@ public class MainActivity extends Activity {
     setContentView(web);
     if (saved != null) web.restoreState(saved);
     else web.loadUrl("https://" + HOST + "/assets/www/index.html");
-    setupGames();
     setupAds();
   }
 
@@ -156,80 +151,10 @@ public class MainActivity extends Activity {
         });
   }
 
-  // ---------------- Google Play Games ----------------
-  private void toGames(boolean ok, String val) {
-    js("window.__bmGames&&window.__bmGames(" + ok + "," + JSONObject.quote(val == null ? "" : val) + ")");
-  }
-
-  private void setupGames() {
-    if (str("game_services_project_id").isEmpty()) return;
-    try {
-      PlayGamesSdk.initialize(this);
-      gamesReady = true;
-      PlayGames.getGamesSignInClient(this).isAuthenticated().addOnCompleteListener(t -> {
-        if (t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated()) sendPlayer();
-      });
-    } catch (Exception e) { gamesReady = false; showErr("Play Games başlatılamadı → " + e); }
-  }
-
-  private void gamesSignIn() {
-    if (!gamesReady) { showErr("Play Games kapalı (başlatılamadı)"); toGames(false, "ayar"); return; }
-    PlayGames.getGamesSignInClient(this).signIn().addOnCompleteListener(t -> {
-      if (t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated()) sendPlayer();
-      else {
-        Exception ex = t.getException();
-        String d = ex != null ? ex.getClass().getSimpleName() + ": " + ex.getMessage() : "giriş tamamlanmadı (isAuthenticated=false)";
-        showErr("Play Games hatası → " + d);
-        toGames(false, "hata");
-      }
-    });
-  }
-
-  // Teşhis (1.5.4): gerçek hata kodunu ekranda uzun süre göster.
-  private void showErr(final String m) { main.post(() -> Toast.makeText(MainActivity.this, m, Toast.LENGTH_LONG).show()); }
-
-  private void sendPlayer() {
-    PlayGames.getPlayersClient(this).getCurrentPlayer().addOnCompleteListener(t -> {
-      try {
-        JSONObject o = new JSONObject();
-        if (t.isSuccessful() && t.getResult() != null) {
-          o.put("name", t.getResult().getDisplayName());
-          o.put("id", t.getResult().getPlayerId());
-        }
-        toGames(true, o.toString());
-      } catch (Exception e) { toGames(true, "{}"); }
-    });
-  }
-
-  private void submitScore(String key, String value) {
-    if (!gamesReady) return;
-    String id = str("lb_" + key);
-    if (id.isEmpty()) return;
-    try { PlayGames.getLeaderboardsClient(this).submitScore(id, Long.parseLong(value)); } catch (Exception ignored) {}
-  }
-
-  private void unlock(String key) {
-    if (!gamesReady) return;
-    String id = str("ach_" + key);
-    if (id.isEmpty()) return;
-    try { PlayGames.getAchievementsClient(this).unlock(id); } catch (Exception ignored) {}
-  }
-
-  private void showLeaderboards() {
-    if (!gamesReady) { toGames(false, "ayar"); return; }
-    PlayGames.getLeaderboardsClient(this).getAllLeaderboardsIntent()
-        .addOnSuccessListener(i -> { try { startActivityForResult(i, 9004); } catch (Exception ignored) {} });
-  }
-
-  private void showAchievements() {
-    if (!gamesReady) { toGames(false, "ayar"); return; }
-    PlayGames.getAchievementsClient(this).getAchievementsIntent()
-        .addOnSuccessListener(i -> { try { startActivityForResult(i, 9003); } catch (Exception ignored) {} });
-  }
-
   // ---------------- Reklam (AdMob, geçiş reklamı) ----------------
   // Oyun her 3 dakikada bir (oyun sürüyorsa bitince) window.BMAndroid.showAd() çağırır. Reklam yoksa ya da yüklenmediyse oyun beklemeden sürer.
   private void setupAds() {
+    if (str("admob_interstitial").isEmpty()) return; // deneme paketi: reklam yok
     try {
       consent = UserMessagingPlatform.getConsentInformation(this);
       consent.requestConsentInfoUpdate(this, new ConsentRequestParameters.Builder().build(),
@@ -292,16 +217,12 @@ public class MainActivity extends Activity {
   private class Bridge {
     @JavascriptInterface public void googleSignIn() { main.post(MainActivity.this::googleSignIn); }
     @JavascriptInterface public void googleSignOut() { main.post(MainActivity.this::googleSignOut); }
-    @JavascriptInterface public void gamesSignIn() { main.post(MainActivity.this::gamesSignIn); }
-    @JavascriptInterface public void showLeaderboards() { main.post(MainActivity.this::showLeaderboards); }
-    @JavascriptInterface public void showAchievements() { main.post(MainActivity.this::showAchievements); }
-    @JavascriptInterface public void submitScore(final String key, final String value) { main.post(() -> submitScore(key, value)); }
-    @JavascriptInterface public void unlock(final String key) { main.post(() -> unlock(key)); }
     @JavascriptInterface public void vibrate(final int ms) { main.post(() -> MainActivity.this.vibrate(ms)); }
     @JavascriptInterface public void share(final String text) { main.post(() -> shareText(text)); }
     @JavascriptInterface public void logErr(final String msg) {
       try { com.google.firebase.crashlytics.FirebaseCrashlytics.getInstance().recordException(new Exception("JS: " + msg)); } catch (Throwable ignored) {}
     }
+    @JavascriptInterface public boolean adsOn() { return !str("admob_interstitial").isEmpty(); }
     @JavascriptInterface public void showAd() { main.post(MainActivity.this::showAd); }
     @JavascriptInterface public void ready() {}
     @JavascriptInterface public void setTheme(String t) {}

@@ -5,11 +5,15 @@ const LVG=['parca','zincir','ok','bahce','carkli'];               // bölümlü 
 const A36='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';const N36=c=>A36.indexOf(c);
 let LVSEL=0;
 if(S.sevV!==3){(S.sevV===2?['zincir']:LVG).forEach(k=>delete S.saves[k]);S.sevV=3} // bölümler değişti: yarım kalan eski oyunlar uymaz
-const lvMax=id=>SEV[id].length,lvOpen=id=>Math.min(lvMax(id),(S.lvl&&S.lvl[id])||1);
-function lvTake(id,sv){S.lvl=S.lvl||{};let l=sv?sv.d.lv:(LVSEL||lvOpen(id));LVSEL=0;G.lv=Math.max(1,Math.min(lvMax(id),l));return G.lv}
+/* 1.9: bütün oyunlar bölümlü. SEV'de verisi olmayan oyunların bölümü o an üretilir, zorluğu G.lv belirler (zr).
+   Sayısal Sudoku'da her zorluğun (Kolay..Uzman) kendi bölüm sırası var: S.lvl anahtarı s9_0..s9_3. */
+const LK=id=>id==='sudoku9'?'s9_'+(S.s9lv==null?1:S.s9lv):id;
+if(!S.lvX){S.lvX=1;S.lvl=S.lvl||{};PUZZ.forEach(id=>{const w=(S.stats[id]||{}).w||0;if(w&&!SEV[id]&&S.lvl[LK(id)]==null)S.lvl[LK(id)]=Math.min(200,1+w)})} // eski oyuncu çözdüğü kadar bölüm ileriden başlar
+const lvMax=id=>SEV[id]?SEV[id].length:id==='cengel'?CG.length:200,lvOpen=id=>Math.min(lvMax(id),(S.lvl&&S.lvl[LK(id)])||1);
+function lvTake(id,sv){S.lvl=S.lvl||{};let l=sv?(LVG.includes(id)?sv.d.lv:sv.l||lvOpen(id)):(LVSEL||lvOpen(id));LVSEL=0;G.lv=Math.max(1,Math.min(lvMax(id),l));return G.lv}
 function lvNext(id,l){LVSEL=l;ctx={mode:'free'};startGame(id,{fresh:1})}
-function lvWin(id){S.lvl=S.lvl||{};const l=G.lv;if(l>=(S.lvl[id]||1)&&l<lvMax(id))S.lvl[id]=l+1;if(l===lvMax(id)){S.lvAll=S.lvAll||{};S.lvAll[id]=1}save()}
-function lvPick(id){const o=lvOpen(id),all=S.lvAll&&S.lvAll[id];modal('Bölümler',`<div class="lvs">${SEV[id].map((_,i)=>{const n=i+1,k=n<o||all?'ok':n===o?'on':'no';return`<button data-lv="${n}" class="${k}" ${k==='no'?'disabled':''} aria-label="Bölüm ${n}">${k==='no'?'🔒':n}</button>`}).join('')}</div>`,[['Kapat',()=>{},1]]);
+function lvWin(id){S.lvl=S.lvl||{};const l=G.lv;const k=LK(id);if(l>=(S.lvl[k]||1)&&l<lvMax(id))S.lvl[k]=l+1;if(l===lvMax(id)){S.lvAll=S.lvAll||{};S.lvAll[k]=1}save()}
+function lvPick(id){const o=lvOpen(id),all=S.lvAll&&S.lvAll[LK(id)];modal('Bölümler',`<div class="lvs">${[...Array(Math.min(lvMax(id),o+60))].map((_,i)=>{const n=i+1,k=n<o||all?'ok':n===o?'on':'no';return`<button data-lv="${n}" class="${k}" ${k==='no'?'disabled':''} aria-label="Bölüm ${n}">${k==='no'?'🔒':n}</button>`}).join('')}</div>`,[['Kapat',()=>{},1]]);
  const m=$('#modal'),cur=m.querySelector('.lvs .on');if(cur)cur.scrollIntoView({block:'center'});m.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{m.hidden=true;snd('tap');lvNext(id,+b.dataset.lv)})}
 /* oyun üst satırı: bölüm düğmesi + göstergeler + yardım; altında tuval */
 function yShell(id,chips,body,tools){shell(id,`<div class="yrow">${G.lv?`<button class="ychip lv" id="ylv">Bölüm ${G.lv}<i>▾</i></button>`:''}${chips}</div>${body}<div class="tools ytools">${tools}</div>`);

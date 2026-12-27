@@ -12,8 +12,8 @@ from playwright.sync_api import sync_playwright
 KOK = pathlib.Path(__file__).resolve().parent.parent
 SAYFA = (KOK / "public" / "index.html").as_uri()
 
-SAYFALAR = ["merkez", "gunluk", "bulmacalar", "yarisma", "profil", "ayarlar",
-            "istatistik", "ingilizce", "lig", "duello", "online", "ko", "amiral",
+SAYFALAR = ["merkez", "yarisma", "profil", "ayarlar",
+            "istatistik", "lig", "duello", "online", "ko", "amiral",
             "gsayi", "cdu"]
 
 sonuc = []          # (ad, tamam mı, not)
@@ -54,7 +54,7 @@ def calis():
         kaydet(f"Oyun listesi dolu ({len(oyunlar)} oyun)", len(oyunlar) >= 15)
         for g in oyunlar:
             def ac(g=g):
-                sayfa.evaluate("location.hash='#bulmacalar'")
+                sayfa.evaluate("location.hash='#merkez'")
                 sayfa.wait_for_timeout(200)
                 sayfa.evaluate(f"__BM.startGame({g!r},{{mode:'free',fresh:1}})")
                 sayfa.wait_for_timeout(900)
@@ -62,13 +62,45 @@ def calis():
                     raise RuntimeError("oyun başlamadı (G.id boş)")
             kontrol(f"Oyun açılıyor: {g}", ac)
 
-        # 4) Günlük yarışma
-        kontrol("Günlük yarışma: ilk bulmaca açılıyor", lambda: (
-            sayfa.evaluate("location.hash='#gunluk'"), sayfa.wait_for_timeout(500)))
+        # 4) 1.9: günlük kalktı, eski adresler ana sayfaya düşer; bütün oyunlar listede
+        def liste():
+            for h in ("gunluk", "bulmacalar", "ingilizce"):
+                sayfa.evaluate(f"location.hash='#{h}'"); sayfa.wait_for_timeout(250)
+                if sayfa.evaluate("location.hash") != "#merkez":
+                    raise RuntimeError(h + " ana sayfaya dönmedi")
+            r = sayfa.evaluate("__BM.PUZZ.filter(g=>!document.querySelector(`.card[data-g=\"${g}\"]`))")
+            if r or sayfa.locator("#tabsin button").count() != 3 or "Günlük" in sayfa.inner_text("body"):
+                raise RuntimeError("liste/menü hatalı " + str(r))
+        kontrol("Ana sayfa: bütün oyunlar listede, 3 sekme, günlük yok", liste)
+
+        # 4b) her oyunda bölüm: kolay/orta/zor bölüm açılıyor, kazanınca sonraki açılıyor, yarım kalan aynı bölümden sürüyor
+        def seviyeler():
+            r = sayfa.evaluate("""async()=>{const B=__BM,bad=[],W=n=>new Promise(r=>setTimeout(r,n)),M=document.getElementById('modal');
+             for(const id of B.PUZZ.filter(g=>!B.LVG.includes(g))){location.hash='#'+id;await W(120);
+              for(const l of[1,2,3,5,8,13,21,30,41,46,60,100,200]){const t=performance.now();B.lvNext(id,l);const d=performance.now()-t;if(d>2500)bad.push(id+l+' yavaş '+Math.round(d));if(B.G.lv!==l||!B.G.data)bad.push(id+l);if(!document.getElementById('ylv'))bad.push(id+' bölüm düğmesi')}
+              B.lvNext(id,4);B.startGame(id,{});if(B.G.lv!==4||!B.G.resumed)bad.push(id+' devam');
+              B.G.done=true;M.hidden=true}
+             return bad.slice(0,8)}""")
+            if r:
+                raise RuntimeError(", ".join(r))
+        kontrol("Bölümler: her oyunda 1-200 açılıyor ve kaydediliyor", seviyeler)
+
+        def sayi():
+            r = sayfa.evaluate("""async()=>{const B=__BM,W=n=>new Promise(r=>setTimeout(r,n)),M=document.getElementById('modal');B.S.lvl={};location.hash='#sayi';await W(200);
+             for(const[l,n]of[[1,3],[6,4],[21,5],[46,6]]){B.lvNext('sayi',l);if(B.G.N.length!==n)return l+' basamak '+B.G.N.length}
+             B.lvNext('sayi',1);const N=B.G.N,o=[...'123456789'].filter(c=>!N.includes(c));for(const c of N[0]+o[0]+o[1])B.sayiKey(c);B.sayiKey('ENTER');
+             if(B.G.known[0]!==N[0]||document.querySelectorAll('#sl .kl').length!==1)return'doğru rakam kilitlenmedi';
+             B.sayiKey('⌫');if(B.G.known[0]!==N[0])return'kilit silindi';for(const c of N.slice(1))B.sayiKey(c);B.sayiKey('ENTER');await W(400);
+             if(!B.G.done||B.lvOpen('sayi')!==2)return'kazanınca bölüm açılmadı';M.querySelector('[data-i="0"]').click();await W(200);if(B.G.lv!==2)return'sonraki bölüme geçmedi';
+             for(let i=0;i<30&&!B.G.done;i++){const f=[...'9876543210'].filter(c=>!B.G.N.includes(c));const p=[f[0]+f[1]+f[2],f[1]+f[0]+f[2],f[2]+f[0]+f[1],f[0]+f[2]+f[1],f[1]+f[2]+f[0],f[2]+f[1]+f[0],f[3]+f[0]+f[1]][i%7];for(const c of p)B.sayiKey(c);B.sayiKey('ENTER')}
+             await W(400);if(!B.G.done||M.hidden)return'hak bitince pencere yok';M.querySelector('[data-i="0"]').click();await W(200);return B.G.lv===2&&B.lvOpen('sayi')===2?'':'tekrar dene bölümü değiştirdi'}""")
+            if r:
+                raise RuntimeError(r)
+        kontrol("Sayı Bulmaca: rakam kilitleniyor, basamak artıyor, bölüm atlanıyor", sayi)
 
         # 5) Kelime Çarkı baştan sona çözülüyor
         def cark():
-            sayfa.evaluate("location.hash='#bulmacalar'")
+            sayfa.evaluate("location.hash='#merkez'")
             sayfa.wait_for_timeout(200)
             sayfa.evaluate("__BM.startGame('cark',{mode:'free',fresh:1})")
             sayfa.wait_for_timeout(600)
@@ -123,8 +155,8 @@ def calis():
             sayfa.click("#accin")
             sayfa.wait_for_timeout(300)
             n = sayfa.evaluate("document.querySelectorAll('[data-acc]').length")
-            if n < 1:
-                raise RuntimeError("giriş seçenekleri görünmüyor")
+            if n < 1 or sayfa.locator("[data-acc=g]").count() != 1 or sayfa.locator("[data-acc=pg]").count():
+                raise RuntimeError("giriş seçenekleri hatalı")
             sayfa.evaluate("document.getElementById('modal').hidden=true")
         kontrol("Profil: tek Giriş yap düğmesi ve seçenekler", giris)
 
