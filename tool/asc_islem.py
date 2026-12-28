@@ -449,9 +449,17 @@ if GONDER:
                 call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
                      "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
                                        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": SID}}}}})
-            except urllib.error.HTTPError:
-                pass   # sürüm zaten bu gönderimde ya da eksik var (yukarıdaki HATA)
-        else:
+            except urllib.error.HTTPError as e:
+                if "does not allow adding" not in getattr(e, "body", ""):
+                    pass   # sürüm zaten bu gönderimde ya da eksik var (yukarıdaki HATA)
+                else:
+                    # eski (reddedilmiş) gönderim yeni sürümü kabul etmiyor: geri çek, yenisini aç
+                    print("   eski gönderim yeni sürümü kabul etmiyor, geri çekilip yenisi açılıyor")
+                    call("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"],
+                         "attributes": {"canceled": True}}})
+                    time.sleep(20)
+                    acik = []
+        if not acik:
             sub = call("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
                        "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]
             call("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
