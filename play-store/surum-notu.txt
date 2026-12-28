@@ -1,5 +1,4 @@
-• 5 yeni oyun: Parça Yerleştirme, Sayı Zinciri, Ok Kaçışı, Renkli Bahçe ve Çarklı Bulmaca
-• Yeni oyunlarda toplam 1.000 bölüm; ilk bölümlerden sonra hızla zorlaşır
-• Kelime ve soru sayısı 6.000'i aştı
-• 901 çengel bulmaca
-• Baştan çizilen üç boyutlu görünüm
+• Bütün oyunlar artık bölüm bölüm: her oyunda seviye atlayarak ilerle, çengel bulmaca dahil
+• Yeni menü: Oyunlar, Yarışma ve Profil; açılışta bütün oyunlar tek ekranda
+• Sayı Bulmaca'da doğru rakam kilitlenir, basamak sayısı bölüm ilerledikçe artar
+• Günlük görev ve Play Games kaldırıldı; Google ile giriş ve haftalık lig devam ediyor

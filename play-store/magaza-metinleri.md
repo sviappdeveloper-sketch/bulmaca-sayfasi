@@ -1,10 +1,13 @@
 # Bulmaca Sayfası — Play Store metinleri
 
 **Uygulama adı:** Bulmaca Sayfası
-**Kısa açıklama (80):** Çengel, kare, petek bulmaca ve daha fazlası. Günlük yarışma, internetsiz oyna!
+**Kısa açıklama (80):** Çengel, kare, petek bulmaca ve daha fazlası. Bölüm bölüm, internetsiz oyna!
 
 **Tam açıklama:**
 Gazetenin bulmaca sayfası artık cebinde! Bulmaca Sayfası; çengel bulmacadan kare bulmacaya, petek bulmacadan mozaiğe kadar sevilen gazete bulmacalarını tek uygulamada toplar.
+
+🆕 BÜTÜN OYUNLAR BÖLÜM BÖLÜM
+Çengelden Sayı Bulmaca'ya her oyunda seviye atlayarak ilerle; bölümler ilerledikçe zorlaşır.
 
 🆕 5 YENİ OYUN, 1.000 BÖLÜM
 • Parça Yerleştirme: Eksik taşları şekildeki yerlerine oturt
@@ -26,9 +29,6 @@ Gazetenin bulmaca sayfası artık cebinde! Bulmaca Sayfası; çengel bulmacadan 
 • Harf Karıştırmaca ve Beş Harf: Kelime bulma eğlencesi
 • Sayı Bulmaca: + ve − ipuçlarıyla gizli sayıyı bul
 
-🏆 GÜNLÜK YARIŞMA
-Her gün herkese aynı bulmacalar! Hızlı ve ipucusuz çöz, puanını günlük, haftalık ve aylık sıralamaya yazdır. Google Play Games ile gerçek oyuncularla yarış, başarıları topla.
-
 🇬🇧 İNGİLİZCE ALIŞTIRMA
 English Crossword, Word Search, Scrambled Words, Five Letters ve Word Match ile oynayarak İngilizce kelime öğren.
 
@@ -39,7 +39,7 @@ Kelime Oyunu (4 dakikada 12 soru), arkadaşınla aynı telefonda iki kişilik Ke
 • İnternetsiz oynanır
 • 6.000'den fazla kelime, gazete tarzı sorular
 • Kaldığın yerden devam
-• İpucu jetonları (reklam izleyerek de kazan), XP puan, oyun seviyeleri, rozetler
+• İpucu jetonları (reklam izleyerek de kazan), XP puan, haftalık lig, rozetler
 • Açık ve koyu tema
 • Her oyunun kendi seviyesi, kazandıkça 10'ar puan (XP)
 • Yavaş telefonlar için Hafif mod
