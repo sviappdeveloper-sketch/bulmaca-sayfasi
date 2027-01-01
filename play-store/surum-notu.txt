@@ -1,4 +1,3 @@
-• Bütün oyunlar artık bölüm bölüm: her oyunda seviye atlayarak ilerle, çengel bulmaca dahil
-• Yeni menü: Oyunlar, Yarışma ve Profil; açılışta bütün oyunlar tek ekranda
-• Sayı Bulmaca'da doğru rakam kilitlenir, basamak sayısı bölüm ilerledikçe artar
-• Günlük görev ve Play Games kaldırıldı; Google ile giriş ve haftalık lig devam ediyor
+• Sorular artık tekrar etmiyor: bir soru en az 5 bölüm boyunca hiçbir oyunda yeniden gelmez
+• 901 çengel yenilendi: nota ve simge gibi kolay sorular kalktı, daha çok uzun kelime var
+• Zorluk daha hızlı artar; sık çıkan kelimelere gazete tarzı yeni ipuçları eklendi
