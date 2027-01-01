@@ -87,7 +87,7 @@ def calis():
 
         def sayi():
             r = sayfa.evaluate("""async()=>{const B=__BM,W=n=>new Promise(r=>setTimeout(r,n)),M=document.getElementById('modal');B.S.lvl={};location.hash='#sayi';await W(200);
-             for(const[l,n]of[[1,3],[6,4],[21,5],[46,6]]){B.lvNext('sayi',l);if(B.G.N.length!==n)return l+' basamak '+B.G.N.length}
+             for(const[l,n]of[[1,3],[6,4],[15,5],[21,6]]){B.lvNext('sayi',l);if(B.G.N.length!==n)return l+' basamak '+B.G.N.length}
              B.lvNext('sayi',1);const N=B.G.N,o=[...'123456789'].filter(c=>!N.includes(c));for(const c of N[0]+o[0]+o[1])B.sayiKey(c);B.sayiKey('ENTER');
              if(B.G.known[0]!==N[0]||document.querySelectorAll('#sl .kl').length!==1)return'doğru rakam kilitlenmedi';
              B.sayiKey('⌫');if(B.G.known[0]!==N[0])return'kilit silindi';for(const c of N.slice(1))B.sayiKey(c);B.sayiKey('ENTER');await W(400);
@@ -97,6 +97,18 @@ def calis():
             if r:
                 raise RuntimeError(r)
         kontrol("Sayı Bulmaca: rakam kilitleniyor, basamak artıyor, bölüm atlanıyor", sayi)
+
+        # 4c) 1.9.1 tekrar engeli: bir kelime/soru, hangi oyunda olursa olsun, en az 5 bölüm yeniden gelmez
+        def tekrar():
+            r = sayfa.evaluate("""async()=>{const B=__BM,bad=[],W=n=>new Promise(r=>setTimeout(r,n)),M=document.getElementById('modal');B.S.son={};
+             const O=['cengel','kare','avi','sudoku','sifre','petek','kar','bes','adam','pir','cem','cark','encw','enws','enan','enbes','enes'];
+             for(let l=1;l<=12;l++)for(const id of O){location.hash='#'+id;await W(20);const y=id==='cengel'?new Set((B.S.son.cengel||[]).flat()):B.sonSet();B.lvNext(id,l);const h=(B.S.son[id]||[]);const son=h[h.length-1]||[];
+              if(!son.length&&!['cem'].includes(id))bad.push(id+l+' kayıt yok');const ayni=son.filter(w=>y.has(w));if(ayni.length)bad.push(id+l+':'+ayni.slice(0,3).join(','));B.G.done=true;M.hidden=true}
+             const C=B.CG.map((x,i)=>new Set(B.parseCG(i).words.map(w=>w.w)));for(let i=1;i<C.length;i++)for(let j=Math.max(0,i-5);j<i;j++)if([...C[i]].some(w=>C[j].has(w))){bad.push('çengel sırası '+(i+1));break}
+             return bad.slice(0,10)}""")
+            if r:
+                raise RuntimeError(", ".join(r))
+        kontrol("Tekrar engeli: bir soru en az 5 bölüm hiçbir oyunda yeniden gelmiyor", tekrar)
 
         # 5) Kelime Çarkı baştan sona çözülüyor
         def cark():

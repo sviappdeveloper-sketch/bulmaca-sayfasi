@@ -2,7 +2,9 @@ const fs=require('fs');
 const BANK=fs.readFileSync(process.argv[2],'utf8').split('|').map(x=>{const[w,c]=x.split('=');return{w:w.trim(),c:(c||'').trim()}}).filter(b=>b.w&&b.c);
 const R=+process.argv[3],C=+process.argv[4],WANT=+process.argv[5],TIME=+process.argv[6],OUT=process.argv[7];
 const P=+process.env.P||0.24,MAXRUN=+process.env.MR||6;
-const dict=new Map();BANK.forEach(b=>{if(!dict.has(b.w))dict.set(b.w,b.c)});
+// TEMIZ=1: nota ve element simgesi gibi kolay, hep tekrar eden dolgu kelimeleri kullanma
+const TEMIZ=!!process.env.TEMIZ,MAX2=process.env.MAX2==null?99:+process.env.MAX2; // MAX2: bir çengelde en çok kaç 2 harfli kelime
+const dict=new Map();BANK.forEach(b=>{if(TEMIZ&&/simgesi|nota$/i.test(b.c))return;if(!dict.has(b.w))dict.set(b.w,b.c)});
 const byLen={};for(const w of dict.keys()){(byLen[w.length]=byLen[w.length]||[]).push(w)}
 // index: len -> pos -> letter -> Set(idx)
 const IDX={};for(const L in byLen){IDX[L]=[];for(let p=0;p<L;p++){const m=new Map();byLen[L].forEach((w,k)=>{if(!m.has(w[p]))m.set(w[p],[]);m.get(w[p]).push(k)});IDX[L].push(m)}}
@@ -30,6 +32,7 @@ function viol(q){const{runs,cov}=runsOf(q);let v=0;
  for(const x of runs){if(x.L>MAXRUN)v+=x.L-MAXRUN;if(!byLen[x.L])v+=2;
   const has=x.d===0?(QQ(x.r,x.c-1)||QQ(x.r-1,x.c)):(QQ(x.r-1,x.c)||QQ(x.r,x.c-1));if(!has)v+=2}
  for(let i=0;i<R*C;i++)if(!q[i]&&!cov[i])v+=2;
+ {const n2=runs.filter(x=>x.L===2).length;if(n2>MAX2)v+=n2-MAX2}
  const isL=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&!q[r*C+c];const isQ=(r,c)=>!(r>=0&&c>=0&&r<R&&c<C)||q[r*C+c];
  for(let i=1;i<R*C;i++)if(q[i]){const r=Math.floor(i/C),c=i%C;
   const a=isL(r,c+1)&&isL(r,c+2),b=isL(r+1,c)&&isL(r+2,c),d=c>0&&isL(r+1,c)&&isL(r+1,c+1)&&isQ(r+1,c-1),e=isL(r,c+1)&&isL(r+1,c+1)&&(r===0||isQ(r-1,c+1));
