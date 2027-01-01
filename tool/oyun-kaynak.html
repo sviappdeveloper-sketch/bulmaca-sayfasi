@@ -1184,7 +1184,7 @@ const SON_N=5,WSET=new Set(BANK.map(b=>b.w).concat(ENB.map(b=>b.w)));let YS=null
 const sonSet=()=>{const y=new Set(),h=S.son||{};for(const k in h)for(const l of h[k])for(const w of l)y.add(w);return y};
 const taze=(l,min=12,key=b=>typeof b==='string'?b:b.w)=>{if(!YS||!l)return l;const o=l.filter(b=>!YS.has(key(b)));return o.length>=min?o:l};
 function sonEkle(id,ws){ws=[...new Set(ws)].filter(Boolean);if(!ws.length)return;S.son=S.son||{};const a=S.son[id]=S.son[id]||[];a.push(ws);while(a.length>SON_N)a.shift()}
-function sonKaydet(id){try{let ws=[];if(id==='cengel')ws=parseCG(G.data.i).words.map(w=>w.w);else if(G.data&&Array.isArray(G.data.q)&&Array.isArray(G.data.q[0]))ws=G.data.q.map(x=>id==='cem'?x[1]:x[0]);else{const m=JSON.stringify(G.data||{}).match(/[A-ZÇĞİÖŞÜ]{2,}/g)||[];ws=m.filter(w=>WSET.has(w))}if(G.data&&G.data.P)ws.push('P:'+G.data.P);if(G.data&&G.data.theme)ws.push('T:'+G.data.theme);sonEkle(id,ws)}catch(e){}}
+function sonKaydet(id){try{let ws=[];if(id==='cengel')ws=parseCG(G.data.i).words.map(w=>w.w);else if(id==='cark')ws=G.data.t.slice();else if(id==='sifre')ws=[];else if(G.data&&Array.isArray(G.data.q)&&Array.isArray(G.data.q[0]))ws=G.data.q.map(x=>id==='cem'?x[1]:x[0]);else{const m=JSON.stringify(G.data||{}).match(/[A-ZÇĞİÖŞÜ]{2,}/g)||[];ws=m.filter(w=>WSET.has(w))}if(G.data&&G.data.P)ws.push('P:'+G.data.P);if(G.data&&G.data.theme)ws.push('T:'+G.data.theme);sonEkle(id,ws)}catch(e){}}
 const EN_THEMES={Clothes:['SHIRT', 'DRESS', 'COAT', 'HAT', 'SHOE', 'SOCK', 'SKIRT', 'SCARF', 'GLOVE', 'BELT', 'JACKET', 'SWEATER', 'BOOT', 'SUIT', 'TIE'],Vegetables:['CARROT', 'ONION', 'POTATO', 'TOMATO', 'PEPPER', 'CABBAGE', 'SPINACH', 'LETTUCE', 'GARLIC', 'PUMPKIN', 'RADISH', 'BEAN', 'PEA'],Jobs:['DOCTOR', 'NURSE', 'TEACHER', 'PILOT', 'FARMER', 'DRIVER', 'COOK', 'SINGER', 'BAKER', 'BUTCHER', 'TAILOR', 'WAITER', 'LAWYER', 'ARTIST'],Transport:['CAR', 'BUS', 'TRAIN', 'PLANE', 'SHIP', 'BIKE', 'TRUCK', 'TAXI', 'BOAT', 'TRACTOR', 'ROCKET', 'SUBWAY', 'LORRY'],Home:['BED', 'TABLE', 'CHAIR', 'DOOR', 'WINDOW', 'KITCHEN', 'LAMP', 'CARPET', 'MIRROR', 'SHELF', 'PILLOW', 'CURTAIN', 'OVEN', 'FRIDGE'],Weather:['SUNNY', 'RAINY', 'SNOWY', 'WINDY', 'FOGGY', 'STORM', 'CLOUD', 'THUNDER', 'RAINBOW', 'COLD', 'WARM', 'WET', 'DRY'],Feelings:['HAPPY', 'SAD', 'ANGRY', 'TIRED', 'BORED', 'AFRAID', 'PROUD', 'SHY', 'JEALOUS', 'EXCITED', 'LONELY', 'CALM'],Birds:['EAGLE', 'OWL', 'DUCK', 'SWAN', 'PARROT', 'CROW', 'DOVE', 'PENGUIN', 'PEACOCK', 'STORK', 'SPARROW', 'GOOSE', 'HAWK'],Numbers:['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN', 'TWELVE', 'TWENTY', 'HUNDRED'],Animals:['CAT','DOG','BIRD','FISH','HORSE','COW','SHEEP','GOAT','DUCK','LION','TIGER','BEAR','WOLF','FOX','RABBIT','MOUSE','SNAKE','MONKEY','CAMEL','FROG'],
  Fruits:['APPLE','PEAR','GRAPE','LEMON','ORANGE','BANANA','CHERRY','PEACH','MELON','PLUM','FIG'],
  Colors:['RED','BLUE','GREEN','YELLOW','BLACK','WHITE','PINK','BROWN','GREY','PURPLE'],
@@ -1515,7 +1515,7 @@ function islemDraw(){$('#itl').innerHTML=G.tl.map((t,i)=>t[1]?'':`<button data-t
 function pirMake(){const ok=b=>!/simgesi$|nota$/i.test(b.c)&&/^[A-ZÇĞİÖŞÜ]+$/.test(b.w);
  const by={};BANK.forEach(b=>{if(!ok(b)||b.w.length<3||b.w.length>7)return;const k=b.w[0]+b.w.length;(by[k]=by[k]||[]).push(b)});
  const letters=[...new Set(BANK.map(b=>b.w[0]))].filter(l=>[3,4,5,6,7].every(n=>by[l+n]&&by[l+n].length));
- const L=pick(letters);return{L,q:[3,4,5,6,7].map(n=>{const b=pick(taze(by[L+n],1));return[b.w,b.c]})}}
+ const fl=YS?letters.filter(l=>[3,4,5,6,7].every(n=>by[l+n].some(b=>!YS.has(b.w)))):letters;const L=pick(fl.length?fl:letters);return{L,q:[3,4,5,6,7].map(n=>{const b=pick(taze(by[L+n],1));return[b.w,b.c]})}}
 function startPir(id,sv){const D=sv?sv.d:pirMake();G.data=D;G.ok=sv?sv.u.ok.slice():[0,0,0,0,0];G.in=sv?sv.u.in.map(a=>a.slice()):D.q.map(()=>[]);G.hl=sv?sv.u.hl.map(a=>a.slice()):D.q.map(()=>[]);if(!sv&&G.lv){const a=zr(10,0,40,0);for(let i=0,q=0;i<40&&q<a;i++){const k=4-i%5,w=D.q[k][0];if(G.in[k].length<w.length-2){G.hl[k].push(G.in[k].length);G.in[k].push(w[G.in[k].length+1]);q++}}}
  G.row=G.ok.indexOf(0);if(G.row<0)G.row=0;
  G.snap=()=>({ok:G.ok,in:G.in,hl:G.hl});
@@ -1579,7 +1579,8 @@ function wcMake(){const ok=b=>/^[A-ZÇĞİÖŞÜ]+$/.test(b.w)&&b.w.length>=3&&b
  const six2=taze(six,10);for(let t=0;t<600;t++){const base=pick(t<400?six2:six),bc=cnt(base.w);
   const pool=all.filter(b=>{const c=cnt(b.w);return Object.keys(c).every(k=>c[k]<=(bc[k]||0))}).map(b=>b.w);
   if(pool.length<adt)continue;
-  const rest=shuf(pool.filter(w=>w!==base.w)).slice(0,adt-1);
+  const fr=YS?pool.filter(w=>!YS.has(w)):pool;if(t<400&&fr.length<adt)continue; // 1.9.1: hedef kelimeler son 5 bölümde çıkmamış olsun
+  const rest=shuf((t<400?fr:pool).filter(w=>w!==base.w)).slice(0,adt-1);
   return{wheel:shuf([...base.w]),t:[base.w,...rest].sort((a,b)=>a.length-b.length||a.localeCompare(b,'tr')),pool}}
  return null}
 function startWc(id,sv){const D=sv?sv.d:wcMake();G.data=D;const n=D.wheel.length;
